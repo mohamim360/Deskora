@@ -45,11 +45,11 @@ The repo's only pages are the blank starter, which uses none of the APIs removed
 
 ## Steps
 
-- [ ] 1. Screenshot `/` on the current versions at 1440px and 390px (check: two images).
-- [ ] 2. Upgrade the five packages and `tsconfig.json` (check: `npm ls` shows the targets, no peer errors).
-- [ ] 3. Add `check` script and `@astrojs/check`, if approved (check: `npm run check` passes).
-- [ ] 4. Build (check: `npm run build` passes).
-- [ ] 5. Run (check: `npm run dev` serves `/` with 200 on port 4321; screenshots match step 1).
+- [x] 1. Screenshot `/` on the current versions at 1440px and 390px (check: two images).
+- [x] 2. Upgrade the five packages and `tsconfig.json` (check: `npm ls` shows the targets, no peer errors).
+- [x] 3. Add `check` script and `@astrojs/check`, if approved (check: `npm run check` passes).
+- [x] 4. Build (check: `npm run build` passes).
+- [x] 5. Run (check: `npm run dev` serves `/` with 200 on port 4321; screenshots match step 1).
 - [ ] 6. Show the proposed AGENTS.md edits and save only what is approved (check: the diff).
 
 ## Files
