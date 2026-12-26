@@ -4,4 +4,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 
 | # | Plan | Status|
 |---|------|-------|
-| 01 | [Upgrade to Astro 7 and Wix Astro 3](01-upgrade-astro-7.md) | approved |
+| 01 | [Upgrade to Astro 7 and Wix Astro 3](01-upgrade-astro-7.md) | done |

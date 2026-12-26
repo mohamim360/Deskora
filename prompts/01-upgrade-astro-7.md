@@ -1,6 +1,6 @@
 # 01 · Upgrade to Astro 7 and Wix Astro 3
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -50,7 +50,7 @@ The repo's only pages are the blank starter, which uses none of the APIs removed
 - [x] 3. Add `check` script and `@astrojs/check`, if approved (check: `npm run check` passes).
 - [x] 4. Build (check: `npm run build` passes).
 - [x] 5. Run (check: `npm run dev` serves `/` with 200 on port 4321; screenshots match step 1).
-- [ ] 6. Show the proposed AGENTS.md edits and save only what is approved (check: the diff).
+- [x] 6. Show the proposed AGENTS.md edits and save only what is approved (check: the diff).
 
 ## Files
 
@@ -73,4 +73,15 @@ The repo's only pages are the blank starter, which uses none of the APIs removed
 
 ## Result
 
-Filled at close-out.
+
+Shipped: astro 7.5.3, @wix/astro 3.2.1, @wix/astro-pages 3.1.0, adapter 3.0.5, @astrojs/react 6.0.6, `npm run check`. Check and build pass; `/` screenshots are byte-identical before and after at 1440px and 390px.
+
+Differences from the plan:
+- npm rejected the in-place upgrade (peer conflict), so `node_modules` and the lockfile were rebuilt. Other packages moved within their ranges too (@wix/cli 1.2.22 → 1.2.30).
+- `.gitignore` gained `.wrangler/`, which the new dev server creates.
+
+Open:
+- The dev server logs `AppId 196175ca-… does not expose function correctly, error code: Client 404` on page requests. Source not found; pages return 200 with no browser console errors.
+- It also warns that `@wix/stores` can't be resolved; expected to stop once the kit's store code adds it (untested).
+
+Prompt that would have done this in one pass: "Upgrade Astro and the Wix Astro packages to the versions in the kit's blank template, add `npm run check`, verify build and screenshots, show AGENTS.md edits first."
