@@ -7,7 +7,7 @@ This file is the project's memory: it holds every decision that is still true. P
 ## Brand
 
 - Deskora is a placeholder name for a made-up brand. The course page designs are layout references only: use a Deskora wordmark (a marked placeholder until a real asset exists) and our own product data. Never use real brands' names, logos or furniture designs. One exception: Google's official G on a Continue with Google button, which Google's sign-in guidelines require.
-- Look: warm off-white backgrounds, near-black type and buttons, a red primary, condensed uppercase headlines, product-first layouts on soft pastel tiles. Once the design system exists, its tokens are the source of truth.
+- Look: cool paper background, dark ink type, a cobalt primary, oak and other finish colors, Bricolage Grotesque headings in sentence case with Instrument Sans text, and dimension lines showing desk width. The Deskora design system sheet is the source of truth.
 - Voice: confident, short sentences. Never invent reviews, ratings, stock levels, delivery promises, materials, dimensions or weight limits.
 
 ## Products
@@ -19,7 +19,9 @@ This file is the project's memory: it holds every decision that is still true. P
 
 ## Commands
 
-The Wix CLI needs Node.js 24.18.0 or newer. Check `node -v`; if the shell's default is older, prefix Wix commands with the newer Node's `bin` on `PATH` and record the exact prefix here.
+The Wix CLI needs Node.js 24.22.1 or newer. Check `node -v`; if it's older (this machine's default is 22.13.0), run one of these first:
+Git Bash: `export PATH="$HOME/AppData/Roaming/fnm/node-versions/v26.14.0/installation:$PATH"`
+PowerShell: `$env:Path = "$env:APPDATA\fnm\node-versions\v26.14.0\installation;$env:Path"`
 
 ```bash
 npm run dev                       # wix dev → http://localhost:4321
@@ -70,7 +72,7 @@ Each tool has one job. Ask before moving a responsibility to a different tool. C
 - Backend requests are limited to 1000 CPU-ms and 20 sub-requests: keep server work small, with few external calls per request, in parallel where possible and well under 20 (a category list or a product list can cost 2), and never process 3D files on the server.
 - Wix app extensions (backend events, dashboard pages, app data collections) only work after `release`; app collections and the first event extension need `--version-type major`. Site CMS collections don't need a release: create them by API.
 - Analytics never sends personal data or text the shopper typed (search terms included); PostHog's personal-data masking skips `$referrer`, so mask it in `before_send`. Pin PostHog's `defaults` to a dated value. Analytics failures never block the UI.
-- A page whose HTML differs per visitor (a server-picked experiment version) sends `Cache-Control: private, no-store`.
+- A page whose HTML differs per visitor (a server-picked experiment version) sends `Cache-Control: private, no-store` and is never listed in `routeRules` in `astro.config.mjs` (Wix CDN caching).
 - Colors, fonts, radii and motion values live only in `src/styles/global.css`. A missing value means a missing token. Desk color data (CMS presets) isn't UI styling.
 - Ask before adding a dependency or service, changing a data schema once it holds content, deleting data, releasing, or spending Wix AI credits.
 - Whenever you need input, use the tool's question panel: two to four options, recommended first. Batch questions into one round.
@@ -94,6 +96,7 @@ Designs arrive as images attached to the prompt (design system, home, sign in, c
 - **Kit data layer:** `fetchCategories()` never throws, so detect failure from an empty result. Check that counts and lists use the same query. The kit's seed shares info sections by title, so give each product's sections a unique name. A kit store's `loading` flag is true during SSR: dim only on the shopper's own changes.
 - **React islands:** commit range inputs on the native `change` event, not React's per-step `onChange`. Async results that update state need a revision check.
 - **3D:** check a model's separate parts before writing color presets; fused parts can't be recolored apart. Neutral shading needs local normalization, or two-tone parts turn gray. glTF Transform's `simplify` needs an explicit `error`. Frame a model standing on the floor yourself (drei `Bounds` misframes it). List lazily imported 3D packages in `vite.optimizeDeps.include`, or the dev server reloads mid-request.
+- **Astro 7:** `compressHTML` follows JSX whitespace rules, so a line break between inline elements can drop the space; write `{" "}` where it matters. Upgrade Astro and its Wix and React integrations in one install: npm rejected doing it in steps.
 
 ## How we build features
 
