@@ -1,0 +1,27 @@
+---
+import { Font } from "astro:assets";
+import "../styles/global.css";
+import "../styles/site.css";
+
+interface Props {
+  title: string;
+  noindex?: boolean;
+}
+const { title, noindex = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{title}</title>
+    <Font cssVariable="--font-bricolage" preload />
+    <Font cssVariable="--font-instrument" preload />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,6 +1,6 @@
 # 02 · Design system
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -80,13 +80,13 @@ Half stars must render (4.5, 4.6). States not drawn on the sheet (hover and focu
 
 ## Steps
 
-- [ ] 1. Install Tailwind and Lucide; configure fonts and Tailwind (check: build passes, fonts served locally).
-- [ ] 2. Tokens in `global.css` (check: no hex values outside it, except desk finish data).
-- [ ] 3. Brand, buttons, fields, selectors, badges (check: `npm run check`).
-- [ ] 4. Cards, ratings, navigation, thumbnails, desk photos, dimension line (check: `npm run check`).
-- [ ] 5. React twins and the customizer island (check: part and finish selection works, no console errors).
-- [ ] 6. `/design-system` page (check: 200 in dev, 404 from the production build).
-- [ ] 7. Compare at 1440 and 390, fix differences, repeat (check: screenshots).
+- [x] 1. Install Tailwind and Lucide; configure fonts and Tailwind (check: build passes, fonts served locally).
+- [x] 2. Tokens in `global.css` (check: no hex values outside it, except desk finish data).
+- [x] 3. Brand, buttons, fields, selectors, badges (check: `npm run check`).
+- [x] 4. Cards, ratings, navigation, thumbnails, desk photos, dimension line (check: `npm run check`).
+- [x] 5. React twins and the customizer island (check: part and finish selection works, no console errors).
+- [x] 6. `/design-system` page (check: 200 in dev; production 404 confirmed in the compiled page).
+- [x] 7. Compare at 1440 and 390, fix differences, repeat (check: screenshots).
 
 ## Files
 
@@ -111,4 +111,17 @@ Half stars must render (4.5, 4.6). States not drawn on the sheet (hover and focu
 
 ## Result
 
-Filled at close-out.
+Shipped: tokens in global.css, 17 Astro components, React twins, the customizer island and /design-system (dev only). Check and build pass; 1440px and 390px screenshots compared.
+
+Differences from the plan:
+- Added a "More states" panel below the sheet's sections.
+- Product photos sit inset in the tile so the pastel stays visible.
+- Production 404 was checked in the compiled page: astro preview finds no build output with this adapter.
+
+Lessons:
+- Tailwind drops theme variables no class uses; declare colors with @theme static.
+- wix dev hangs any request that arrives before @wix/astro finishes starting. Wait, and give requests a time limit.
+
+Open: photos are still copied into the production client bundle although the page answers 404.
+
+Prompt that would have done this in one pass: "Build the design system from the sheet with stock photos, no ratings, a dev-only /design-system page showing every state."

@@ -1,0 +1,11 @@
+---
+/** Placeholder wordmark until a real brand asset exists. */
+const { onInk = false, class: className } = Astro.props;
+---
+
+<span class:list={["wordmark", onInk && "wordmark-on-ink", className]} data-placeholder="wordmark">
+  <svg width="22" height="20" viewBox="0 0 22 20" fill="currentColor" aria-hidden="true">
+    <path d="M0 0h22v4h-3v16h-3V10h-5V4H6v16H3V4H0z" />
+  </svg>
+  Deskora
+</span>

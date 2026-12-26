@@ -1,0 +1,14 @@
+---
+import { Search, ShoppingBag, User } from "@lucide/astro";
+import IconButton from "./IconButton.astro";
+import Wordmark from "./Wordmark.astro";
+---
+
+<header class="header-bar">
+  <Wordmark />
+  <div class="flex">
+    <IconButton label="Search"><Search stroke-width={1.75} /></IconButton>
+    <IconButton label="Account"><User stroke-width={1.75} /></IconButton>
+    <IconButton label="Cart"><ShoppingBag stroke-width={1.75} /></IconButton>
+  </div>
+</header>

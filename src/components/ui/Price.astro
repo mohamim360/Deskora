@@ -1,0 +1,13 @@
+---
+/** Takes pre-formatted prices, as the kit's DTOs give them. */
+interface Props {
+  price: string;
+  was?: string;
+}
+const { price, was } = Astro.props;
+---
+
+<p>
+  <span class:list={["price", was && "price-sale"]}>{price}</span>
+  {was && <s class="price-was"><span class="sr-only">Was </span>{was}</s>}
+</p>

@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"input"> & { id: string; label: string; error?: string; state?: "is-hover" | "is-pressed" | "is-focus" };
+const { id, label, error, state, class: className, type = "text", ...rest } = Astro.props;
+const password = type === "password";
+---
+
+<div class={className}>
+  <label class="sr-only" for={id}>{label}</label>
+  <div class="flex gap-3">
+    <input
+      id={id}
+      type={type}
+      class:list={["field-input", state]}
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={error ? `${id}-error` : undefined}
+      {...rest}
+    />
+    {password && (
+      <button type="button" class="btn btn-outline" data-reveal={id} aria-controls={id} aria-pressed="false">Show</button>
+    )}
+  </div>
+  {error && <p class="field-error" id={`${id}-error`}>{error}</p>}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-reveal]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = document.getElementById(button.dataset.reveal!) as HTMLInputElement;
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      button.textContent = show ? "Hide" : "Show";
+      button.setAttribute("aria-pressed", String(show));
+    });
+  });
+</script>

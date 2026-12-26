@@ -1,0 +1,23 @@
+---
+import type { Finish } from "../../data/finishes";
+
+interface Props {
+  name: string;
+  finishes: (Finish & { state?: "is-hover" | "is-pressed" | "is-focus"; disabled?: boolean })[];
+  value: string;
+  class?: string;
+}
+const { name, finishes, value, class: className } = Astro.props;
+---
+
+<div class:list={["flex flex-wrap gap-2", className]} role="radiogroup" aria-label="Finish">
+  {finishes.map((finish) => (
+    <label class="choice swatch">
+      <input type="radio" name={name} value={finish.id} checked={finish.id === value} disabled={finish.disabled} />
+      <span class:list={["choice-face swatch", finish.state]}>
+        <span class="swatch-dot flex" style={`--swatch:${finish.color}`} />
+        <span class="swatch-name">{finish.name}</span>
+      </span>
+    </label>
+  ))}
+</div>

@@ -1,0 +1,25 @@
+/* Page layout only: sizes and grids. */
+.ds-page { max-width: 90rem; margin-inline: auto; padding: 1rem; display: grid; gap: var(--spacing-section); grid-template-columns: minmax(0, 1fr); }
+.ds-hero { display: grid; gap: 2rem; padding: 2rem 1.5rem; }
+.ds-row { display: grid; gap: var(--spacing-section); grid-template-columns: minmax(0, 1fr); align-content: start; }
+.ds-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.625rem; }
+.ds-type { display: grid; gap: 1.5rem; }
+.ds-cards { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.ds-thumbs { display: grid; gap: 1rem 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (min-width: 40rem) {
+  .ds-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ds-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ds-type { grid-template-columns: minmax(0, 1fr) 9.5rem; }
+}
+
+@media (min-width: 75rem) {
+  .ds-page { padding: 2.5rem; }
+  .ds-hero { grid-template-columns: 1fr 27rem; align-items: center; padding: 3rem; min-height: 26.375rem; }
+  .ds-two { grid-template-columns: 670fr 670fr; }
+  .ds-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ds-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ds-custom { grid-template-columns: 520fr 820fr; align-items: start; }
+  .ds-bottom { grid-template-columns: 720fr 320fr 280fr; }
+}
