@@ -7,7 +7,10 @@ import kids from "../assets/home/kids.jpg";
 import trestle from "../assets/home/trestle.jpg";
 import cove from "../assets/home/cove.jpg";
 
-function product(slug: string, name: string, price: string, imageUrl: string, extra: Partial<ProductSummary> = {}): ProductSummary {
+/** Named fields, so a forgotten one can't shift another into its place. */
+type MockProduct = Pick<ProductSummary, "slug" | "name" | "price" | "imageUrl"> & Partial<ProductSummary>;
+
+function product({ slug, name, price, imageUrl, ...extra }: MockProduct): ProductSummary {
   const ribbons = extra.ribbons ?? [];
   return {
     id: `mock-${slug}`,
@@ -34,12 +37,12 @@ function product(slug: string, name: string, price: string, imageUrl: string, ex
   };
 }
 
-const atlas = product("atlas-study-desk", "Atlas study desk", "$229", study.src, { ribbons: ["New"] });
-const arcade = product("arcade-gaming-desk", "Arcade gaming desk", "$289", gaming.src);
-const ledger = product("ledger-office-desk", "Ledger office desk", "$210", office.src, { compareAtPrice: "$250", ribbons: ["16% off"] });
-const sprout = product("sprout-kids-desk", "Sprout kids desk", "$129", kids.src);
-const coveDesk = product("cove-writing-desk", "Cove writing desk", "$189", cove.src);
-const trestleDesk = product("trestle-study-desk", "Trestle study desk", "$199", trestle.src);
+const atlas = product({ slug: "atlas-study-desk", name: "Atlas study desk", price: "$229", imageUrl: study.src, ribbons: ["New"] });
+const arcade = product({ slug: "arcade-gaming-desk", name: "Arcade gaming desk", price: "$289", imageUrl: gaming.src });
+const ledger = product({ slug: "ledger-office-desk", name: "Ledger office desk", price: "$210", imageUrl: office.src, compareAtPrice: "$250", ribbons: ["16% off"] });
+const sprout = product({ slug: "sprout-kids-desk", name: "Sprout kids desk", price: "$129", imageUrl: kids.src });
+const coveDesk = product({ slug: "cove-writing-desk", name: "Cove writing desk", price: "$189", imageUrl: cove.src });
+const trestleDesk = product({ slug: "trestle-study-desk", name: "Trestle study desk", price: "$199", imageUrl: trestle.src });
 
 export const newArrivals: ProductSummary[] = [atlas, arcade, ledger];
 export const popular: ProductSummary[] = [sprout, coveDesk, trestleDesk, arcade];

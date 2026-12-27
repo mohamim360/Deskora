@@ -8,7 +8,11 @@ interface Props {
 const { price, was, wasFirst = false } = Astro.props;
 ---
 
-<p class:list={["flex items-baseline gap-1 whitespace-nowrap", wasFirst && "flex-row-reverse"]}>
-  <span class:list={["price", was && "price-sale"]}>{price}</span>
-  {was && <s class="price-was"><span class="sr-only">Was </span>{was}</s>}
-</p>
+{price ? (
+  <p class:list={["flex items-baseline gap-1 whitespace-nowrap", wasFirst && "flex-row-reverse"]}>
+    <span class:list={["price", was && "price-sale"]}>{price}</span>
+    {was && <s class="price-was"><span class="sr-only">Was </span>{was}</s>}
+  </p>
+) : (
+  <p class="price-missing">Price unavailable</p>
+)}

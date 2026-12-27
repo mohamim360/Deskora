@@ -84,6 +84,7 @@ export function DimensionLine({ onInk, className, children }: { onInk?: boolean;
 }
 
 export function Price({ price, was, wasFirst }: { price: string; was?: string; wasFirst?: boolean }) {
+  if (!price) return <p className="price-missing">Price unavailable</p>;
   return (
     <p className={cx("flex items-baseline gap-1 whitespace-nowrap", wasFirst && "flex-row-reverse")}>
       <span className={cx("price", was && "price-sale")}>{price}</span>
