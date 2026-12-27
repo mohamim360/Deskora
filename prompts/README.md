@@ -7,3 +7,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 01 | [Upgrade to Astro 7 and Wix Astro 3](01-upgrade-astro-7.md) | done |
 | 02 | [Design system](02-design-system.md) | done |
 | 03 | [Home page](03-home-page.md) | done |
+| 04 | [Sign in and create account](04-auth-pages.md) | approved |
