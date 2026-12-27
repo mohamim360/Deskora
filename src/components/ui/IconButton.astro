@@ -1,10 +1,14 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"button"> & { label: string; surface?: boolean };
-const { label, surface = false, class: className, ...rest } = Astro.props;
+type Props = (HTMLAttributes<"button"> & HTMLAttributes<"a">) & {
+  label: string;
+  variant?: "plain" | "surface" | "primary" | "on-ink";
+};
+const { label, variant = "plain", class: className, href, type = "button", ...rest } = Astro.props;
+const Tag = href ? "a" : "button";
 ---
 
-<button type="button" class:list={["icon-btn", surface && "icon-btn-surface", className]} aria-label={label} {...rest}>
+<Tag class:list={["icon-btn", variant !== "plain" && `icon-btn-${variant}`, className]} href={href} type={href ? undefined : type} aria-label={label} {...rest}>
   <slot />
-</button>
+</Tag>

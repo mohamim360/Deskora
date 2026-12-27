@@ -1,0 +1,24 @@
+---
+import { finishes } from "../../data/finishes";
+import Button from "./Button.astro";
+import ChoiceChips from "./ChoiceChips.astro";
+import SwatchPicker from "./SwatchPicker.astro";
+
+interface Props {
+  title: string;
+  image: { url: string; alt: string };
+  href: string;
+}
+const { title, image, href } = Astro.props;
+const parts = ["Tabletop", "Legs", "Drawer", "Handles"].map((label) => ({ value: label, label }));
+---
+
+<section class="promo">
+  <div class="promo-panel">
+    <h2 class="promo-title">{title}</h2>
+    <ChoiceChips name="promo-part" label="Part" tone="ink" value="Tabletop" options={parts} />
+    <SwatchPicker name="promo-finish" finishes={finishes} value="oak" hideNames />
+    <Button href={href} class="self-start">Open customizer</Button>
+  </div>
+  <img src={image.url} alt={image.alt} loading="lazy" />
+</section>

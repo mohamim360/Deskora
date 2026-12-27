@@ -1,0 +1,35 @@
+---
+import Button from "./Button.astro";
+import Field from "./Field.astro";
+import Wordmark from "./Wordmark.astro";
+
+interface Props {
+  columns: { title: string; links: string[] }[];
+  href: string;
+}
+const { columns, href } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="site-footer-brand">
+    <Wordmark />
+    <p class="footer-muted mt-2">© 2026 Deskora</p>
+  </div>
+  {columns.map((column) => (
+    <nav aria-label={column.title}>
+      <h2 class="footer-title">{column.title}</h2>
+      <ul class="mt-1">
+        {column.links.map((label) => <li><a class="footer-link" href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+  ))}
+  <div class="site-footer-news">
+    <h2 class="footer-title">Join our newsletter</h2>
+    <p class="footer-muted mt-1">Hear about new desks.</p>
+    {/* Nothing stores addresses yet: the input has no name, so what is typed is never sent. */}
+    <form class="mt-2 flex gap-2" action={href} method="get">
+      <Field class="flex-1" id="newsletter" label="Email address" type="email" placeholder="Email address" />
+      <Button type="submit">Join</Button>
+    </form>
+  </div>
+</footer>

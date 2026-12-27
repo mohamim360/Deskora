@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  href: string;
+}
+const { title, href } = Astro.props;
+---
+
+<div class="flex items-center justify-between gap-4">
+  <h2 class="section-title">{title}</h2>
+  <a class="link" href={href}>View all<span class="sr-only">: {title}</span></a>
+</div>

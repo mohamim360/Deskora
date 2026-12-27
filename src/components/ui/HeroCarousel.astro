@@ -1,0 +1,70 @@
+---
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+import Badge from "./Badge.astro";
+import Button from "./Button.astro";
+import IconButton from "./IconButton.astro";
+
+interface Props {
+  slides: { badge: string; title: string[]; text: string; imageUrl: string; alt: string }[];
+  href: string;
+  /** Heading level of the first slide: one h1 per page. */
+  heading?: "h1" | "h2";
+}
+const { slides, href, heading = "h1" } = Astro.props;
+---
+
+<section class="hero" aria-roledescription="carousel" aria-label="Featured desks" data-hero>
+  <div class="hero-panel">
+    <div aria-live="polite">
+      {slides.map((slide, i) => {
+        const Title = i === 0 ? heading : "h2";
+        return (
+          <div data-slide={i} hidden={i !== 0}>
+            <Badge tone="new">{slide.badge}</Badge>
+            <Title class="hero-title">{slide.title[0]}{" "}<br />{slide.title[1]}</Title>
+            <p class="hero-text">{slide.text}</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <Button href={href}>Shop now</Button>
+              <Button variant="on-ink" href={href}>Customize yours</Button>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <div class="hero-controls">
+      <div class="flex">
+        {slides.map((_, i) => (
+          <button type="button" class="dot" data-dot={i} aria-label={`Show slide ${i + 1}`} aria-current={i === 0 ? "true" : "false"}></button>
+        ))}
+      </div>
+      <div class="flex gap-2">
+        <IconButton label="Previous slide" variant="on-ink" data-step="-1"><ChevronLeft size={16} /></IconButton>
+        <IconButton label="Next slide" variant="on-ink" data-step="1"><ChevronRight size={16} /></IconButton>
+      </div>
+    </div>
+  </div>
+  <div class="hero-media">
+    {slides.map((slide, i) => (
+      <img data-image={i} src={slide.imageUrl} alt={slide.alt} hidden={i !== 0} loading={i === 0 ? "eager" : "lazy"} />
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-hero]").forEach((hero) => {
+    const slides = hero.querySelectorAll<HTMLElement>("[data-slide]");
+    const images = hero.querySelectorAll<HTMLElement>("[data-image]");
+    const dots = hero.querySelectorAll<HTMLElement>("[data-dot]");
+    let current = 0;
+    const show = (next: number) => {
+      current = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => (slide.hidden = i !== current));
+      images.forEach((image, i) => (image.hidden = i !== current));
+      dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === current)));
+    };
+    dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+    hero.querySelectorAll<HTMLElement>("[data-step]").forEach((button) =>
+      button.addEventListener("click", () => show(current + Number(button.dataset.step))),
+    );
+  });
+</script>

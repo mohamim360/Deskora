@@ -1,0 +1,14 @@
+---
+import type { Category } from "../../wix/storefront/types";
+
+interface Props {
+  category: Category;
+  href: string;
+}
+const { category, href } = Astro.props;
+---
+
+<a class="category-card" href={href}>
+  <img src={category.imageUrl} alt="" loading="lazy" />
+  <span class="category-label">{category.name}</span>
+</a>
