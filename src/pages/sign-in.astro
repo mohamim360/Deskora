@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import Alert from "../components/ui/Alert.astro";
+import AuthShell from "../components/ui/AuthShell.astro";
+import Button from "../components/ui/Button.astro";
+import DesignCode from "../components/ui/DesignCode.astro";
+import DimensionLine from "../components/ui/DimensionLine.astro";
+import Divider from "../components/ui/Divider.astro";
+import Field from "../components/ui/Field.astro";
+import GoogleButton from "../components/ui/GoogleButton.astro";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import desk from "../assets/auth/desk-sign-in.webp";
+import { headerLinks } from "../data/nav";
+
+// Pages that don't exist yet point here.
+const home = "/";
+---
+
+<Base title="Sign in · Deskora" description="Sign in to your Deskora account." noindex>
+  <div class="auth auth-sign-in">
+    <SiteHeader href={home} links={headerLinks} />
+    <main>
+      <AuthShell headline={["Pick up where", "you left off"]} text="Sign in to see your saved designs and orders.">
+        <Fragment slot="art">
+          <img class="auth-desk" src={desk.src} width={desk.width} height={desk.height} alt="An oak desk with black legs and a blue drawer" />
+          <DimensionLine class="auth-dimension">120 cm wide</DimensionLine>
+          <DesignCode class="auth-code" code="DK-120-OAK-INK-COB" />
+        </Fragment>
+
+        <h1 class="auth-title">Sign in</h1>
+        {/* No input has a name, so nothing typed here can be sent, even without the script. */}
+        <form method="post" data-auth="Sign in isn't open yet. Nothing was sent.">
+          <fieldset class="auth-fields">
+            <Field id="email" label="Email" type="email" placeholder="Enter your email" autocomplete="email" showLabel size="lg" data-rule="email" />
+            <div>
+              <Field id="password" label="Password" type="password" placeholder="Enter your password" autocomplete="current-password" showLabel size="lg" reveal="icon" data-rule="password" />
+              <p class="mt-2 text-right"><a class="link" href={home}>Forgot password?</a></p>
+            </div>
+            <Alert data-notice hidden />
+            <Button type="submit" size="lg" data-busy-label="Signing in…"><span data-label>Sign in</span></Button>
+            <Divider>or</Divider>
+            <GoogleButton data-google data-busy-label="Opening Google…" />
+          </fieldset>
+        </form>
+        <p class="auth-switch">New to Deskora? <a class="link" href="/create-account">Create an account</a></p>
+      </AuthShell>
+    </main>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/auth-form";
+</script>

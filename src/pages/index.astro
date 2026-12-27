@@ -9,13 +9,13 @@ import PromoPanel from "../components/ui/PromoPanel.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import SiteFooter from "../components/ui/SiteFooter.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
+import { headerLinks } from "../data/nav";
 import { categories, heroSlides, newArrivals, popular, promoImage } from "../data/mock";
 
 // Pages that don't exist yet point here.
 const home = "/";
-const links = [...categories.map((category) => category.name), "Customize"].map((label) => ({ label, href: home }));
 const columns = [
-  { title: "Shop", links: links.map((link) => link.label) },
+  { title: "Shop", links: headerLinks.map((link) => link.label) },
   { title: "Support", links: ["Help center", "Shipping", "Returns", "Order status", "Size guide"] },
   { title: "Company", links: ["About", "Careers", "News"] },
 ];
@@ -24,7 +24,7 @@ const columns = [
 {/* noindex while the products and prices are placeholders. */}
 <Base title="Deskora: desks to make room to focus" description="Study, gaming, office and kids desks. Pick a width and color each part." noindex>
   <div class="home">
-    <SiteHeader href={home} links={links} />
+    <SiteHeader href={home} links={headerLinks} />
     <main class="home-main">
       <HeroCarousel href={home} slides={heroSlides} />
 

@@ -1,6 +1,6 @@
 # 04 · Sign in and create account
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -49,11 +49,11 @@ Real sign in or signup, Google OAuth, password reset, account page, terms and pr
 
 ## Steps
 
-- [ ] 1. Tokens, desk crops, Google G (check: `npm run check`).
-- [ ] 2. Components and design-system entries (check: `npm run check`).
-- [ ] 3. Header, then compare the home page before and after.
-- [ ] 4. Both pages and the form script (check: build).
-- [ ] 5. Compare at 1440, 1024 and 390; test every validation, loading, notice, eye, keyboard and menu.
+- [x] 1. Tokens, desk crops, Google G (check: `npm run check`).
+- [x] 2. Components and design-system entries (check: `npm run check`).
+- [x] 3. Header, then compare the home page before and after.
+- [x] 4. Both pages and the form script (check: build).
+- [x] 5. Compare at 1440, 1024 and 390; test every validation, loading, notice, eye, keyboard and menu.
 
 ## Files
 
@@ -78,4 +78,13 @@ Real sign in or signup, Google OAuth, password reset, account page, terms and pr
 
 ## Result
 
-Filled at close-out.
+Built on `plan-04-auth-pages`; not released.
+
+Differed from the plan:
+- Google's G is a crop of the official 4x PNG: the SVG draws its gradient in a way an `<img>` renders unevenly.
+- Below 1280px the header shows the search icon instead of the pill, and the two columns are equal.
+- Header links moved to `src/data/nav.ts`. The header wordmark is larger (24px) on desktop.
+- On phones the home page links are now in the menu instead of a second row.
+
+Lessons:
+- `npm run build` takes about 3 minutes here: give it a 10 minute limit.

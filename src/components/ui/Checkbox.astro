@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"input"> & { id: string; error?: string };
+const { id, error, class: className, ...rest } = Astro.props;
+---
+
+<div class={className}>
+  <div class="flex items-center gap-3">
+    <input id={id} type="checkbox" class="checkbox" aria-invalid={error ? "true" : undefined} aria-describedby={error ? `${id}-error` : undefined} {...rest} />
+    <label class="checkbox-label" for={id}><slot /></label>
+  </div>
+  <p class="field-error" id={`${id}-error`} hidden={!error}>{error}</p>
+</div>

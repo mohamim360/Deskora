@@ -1,0 +1,17 @@
+---
+interface Props {
+  /** The headline beside the form, one entry per line. The page's h1 belongs to the form. */
+  headline: string[];
+  text: string;
+}
+const { headline, text } = Astro.props;
+---
+
+<div class="auth-shell">
+  <section class="auth-art">
+    <p class="auth-headline">{headline[0]}{" "}<br />{headline[1]}</p>
+    <p class="auth-lead">{text}</p>
+    <slot name="art" />
+  </section>
+  <div class="auth-card"><slot /></div>
+</div>
