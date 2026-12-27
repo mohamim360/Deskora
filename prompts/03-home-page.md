@@ -1,6 +1,6 @@
 # 03 · Home page
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -60,7 +60,7 @@ Wix data, cart, checkout, sign-in, search, 3D, category and footer pages, storin
 - [x] 2. Primitives, shown on `/design-system` (check: `npm run check`).
 - [x] 3. Home page; delete starter files (check: build passes).
 - [x] 4. Compare at 1440 and 390, fix, repeat; test carousel, keyboard, Join (check: screenshots, URL has no email).
-- [ ] 5. User reviews screenshots, then release (check: live `/` returns 200 and matches).
+- [x] 5. User reviews screenshots, then release (check: live `/` returns 200 and matches).
 
 ## Files
 
@@ -86,4 +86,14 @@ Wix data, cart, checkout, sign-in, search, 3D, category and footer pages, storin
 
 ## Result
 
-Filled at close-out.
+Released 2026-12-28: https://headless-tabfkxearga-mohamim360-140a.wix-site-host.com (live `/` 200, `noindex`, `/design-system` 404).
+
+Differed from the plan:
+- The hero photo was re-cropped (1600x1137) after review: the desk was cut at several widths. The hero is split 50/50 with a smaller title from 1024 to 1279px, and keeps the photo's shape when stacked.
+- One new token, `--text-promo` (48/52).
+- `HeaderBar` stays unchanged; `SiteHeader` is separate.
+- Screenshots were taken in the app's browser pane; the headless Chrome script no longer loads the dev server.
+
+Lessons:
+- A fixed-height image column crops differently at every width: check photos at 1024, not only 1440 and 390, and crop to the slot's shape.
+- A `<br />` in a heading needs `{" "}` before it, or screen readers join the words.
