@@ -56,10 +56,10 @@ Wix data, cart, checkout, sign-in, search, 3D, category and footer pages, storin
 
 ## Steps
 
-- [ ] 1. Types, mock data, larger photos and credits (check: `npm run check`).
-- [ ] 2. Primitives, shown on `/design-system` (check: `npm run check`).
-- [ ] 3. Home page; delete starter files (check: build passes).
-- [ ] 4. Compare at 1440 and 390, fix, repeat; test carousel, keyboard, Join (check: screenshots, URL has no email).
+- [x] 1. Types, mock data, larger photos and credits (check: `npm run check`).
+- [x] 2. Primitives, shown on `/design-system` (check: `npm run check`).
+- [x] 3. Home page; delete starter files (check: build passes).
+- [x] 4. Compare at 1440 and 390, fix, repeat; test carousel, keyboard, Join (check: screenshots, URL has no email).
 - [ ] 5. User reviews screenshots, then release (check: live `/` returns 200 and matches).
 
 ## Files

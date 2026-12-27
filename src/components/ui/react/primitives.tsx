@@ -9,8 +9,8 @@ export function Button({ variant = "primary", className, ...rest }: ButtonHTMLAt
   return <button type="button" className={cx("btn", `btn-${variant}`, className)} {...rest} />;
 }
 
-export function IconButton({ label, surface, className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; surface?: boolean }) {
-  return <button type="button" className={cx("icon-btn", surface && "icon-btn-surface", className)} aria-label={label} {...rest} />;
+export function IconButton({ label, variant = "plain", className, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; variant?: "plain" | "surface" | "primary" | "on-ink" }) {
+  return <button type="button" className={cx("icon-btn", variant !== "plain" && `icon-btn-${variant}`, className)} aria-label={label} {...rest} />;
 }
 
 export function Badge({ tone, className, children }: { tone: "new" | "bestseller" | "sale" | "stock" | "custom" | "soldout"; className?: string; children: ReactNode }) {
@@ -83,9 +83,9 @@ export function DimensionLine({ onInk, className, children }: { onInk?: boolean;
   return <div className={cx("dimension", onInk && "dimension-on-ink", className)}><span>{children}</span></div>;
 }
 
-export function Price({ price, was }: { price: string; was?: string }) {
+export function Price({ price, was, wasFirst }: { price: string; was?: string; wasFirst?: boolean }) {
   return (
-    <p>
+    <p className={cx("flex items-baseline gap-1 whitespace-nowrap", wasFirst && "flex-row-reverse")}>
       <span className={cx("price", was && "price-sale")}>{price}</span>
       {was && <s className="price-was"><span className="sr-only">Was </span>{was}</s>}
     </p>

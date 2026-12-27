@@ -1,0 +1,46 @@
+---
+import { ShoppingBag } from "@lucide/astro";
+import type { ProductSummary } from "../../wix/storefront/types";
+import Badge from "./Badge.astro";
+import DimensionLine from "./DimensionLine.astro";
+import IconButton from "./IconButton.astro";
+import Price from "./Price.astro";
+
+interface Props {
+  product: ProductSummary;
+  /** Desktop width shown on the dimension line. */
+  width: string;
+  href: string;
+}
+const { product, width, href } = Astro.props;
+const price = product.fromPrice
+  ? `From ${product.price}`
+  : product.price !== product.maxPrice
+    ? `${product.price} – ${product.maxPrice}`
+    : product.price;
+const soldOut = product.availability === "OUT_OF_STOCK" && !product.preorder;
+---
+
+<article>
+  <div class="product-media">
+    <img src={product.imageUrl} alt={product.name} loading="lazy" />
+    <div class="absolute top-3 left-3 flex gap-1">
+      {product.ribbons.map((ribbon) => <Badge tone={ribbon.includes("%") ? "sale" : "new"}>{ribbon}</Badge>)}
+      {soldOut && <Badge tone="soldout">Sold out</Badge>}
+    </div>
+    <IconButton
+      label={`Add ${product.name} to cart`}
+      variant="primary"
+      class="absolute! right-3 bottom-3"
+      href={soldOut ? undefined : href}
+      disabled={soldOut}
+    >
+      <ShoppingBag size={18} stroke-width={1.75} />
+    </IconButton>
+  </div>
+  <DimensionLine class="mt-2">{width}</DimensionLine>
+  <div class="mt-1 flex items-baseline justify-between gap-2">
+    <h3 class="product-name"><a href={href}>{product.name}</a></h3>
+    <Price price={price} was={product.compareAtPrice ?? undefined} wasFirst />
+  </div>
+</article>

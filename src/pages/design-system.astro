@@ -18,6 +18,15 @@ import SwatchPicker from "../components/ui/SwatchPicker.astro";
 import Tabs from "../components/ui/Tabs.astro";
 import Thumbnail from "../components/ui/Thumbnail.astro";
 import Wordmark from "../components/ui/Wordmark.astro";
+import CategoryCard from "../components/ui/CategoryCard.astro";
+import FeatureCard from "../components/ui/FeatureCard.astro";
+import HeroCarousel from "../components/ui/HeroCarousel.astro";
+import ProductTile from "../components/ui/ProductTile.astro";
+import PromoPanel from "../components/ui/PromoPanel.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import SiteFooter from "../components/ui/SiteFooter.astro";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import { categories as mockCategories, heroSlides, newArrivals, promoImage } from "../data/mock";
 import Customizer from "../components/Customizer";
 import { finishes } from "../data/finishes";
 import hero from "../assets/design-system/hero.jpg";
@@ -249,6 +258,32 @@ const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], [
           <ProductCard name="Sprout kids desk" image={kids} alt="A kids desk with storage boxes" tile="kids" price="$129" width="120 cm" badge={{ tone: "bestseller", label: "Bestseller" }} soldOut />
         </div>
       </div>
+    </section>
+
+    <section class="panel home-section">
+      <h2 class="panel-title mb-0!">Home page components</h2>
+      <SiteHeader href="#" links={categories.map((label) => ({ label, href: "#" }))} />
+      <HeroCarousel heading="h2" href="#" slides={heroSlides} />
+      <SectionHeader title="Shop by category" href="#" />
+      <div class="home-categories">
+        {mockCategories.map((category) => <CategoryCard category={category} href="#" />)}
+      </div>
+      <div class="home-arrivals">
+        {newArrivals.map((product) => <ProductTile product={product} width="120 cm" href="#" />)}
+        <ProductTile product={{ ...newArrivals[0], id: "mock-sold-out", ribbons: [], availability: "OUT_OF_STOCK" }} width="120 cm" href="#" />
+      </div>
+      <div class="flex gap-3 rounded-lg bg-ink p-4">
+        <IconButton label="On ink default" variant="on-ink"><Search stroke-width={1.75} /></IconButton>
+        <IconButton label="On ink hover" variant="on-ink" class="is-hover"><Search stroke-width={1.75} /></IconButton>
+        <IconButton label="Primary default" variant="primary"><ShoppingBag stroke-width={1.75} /></IconButton>
+        <IconButton label="Primary hover" variant="primary" class="is-hover"><ShoppingBag stroke-width={1.75} /></IconButton>
+        <IconButton label="Primary pressed" variant="primary" class="is-pressed"><ShoppingBag stroke-width={1.75} /></IconButton>
+      </div>
+      <PromoPanel title="Color every part" image={promoImage} href="#" />
+      <div class="home-features">
+        <FeatureCard title="Choose your width" text="Desktops of 100, 120 or 140 cm."><Ruler stroke-width={1.75} aria-hidden="true" /></FeatureCard>
+      </div>
+      <SiteFooter href="#" columns={[{ title: "Shop", links: categories }]} />
     </section>
   </main>
 </Base>

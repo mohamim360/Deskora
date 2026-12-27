@@ -1,8 +1,62 @@
 ---
-import Hero from '../components/Hero.astro';
-import Layout from '../layouts/Layout.astro';
+import { Box, Heart, Ruler } from "@lucide/astro";
+import Base from "../layouts/Base.astro";
+import CategoryCard from "../components/ui/CategoryCard.astro";
+import FeatureCard from "../components/ui/FeatureCard.astro";
+import HeroCarousel from "../components/ui/HeroCarousel.astro";
+import ProductTile from "../components/ui/ProductTile.astro";
+import PromoPanel from "../components/ui/PromoPanel.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import SiteFooter from "../components/ui/SiteFooter.astro";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import { categories, heroSlides, newArrivals, popular, promoImage } from "../data/mock";
+
+// Pages that don't exist yet point here.
+const home = "/";
+const links = [...categories.map((category) => category.name), "Customize"].map((label) => ({ label, href: home }));
+const columns = [
+  { title: "Shop", links: links.map((link) => link.label) },
+  { title: "Support", links: ["Help center", "Shipping", "Returns", "Order status", "Size guide"] },
+  { title: "Company", links: ["About", "Careers", "News"] },
+];
 ---
 
-<Layout>
-	<Hero />
-</Layout>
+{/* noindex while the products and prices are placeholders. */}
+<Base title="Deskora: desks to make room to focus" description="Study, gaming, office and kids desks. Pick a width and color each part." noindex>
+  <div class="home">
+    <SiteHeader href={home} links={links} />
+    <main class="home-main">
+      <HeroCarousel href={home} slides={heroSlides} />
+
+      <section class="home-section">
+        <SectionHeader title="Shop by category" href={home} />
+        <div class="home-categories">
+          {categories.map((category) => <CategoryCard category={category} href={home} />)}
+        </div>
+      </section>
+
+      <section class="home-section">
+        <SectionHeader title="New arrivals" href={home} />
+        <div class="home-arrivals">
+          {newArrivals.map((product) => <ProductTile product={product} width="120 cm" href={home} />)}
+        </div>
+      </section>
+
+      <PromoPanel title="Color every part" image={promoImage} href={home} />
+
+      <section class="home-section">
+        <SectionHeader title="Popular right now" href={home} />
+        <div class="home-popular">
+          {popular.map((product) => <ProductTile product={product} width="120 cm" href={home} />)}
+        </div>
+      </section>
+
+      <div class="home-features">
+        <FeatureCard title="Spin it in 3D" text="See each desk from every side."><Box stroke-width={1.75} aria-hidden="true" /></FeatureCard>
+        <FeatureCard title="Save your design" text="Sign in and come back to it."><Heart stroke-width={1.75} aria-hidden="true" /></FeatureCard>
+        <FeatureCard title="Choose your width" text="Desktops of 100, 120 or 140 cm."><Ruler stroke-width={1.75} aria-hidden="true" /></FeatureCard>
+      </div>
+    </main>
+    <SiteFooter href={home} columns={columns} />
+  </div>
+</Base>
