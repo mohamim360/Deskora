@@ -328,12 +328,13 @@
   .hero { border-radius: var(--radius-xl); overflow: hidden; background: var(--color-ink); color: var(--color-on-ink); }
   .hero-title { margin-top: 1.5rem; font-size: var(--text-h1); line-height: var(--text-h1--line-height); }
   .hero-text { margin-top: 1.25rem; color: var(--color-on-ink-muted); }
-  .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% bottom; }
   .dot { display: grid; place-items: center; width: 1.25rem; height: 1.5rem; border-radius: var(--radius-pill); }
   .dot::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: var(--radius-pill); background: var(--color-on-ink-line); }
   .dot:hover::before { background: var(--color-on-ink-muted); }
   .dot[aria-current="true"]::before { background: var(--color-on-ink); }
-  @media (min-width: 40rem) {
+  /* 64rem to 80rem keeps the smaller size: a short panel keeps the photo's desk in frame. */
+  @media (min-width: 40rem) and (max-width: 63.99rem), (min-width: 80rem) {
     .hero-title { font-size: var(--text-hero); line-height: var(--text-hero--line-height); }
   }
 
