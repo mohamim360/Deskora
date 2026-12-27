@@ -13,7 +13,10 @@ interface Props {
   href: string;
 }
 const { product, width, href } = Astro.props;
-const price = product.fromPrice
+// The kit falls back to "" when Wix sends no amount: show that, and don't sell it.
+const price = !product.price
+  ? ""
+  : product.fromPrice
   ? `From ${product.price}`
   : product.price !== product.maxPrice
     ? `${product.price} – ${product.maxPrice}`
@@ -32,8 +35,8 @@ const soldOut = product.availability === "OUT_OF_STOCK" && !product.preorder;
       label={`Add ${product.name} to cart`}
       variant="primary"
       class="absolute! right-3 bottom-3"
-      href={soldOut ? undefined : href}
-      disabled={soldOut}
+      href={soldOut || !price ? undefined : href}
+      disabled={soldOut || !price}
     >
       <ShoppingBag size={18} stroke-width={1.75} />
     </IconButton>
