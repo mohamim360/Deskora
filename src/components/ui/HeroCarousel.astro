@@ -21,7 +21,7 @@ const { slides, href, heading = "h1" } = Astro.props;
         return (
           <div data-slide={i} hidden={i !== 0}>
             <Badge tone="new">{slide.badge}</Badge>
-            <Title class="hero-title">{slide.title[0]}<br />{slide.title[1]}</Title>
+            <Title class="hero-title">{slide.title[0]}{" "}<br />{slide.title[1]}</Title>
             <p class="hero-text">{slide.text}</p>
             <div class="mt-4 flex flex-wrap gap-2">
               <Button href={href}>Shop now</Button>
