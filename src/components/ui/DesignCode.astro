@@ -1,0 +1,8 @@
+---
+const { code, class: className } = Astro.props as { code: string; class?: string };
+---
+
+<div class:list={["design-code", className]}>
+  <p class="design-code-label">Sample design code</p>
+  <p class="design-code-value">{code}</p>
+</div>

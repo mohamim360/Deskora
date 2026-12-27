@@ -1,27 +1,44 @@
 ---
+import { Eye, EyeOff } from "@lucide/astro";
 import type { HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"input"> & { id: string; label: string; error?: string; state?: "is-hover" | "is-pressed" | "is-focus" };
-const { id, label, error, state, class: className, type = "text", ...rest } = Astro.props;
+type Props = Omit<HTMLAttributes<"input">, "size"> & {
+  id: string;
+  label: string;
+  error?: string;
+  state?: "is-hover" | "is-pressed" | "is-focus";
+  showLabel?: boolean;
+  size?: "md" | "lg";
+  /** Password toggle: a "Show" button beside the field, or an eye inside it. */
+  reveal?: "text" | "icon";
+};
+const { id, label, error, state, showLabel = false, size = "md", reveal = "text", class: className, type = "text", ...rest } = Astro.props;
 const password = type === "password";
+const eye = password && reveal === "icon";
 ---
 
 <div class={className}>
-  <label class="sr-only" for={id}>{label}</label>
-  <div class="flex gap-3">
+  <label class={showLabel ? "field-label" : "sr-only"} for={id}>{label}</label>
+  <div class:list={["relative flex gap-3", eye && "field-with-eye"]}>
     <input
       id={id}
       type={type}
-      class:list={["field-input", state]}
+      class:list={["field-input", size === "lg" && "field-input-lg", state]}
       aria-invalid={error ? "true" : undefined}
       aria-describedby={error ? `${id}-error` : undefined}
       {...rest}
     />
-    {password && (
+    {password && !eye && (
       <button type="button" class="btn btn-outline" data-reveal={id} aria-controls={id} aria-pressed="false">Show</button>
     )}
+    {eye && (
+      <button type="button" class="icon-btn field-eye" data-reveal={id} data-icon aria-label={`Show ${label.toLowerCase()}`} aria-controls={id} aria-pressed="false">
+        <Eye size={20} stroke-width={1.75} class="eye-show" aria-hidden="true" />
+        <EyeOff size={20} stroke-width={1.75} class="eye-hide" aria-hidden="true" />
+      </button>
+    )}
   </div>
-  {error && <p class="field-error" id={`${id}-error`}>{error}</p>}
+  <p class="field-error" id={`${id}-error`} hidden={!error}>{error}</p>
 </div>
 
 <script>
@@ -30,7 +47,7 @@ const password = type === "password";
       const input = document.getElementById(button.dataset.reveal!) as HTMLInputElement;
       const show = input.type === "password";
       input.type = show ? "text" : "password";
-      button.textContent = show ? "Hide" : "Show";
+      if (!("icon" in button.dataset)) button.textContent = show ? "Hide" : "Show";
       button.setAttribute("aria-pressed", String(show));
     });
   });

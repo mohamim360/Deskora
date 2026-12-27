@@ -1,0 +1,6 @@
+---
+import type { HTMLAttributes } from "astro/types";
+const { class: className, ...rest } = Astro.props as HTMLAttributes<"div">;
+---
+
+<div class:list={["alert", className]} role="alert" {...rest}><slot /></div>

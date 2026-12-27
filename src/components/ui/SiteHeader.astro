@@ -1,23 +1,33 @@
 ---
-import { Search, ShoppingBag, User } from "@lucide/astro";
+import { Menu, Search, ShoppingBag, User } from "@lucide/astro";
 import IconButton from "./IconButton.astro";
 import Tabs from "./Tabs.astro";
 import Wordmark from "./Wordmark.astro";
 
 interface Props {
-  links: { label: string; href: string }[];
-  /** Where the wordmark and icons go. */
+  links: { label: string; href: string; accent?: boolean }[];
+  /** Where the wordmark, search and cart go. */
   href: string;
+  accountHref?: string;
+  /** Id of the phone menu; change it when a page shows two headers. */
+  menuId?: string;
 }
-const { links, href } = Astro.props;
+const { links, href, accountHref = "/sign-in", menuId = "site-menu" } = Astro.props;
 ---
 
 <header class="site-header">
   <a class="site-header-brand" href={href}><Wordmark /></a>
   <Tabs class="site-header-nav" label="Categories" items={links} />
-  <div class="site-header-actions flex">
-    <IconButton label="Search" href={href}><Search stroke-width={1.75} /></IconButton>
-    <IconButton label="Account" href={href}><User stroke-width={1.75} /></IconButton>
+  <div class="site-header-actions">
+    <a class="search-pill" href={href}><Search size={18} stroke-width={1.75} aria-hidden="true" />Search desks</a>
+    <IconButton label="Search" class="header-phone" href={href}><Search stroke-width={1.75} /></IconButton>
+    <IconButton label="Account" class="header-wide" href={accountHref}><User stroke-width={1.75} /></IconButton>
     <IconButton label="Cart" href={href}><ShoppingBag stroke-width={1.75} /></IconButton>
+    <IconButton label="Menu" class="header-phone" popovertarget={menuId}><Menu stroke-width={1.75} /></IconButton>
   </div>
+  <nav id={menuId} class="site-menu" popover aria-label="Menu">
+    <ul>
+      {[...links, { label: "Account", href: accountHref }].map((link) => <li><a class="site-menu-link" href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </nav>
 </header>

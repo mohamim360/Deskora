@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import google from "../../assets/auth/google-g.png";
+import Button from "./Button.astro";
+
+const { class: className, ...rest } = Astro.props as HTMLAttributes<"button">;
+---
+
+<Button variant="ink-outline" size="lg" class={className} {...rest}>
+  <img src={google.src} alt="" width="20" height="20" />
+  <span data-label>Continue with Google</span>
+</Button>

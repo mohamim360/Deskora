@@ -26,6 +26,12 @@ import PromoPanel from "../components/ui/PromoPanel.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import SiteFooter from "../components/ui/SiteFooter.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
+import Alert from "../components/ui/Alert.astro";
+import AuthShell from "../components/ui/AuthShell.astro";
+import Checkbox from "../components/ui/Checkbox.astro";
+import DesignCode from "../components/ui/DesignCode.astro";
+import Divider from "../components/ui/Divider.astro";
+import GoogleButton from "../components/ui/GoogleButton.astro";
 import { categories as mockCategories, heroSlides, newArrivals, promoImage } from "../data/mock";
 import Customizer from "../components/Customizer";
 import { finishes } from "../data/finishes";
@@ -262,7 +268,7 @@ const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], [
 
     <section class="panel home-section">
       <h2 class="panel-title mb-0!">Home page components</h2>
-      <SiteHeader href="#" links={categories.map((label) => ({ label, href: "#" }))} />
+      <SiteHeader href="#" accountHref="#" menuId="ds-menu" links={categories.map((label) => ({ label, href: "#" }))} />
       <HeroCarousel heading="h2" href="#" slides={heroSlides} />
       <SectionHeader title="Shop by category" href="#" />
       <div class="home-categories">
@@ -285,6 +291,23 @@ const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], [
         <FeatureCard title="Choose your width" text="Desktops of 100, 120 or 140 cm."><Ruler stroke-width={1.75} aria-hidden="true" /></FeatureCard>
       </div>
       <SiteFooter href="#" columns={[{ title: "Shop", links: categories }]} />
+    </section>
+
+    <section class="panel home-section">
+      <h2 class="panel-title mb-0!">Account components</h2>
+      <Field id="ds-labelled" label="Email" type="email" placeholder="Enter your email" showLabel size="lg" />
+      <Field id="ds-eye" label="Password" type="password" placeholder="8 characters or more" showLabel size="lg" reveal="icon" />
+      <Field id="ds-eye-bad" label="Confirm password" type="password" showLabel size="lg" reveal="icon" error="The passwords don't match." />
+      <Checkbox id="ds-check">I agree to the <a href="#">Terms of Service</a>.</Checkbox>
+      <Checkbox id="ds-check-bad" error="Accept the terms to continue.">I agree to the terms.</Checkbox>
+      <Alert>Sign in isn't open yet. Nothing was sent.</Alert>
+      <Button size="lg" aria-busy="true" disabled>Signing in…</Button>
+      <Divider>or</Divider>
+      <GoogleButton />
+      <DesignCode code="DK-120-OAK-INK-COB" />
+      <AuthShell headline={["Pick up where", "you left off"]} text="Sign in to see your saved designs and orders.">
+        <p>Form card</p>
+      </AuthShell>
     </section>
   </main>
 </Base>

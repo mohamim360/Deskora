@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import Alert from "../components/ui/Alert.astro";
+import AuthShell from "../components/ui/AuthShell.astro";
+import Button from "../components/ui/Button.astro";
+import Checkbox from "../components/ui/Checkbox.astro";
+import Divider from "../components/ui/Divider.astro";
+import Field from "../components/ui/Field.astro";
+import GoogleButton from "../components/ui/GoogleButton.astro";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import desks from "../assets/auth/desks-create.webp";
+import { headerLinks } from "../data/nav";
+
+// Pages that don't exist yet point here.
+const home = "/";
+---
+
+<Base title="Create account · Deskora" description="Create a Deskora account to keep your designs." noindex>
+  <div class="auth auth-create">
+    <SiteHeader href={home} links={headerLinks} />
+    <main>
+      <AuthShell headline={["Save the desk", "you design"]} text="Create an account to keep your designs and follow your orders.">
+        <img slot="art" class="auth-desk" src={desks.src} width={desks.width} height={desks.height} alt="A walnut desk and a graphite desk with blue legs" />
+
+        <h1 class="auth-title">Create account</h1>
+        {/* No input has a name, so nothing typed here can be sent, even without the script. */}
+        <form method="post" data-auth="Accounts aren't open yet. Nothing was sent.">
+          <fieldset class="auth-fields">
+            <div class="grid grid-cols-2 items-start gap-4">
+              <Field id="first-name" label="First name" placeholder="First name" autocomplete="given-name" showLabel size="lg" data-rule="first-name" />
+              <Field id="last-name" label="Last name" placeholder="Last name" autocomplete="family-name" showLabel size="lg" data-rule="last-name" />
+            </div>
+            <Field id="email" label="Email address" type="email" placeholder="name@example.com" autocomplete="email" showLabel size="lg" data-rule="email" />
+            <Field id="password" label="Password" type="password" placeholder="8 characters or more" autocomplete="new-password" showLabel size="lg" reveal="icon" data-rule="new-password" />
+            <Field id="confirm-password" label="Confirm password" type="password" placeholder="Type it again" autocomplete="new-password" showLabel size="lg" reveal="icon" data-rule="confirm-password" />
+            <Checkbox id="terms" data-rule="terms">
+              I agree to the <a href={home}>Terms of Service</a> and <a href={home}>Privacy Policy</a>.
+            </Checkbox>
+            <Alert data-notice hidden />
+            <Button type="submit" size="lg" data-busy-label="Creating account…"><span data-label>Create account</span></Button>
+            <Divider>or</Divider>
+            <GoogleButton data-google data-busy-label="Opening Google…" />
+          </fieldset>
+        </form>
+        <p class="auth-switch">Already have an account? <a class="link" href="/sign-in">Sign in</a></p>
+      </AuthShell>
+    </main>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/auth-form";
+</script>

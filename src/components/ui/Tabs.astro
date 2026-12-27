@@ -1,7 +1,7 @@
 ---
 interface Props {
   label: string;
-  items: { label: string; href: string; current?: boolean; state?: "is-hover" | "is-pressed" | "is-focus" }[];
+  items: { label: string; href: string; current?: boolean; accent?: boolean; state?: "is-hover" | "is-pressed" | "is-focus" }[];
   class?: string;
 }
 const { label, items, class: className } = Astro.props;
@@ -10,7 +10,7 @@ const { label, items, class: className } = Astro.props;
 <nav class={className} aria-label={label}>
   <ul class="flex flex-wrap gap-x-6 gap-y-2">
     {items.map((item) => (
-      <li><a class:list={["tab", item.state]} href={item.href} aria-current={item.current ? "page" : undefined}>{item.label}</a></li>
+      <li><a class:list={["tab", item.accent && "tab-accent", item.state]} href={item.href} aria-current={item.current ? "page" : undefined}>{item.label}</a></li>
     ))}
   </ul>
 </nav>
