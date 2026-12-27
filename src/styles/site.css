@@ -112,7 +112,8 @@
   .auth-sign-in .auth-art { min-height: 50.375rem; }
   .auth-create .auth-art { min-height: 48rem; }
   .auth-lead { margin-top: 1.5rem; }
-  .auth-create .auth-desk { max-width: 38.75rem; margin-top: auto; margin-bottom: 5.25rem; }
+  /* A narrow panel is taller than the desks need: keep them under the text, and wider than its padding. */
+  .auth-create .auth-desk { width: calc(100% + 4rem); max-width: 38.75rem; margin: 2rem -2rem 0; }
   .auth-dimension { margin-top: 2.75rem; }
   .auth-sign-in .auth-desk { max-width: 31.5rem; }
   .auth-code { display: block; align-self: flex-end; margin-top: auto; }
@@ -124,4 +125,5 @@
   .header-phone[aria-label="Search"] { display: none; }
   .auth-shell { grid-template-columns: 735fr 559fr; gap: 2.875rem; }
   .auth-card { padding: 3rem; }
+  .auth-create .auth-desk { width: 100%; margin: auto auto 5.25rem; }
 }
