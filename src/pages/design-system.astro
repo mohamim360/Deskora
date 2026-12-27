@@ -1,0 +1,263 @@
+---
+import { Image } from "astro:assets";
+import { Heart, RotateCw, Ruler, Search, ShoppingBag, User } from "@lucide/astro";
+import Base from "../layouts/Base.astro";
+import Badge from "../components/ui/Badge.astro";
+import Breadcrumb from "../components/ui/Breadcrumb.astro";
+import Button from "../components/ui/Button.astro";
+import ChoiceChips from "../components/ui/ChoiceChips.astro";
+import ColorSwatch from "../components/ui/ColorSwatch.astro";
+import DimensionLine from "../components/ui/DimensionLine.astro";
+import Field from "../components/ui/Field.astro";
+import HeaderBar from "../components/ui/HeaderBar.astro";
+import IconButton from "../components/ui/IconButton.astro";
+import ProductCard from "../components/ui/ProductCard.astro";
+import Select from "../components/ui/Select.astro";
+import Stepper from "../components/ui/Stepper.astro";
+import SwatchPicker from "../components/ui/SwatchPicker.astro";
+import Tabs from "../components/ui/Tabs.astro";
+import Thumbnail from "../components/ui/Thumbnail.astro";
+import Wordmark from "../components/ui/Wordmark.astro";
+import Customizer from "../components/Customizer";
+import { finishes } from "../data/finishes";
+import hero from "../assets/design-system/hero.jpg";
+import study from "../assets/design-system/study.jpg";
+import gaming from "../assets/design-system/gaming.jpg";
+import office from "../assets/design-system/office.jpg";
+import kids from "../assets/design-system/kids.jpg";
+import customizer from "../assets/design-system/customizer.jpg";
+import front from "../assets/design-system/thumb-front.jpg";
+import side from "../assets/design-system/thumb-side.jpg";
+import angle from "../assets/design-system/thumb-angle.jpg";
+import top from "../assets/design-system/thumb-top.jpg";
+import drawer from "../assets/design-system/thumb-drawer.jpg";
+
+// Development only: sample prices must never reach shoppers.
+if (import.meta.env.PROD) return new Response(null, { status: 404 });
+
+const colors = [
+  ["Cobalt", "#3552F2", "primary"], ["Ink", "#17211D", "ink"], ["Paper", "#EEF1EE", "paper"], ["White", "#FFFFFF", "surface"], ["Slate", "#4F5B56", "muted"],
+  ["Line", "#D3D9D4", "border"], ["Marker", "#F2C94C", "highlight"], ["Green", "#1F7A4D", "success"], ["Brick", "#B3261E", "error"], ["Oak", "#C7955A", "oak"],
+];
+const scale = [
+  ["Display", "56/60"], ["H1", "40/44"], ["H2", "32/38"], ["H3", "24/30"], ["Body", "16/24"], ["Small", "14/20"], ["Caption", "12/16"],
+];
+const categories = ["Study", "Gaming", "Office", "Kids"];
+const icons = [Search, User, ShoppingBag, Heart, RotateCw, Ruler];
+const spaces = [4, 8, 12, 16, 24, 32, 48, 64];
+const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], ["Pill", "rounded-pill"]];
+---
+
+<Base title="Deskora design system" noindex>
+  <main class="ds-page">
+    <section class="ds-hero rounded-xl bg-ink text-on-ink">
+      <div>
+        <Wordmark onInk />
+        <h1 class="mt-4 text-h1 sm:text-hero">Make room<br />to focus</h1>
+        <p class="mt-6 text-on-ink-muted">Design system for a 3D desk store</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <Button>Shop desks</Button>
+          <Button variant="on-ink">Customize yours</Button>
+        </div>
+      </div>
+      <div>
+        <Image src={hero} alt="A desk and chair by a window" width={1200} loading="eager" class="w-full rounded-lg" />
+        <DimensionLine onInk class="mt-4">120 cm</DimensionLine>
+      </div>
+    </section>
+
+    <div class="ds-row ds-two">
+      <section class="panel">
+        <h2 class="panel-title">Color</h2>
+        <div class="ds-swatches">
+          {colors.map(([name, hex, token]) => <ColorSwatch name={name} hex={hex} token={`--color-${token}`} />)}
+        </div>
+      </section>
+      <section class="panel">
+        <h2 class="panel-title">Type</h2>
+        <div class="ds-type">
+          <div>
+            <p class="font-heading text-specimen font-bold">Aa</p>
+            <p class="mt-2 text-caption text-muted">Bricolage Grotesque for headings<br />Instrument Sans for everything else</p>
+            <p class="mt-3 font-heading text-h2 font-bold">Make room to focus</p>
+            <p class="mt-1 font-heading text-h3 font-bold">Atlas study desk</p>
+            <p class="mt-1">Pick a width, then color each part.</p>
+          </div>
+          <dl class="flex flex-col gap-1.5">
+            {scale.map(([name, size]) => (
+              <div class="flex items-baseline justify-between">
+                <dt class="font-bold">{name}</dt>
+                <dd class="text-caption text-muted">{size}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <div class="ds-row ds-three">
+      <section class="panel">
+        <h2 class="panel-title">Buttons</h2>
+        <div class="flex flex-wrap gap-2">
+          <Button>Add to cart</Button>
+          <Button variant="outline">Shop desks</Button>
+          <Button variant="outline">Save design</Button>
+        </div>
+        <p class="mt-3 mb-2 text-caption text-muted">States</p>
+        <div class="flex flex-wrap gap-2">
+          <Button>Default</Button>
+          <Button class="is-hover">Hover</Button>
+          <Button class="is-pressed">Pressed</Button>
+          <Button class="is-focus">Focus</Button>
+          <Button disabled>Disabled</Button>
+        </div>
+        <p class="mt-3 mb-2 text-caption text-muted">Outline states</p>
+        <div class="flex flex-wrap gap-2">
+          <Button variant="outline" class="is-hover">Hover</Button>
+          <Button variant="outline" class="is-pressed">Pressed</Button>
+          <Button variant="outline" class="is-focus">Focus</Button>
+          <Button variant="outline" disabled>Disabled</Button>
+        </div>
+      </section>
+      <section class="panel flex flex-col gap-3">
+        <h2 class="panel-title mb-1!">Fields</h2>
+        <Field id="search" label="Search desks" type="search" placeholder="Search desks" />
+        <div class="flex flex-wrap items-center gap-3">
+          <Select label="Desktop width" options={["100 cm", "120 cm", "140 cm"]} value="120 cm" />
+          <Stepper label="Quantity" />
+        </div>
+        <Field id="email" label="Email" type="email" value="ana@" error="Enter an email like name@example.com." />
+        <Field id="password" label="Password" type="password" placeholder="Password" />
+        <Field id="disabled" label="Disabled field" placeholder="Disabled" disabled />
+      </section>
+      <section class="panel">
+        <h2 class="panel-title">Selectors</h2>
+        <p class="mb-2 text-caption text-muted">Desktop width</p>
+        <ChoiceChips name="width" label="Desktop width" value="120" options={[{ value: "100", label: "100 cm" }, { value: "120", label: "120 cm" }, { value: "140", label: "140 cm", disabled: true }]} />
+        <DimensionLine class="mt-3">120 cm selected, 140 cm sold out</DimensionLine>
+        <p class="mt-3 mb-2 text-caption text-muted">Finish</p>
+        <SwatchPicker name="finish" finishes={finishes} value="oak" />
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2 class="panel-title">Product cards</h2>
+      <div class="ds-cards">
+        <ProductCard name="Atlas study desk" image={study} alt="A study desk by a window" tile="study" price="$229" width="120 cm" badge={{ tone: "new", label: "New" }} />
+        <ProductCard name="Arcade gaming desk" image={gaming} alt="A gaming desk with a monitor" tile="gaming" price="$289" width="120 cm" />
+        <ProductCard name="Ledger office desk" image={office} alt="A wall desk with a chair" tile="office" price="$210" was="$250" width="120 cm" badge={{ tone: "sale", label: "16% off" }} />
+        <ProductCard name="Sprout kids desk" image={kids} alt="A kids desk with storage boxes" tile="kids" price="$129" width="120 cm" />
+      </div>
+    </section>
+
+    <div class="ds-row ds-custom">
+      <section class="panel">
+        <h2 class="panel-title">Customizer</h2>
+        <Customizer client:load>
+          <div class="stage">
+            <Image src={customizer} alt="A wooden desk with a chair" width={960} />
+            <DimensionLine class="mt-2">120 cm</DimensionLine>
+          </div>
+        </Customizer>
+      </section>
+      <section class="panel flex flex-col gap-3">
+        <h2 class="panel-title mb-1!">Navigation</h2>
+        <HeaderBar />
+        <Tabs label="Categories" items={[...categories, "Customize"].map((label) => ({ label, href: "#", current: label === "Study" }))} />
+        <Breadcrumb items={[{ label: "Home", href: "#" }, { label: "Study", href: "#" }, { label: "Atlas study desk" }]} />
+        <ChoiceChips name="filter" label="Category filter" tone="ink" value="All" options={["All", ...categories].map((label) => ({ value: label, label }))} />
+      </section>
+    </div>
+
+    <div class="ds-row ds-bottom">
+      <section class="panel">
+        <h2 class="panel-title">Thumbnails</h2>
+        <div class="ds-thumbs" data-thumbs>
+          <Thumbnail label="Front" image={front} selected />
+          <Thumbnail label="Side" image={side} />
+          <Thumbnail label="Angle" image={angle} />
+          <Thumbnail label="Top" image={top} />
+          <Thumbnail label="Drawer" image={drawer} />
+          <Thumbnail label="3D view"><RotateCw stroke-width={1.75} aria-hidden="true" /></Thumbnail>
+        </div>
+      </section>
+      <section class="panel">
+        <h2 class="panel-title">Badges</h2>
+        <div class="flex flex-wrap gap-2">
+          <Badge tone="new">New</Badge>
+          <Badge tone="bestseller">Bestseller</Badge>
+          <Badge tone="sale">16% off</Badge>
+          <Badge tone="stock">In stock</Badge>
+          <Badge tone="custom">Customizable</Badge>
+          <Badge tone="soldout">Sold out</Badge>
+        </div>
+        <h2 class="panel-title mt-4">Icons</h2>
+        <div class="flex flex-wrap justify-between gap-3">
+          {icons.map((Icon) => <Icon stroke-width={1.75} aria-hidden="true" />)}
+        </div>
+        <p class="mt-3 text-caption text-muted">Lucide, 24px, 1.75 stroke</p>
+      </section>
+      <section class="panel">
+        <h2 class="panel-title">Space and radius</h2>
+        <ul class="flex flex-col gap-3">
+          {spaces.map((space) => (
+            <li class="flex items-center gap-2 text-caption text-muted">
+              <span class="h-2.5 bg-primary" style={`width: calc(var(--spacing) * ${space / 2})`}></span>
+              {space}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-4 flex gap-2">
+          {radii.map(([label, radius]) => (
+            <span class={`grid size-12 place-items-center border-[1.5px] border-ink text-caption ${radius}`}>{label}</span>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2 class="panel-title">More states</h2>
+      <p class="mb-2 text-caption text-muted">Not drawn on the sheet: default, hover, pressed, focus, disabled.</p>
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap gap-3 rounded-lg bg-ink p-4">
+          <Button variant="on-ink">Default</Button>
+          <Button variant="on-ink" class="is-hover">Hover</Button>
+          <Button variant="on-ink" class="is-pressed">Pressed</Button>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <IconButton label="Icon default"><Search stroke-width={1.75} /></IconButton>
+          <IconButton label="Icon hover" class="is-hover"><Search stroke-width={1.75} /></IconButton>
+          <IconButton label="Icon pressed" class="is-pressed"><Search stroke-width={1.75} /></IconButton>
+          <IconButton label="Icon focus" class="is-focus"><Search stroke-width={1.75} /></IconButton>
+          <IconButton label="Icon disabled" disabled><Search stroke-width={1.75} /></IconButton>
+        </div>
+        <div class="flex flex-wrap items-start gap-3">
+          <Field id="state-hover" label="Hover field" placeholder="Hover" state="is-hover" />
+          <Field id="state-focus" label="Focus field" placeholder="Focus" state="is-focus" />
+          <Select label="Select hover" options={["Hover"]} state="is-hover" />
+          <Select label="Select focus" options={["Focus"]} state="is-focus" />
+          <Select label="Select disabled" options={["Disabled"]} disabled />
+        </div>
+        <ChoiceChips name="chip-states" label="Chip states" value="" options={[{ value: "a", label: "Default" }, { value: "b", label: "Hover", state: "is-hover" }, { value: "c", label: "Focus", state: "is-focus" }, { value: "d", label: "Disabled", disabled: true }]} />
+        <SwatchPicker name="swatch-states" value="" finishes={[{ ...finishes[0], id: "d", name: "Default" }, { ...finishes[1], id: "h", name: "Hover", state: "is-hover" }, { ...finishes[2], id: "f", name: "Focus", state: "is-focus" }, { ...finishes[3], id: "x", name: "Disabled", disabled: true }]} />
+        <Tabs label="Tab states" items={[{ label: "Default", href: "#" }, { label: "Hover", href: "#", state: "is-hover" }, { label: "Focus", href: "#", state: "is-focus" }, { label: "Current", href: "#", current: true }]} />
+        <div class="ds-thumbs max-w-md">
+          <Thumbnail label="Hover" image={top} state="is-hover" />
+          <Thumbnail label="Focus" image={top} state="is-focus" />
+        </div>
+        <div class="ds-cards">
+          <ProductCard name="Sprout kids desk" image={kids} alt="A kids desk with storage boxes" tile="kids" price="$129" width="120 cm" badge={{ tone: "bestseller", label: "Bestseller" }} soldOut />
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const group = document.querySelector("[data-thumbs]");
+  group?.addEventListener("click", (event) => {
+    const picked = (event.target as Element).closest("button");
+    if (!picked) return;
+    group.querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", String(button === picked)));
+  });
+</script>

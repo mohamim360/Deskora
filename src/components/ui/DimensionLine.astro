@@ -1,0 +1,7 @@
+---
+const { onInk = false, class: className } = Astro.props;
+---
+
+<div class:list={["dimension", onInk && "dimension-on-ink", className]}>
+  <span><slot /></span>
+</div>

@@ -1,0 +1,18 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  label: string;
+  image?: ImageMetadata;
+  selected?: boolean;
+  state?: "is-hover" | "is-pressed" | "is-focus";
+}
+const { label, image, selected = false, state } = Astro.props;
+---
+
+<div class="thumb-item">
+  <button type="button" class:list={["thumb", state]} aria-pressed={selected ? "true" : "false"} aria-label={label}>
+    {image ? <Image src={image} alt="" width={440} /> : <slot />}
+  </button>
+  <span aria-hidden="true">{label}</span>
+</div>

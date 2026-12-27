@@ -1,0 +1,35 @@
+---
+import { Minus, Plus } from "@lucide/astro";
+
+interface Props {
+  label: string;
+  value?: number;
+  min?: number;
+  max?: number;
+  class?: string;
+}
+const { label, value = 1, min = 1, max = 99, class: className } = Astro.props;
+---
+
+<div class:list={["stepper", className]} role="group" aria-label={label} data-stepper data-min={min} data-max={max}>
+  <button type="button" class="btn btn-outline" data-step="-1" aria-label="Decrease" disabled={value <= min}><Minus size={16} /></button>
+  <output aria-live="polite">{value}</output>
+  <button type="button" class="btn btn-outline" data-step="1" aria-label="Increase" disabled={value >= max}><Plus size={16} /></button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-stepper]").forEach((root) => {
+    const output = root.querySelector("output")!;
+    const buttons = root.querySelectorAll<HTMLButtonElement>("[data-step]");
+    const min = Number(root.dataset.min);
+    const max = Number(root.dataset.max);
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = Math.min(max, Math.max(min, Number(output.textContent) + Number(button.dataset.step)));
+        output.textContent = String(next);
+        buttons[0].disabled = next <= min;
+        buttons[1].disabled = next >= max;
+      });
+    });
+  });
+</script>

@@ -15,6 +15,7 @@ This file is the project's memory: it holds every decision that is still true. P
 - Categories: Study, Gaming, Office, Kids.
 - Options: finish (color) and desktop width (100, 120, 140 cm). Each combination is a Wix variant.
 - Recolorable parts: tabletop, legs, drawer, handles. Show only the parts a model has.
+- No ratings, reviews or wishlist until a data source exists.
 - Seed catalog: `seed/desk-catalog/` (`catalog.json`, `readme.md`, photos, models). Start with 4 products.
 
 ## Commands
@@ -50,7 +51,7 @@ Every tool here changes fast. Never assume a version. Read declared ranges in `p
 Each tool has one job. Ask before moving a responsibility to a different tool. Close-outs fill in details here.
 
 - **Hosting, deploys, secrets:** Wix (CLI). Secrets are declared in `astro.config.mjs` with `envField` and set with `wix env set`; read server secrets from `astro:env/server`.
-- **UI:** our own primitives in `src/components/ui/`, built from the design system sheet. Pages compose them; callers pass layout classes only, and a caller needing a new color means a variant is missing. React islands use React twins of the primitives with the same classes; keep them in step.
+- **UI:** our own primitives in `src/components/ui/`, built from the design system sheet. Pages compose them; callers pass layout classes only, and a caller needing a new color means a variant is missing. React islands use React twins of the primitives with the same classes; keep them in step. `/design-system` (dev only) shows every component and state; add new ones there.
 - **Mock data:** until a page is wired to Wix, it reads `src/data/mock.ts`, shaped exactly like the storefront DTOs the `wix-headless-kit` skill ships (`storefront/app/wix/storefront/types.ts` in the templates it downloads), so wiring it is a swap, not a rewrite.
 - **Catalog, cart, checkout, orders:** Wix Stores and Wix eCommerce (Wix's hosted checkout), through the data layer and hooks shipped by `wix-headless-kit` (`src/wix/storefront/`, `src/hooks/storefront/`). Don't rewrite that logic. Its UI components are used only where they match the designs, and they use theme tokens we don't define (`bg-foreground`, `text-muted-foreground`, `rounded-control`…): alias them in `global.css` before mounting one. The kit's deploy never overwrites existing files, so merge its pieces into our layout by hand. Seed inputs and scripts live in git-ignored `.seed/`.
 - **Images (product, category and page photos):** before any image work, ask the user where images come from, unless this file already records the answer:
@@ -58,6 +59,7 @@ Each tool has one job. Ask before moving a responsibility to a different tool. C
   - Wix AI generation: costs Wix AI credits, so ask first, and check the site is eligible for credits before planning a run or a regeneration. Generate every finish of a product from one shared, detailed shape description, or the finishes come out as different desks;
   - a stock source (Unsplash, Pexels or another): check the license, and record each photo's source and credit.
 
+  Design system placeholders: Unsplash stock photos, credited in `src/assets/design-system/CREDITS.md`. Ask again before product photos.
   Record the answer here. Once photos are uploaded to Wix, ask whether to remove local copies from `public/`, since everything there ships with the site. When product photos come from Wix AI or a stock source, matching 3D models don't exist yet: the report's **You need to** says so and explains how to make them (see 3D models).
 - **Other data (3D model links, saved designs):** Wix CMS site collections, created by API (`POST /wix-data/v2/collections`) and keyed by product ID as a text field, because CMS can't reference Stores products. Member-owned data uses `SITE_MEMBER_AUTHOR` read/update/remove and `SITE_MEMBER` insert, read and written from the browser as the member; filter on `_owner` = the member's `id` (not `contactId`).
 - **Accounts:** Wix Members through `@wix/astro`'s built-in `/api/auth/*` routes and the `wix-headless-kit` members data layer. No custom callback pages. Before planning signup, probe the site's signup policy with one JSON POST to `/api/auth/signup`: Wix may require reCAPTCHA by default. `@wix/astro` has no reset route, so forgot password calls Send Recovery Email. Signup takes only email and password; save names afterwards with `updateMember`.
@@ -97,6 +99,9 @@ Designs arrive as images attached to the prompt (design system, home, sign in, c
 - **React islands:** commit range inputs on the native `change` event, not React's per-step `onChange`. Async results that update state need a revision check.
 - **3D:** check a model's separate parts before writing color presets; fused parts can't be recolored apart. Neutral shading needs local normalization, or two-tone parts turn gray. glTF Transform's `simplify` needs an explicit `error`. Frame a model standing on the floor yourself (drei `Bounds` misframes it). List lazily imported 3D packages in `vite.optimizeDeps.include`, or the dev server reloads mid-request.
 - **Astro 7:** `compressHTML` follows JSX whitespace rules, so a line break between inline elements can drop the space; write `{" "}` where it matters. Upgrade Astro and its Wix and React integrations in one install: npm rejected doing it in steps.
+- **Tailwind theme:** unused theme variables are dropped, so declare colors with `@theme static`.
+- **`wix dev` startup:** a request that arrives before `@wix/astro` finishes starting never gets an answer. Wait for startup and give requests a time limit.
+- **Local production preview:** `astro preview` finds no build output with the Wix adapter.
 
 ## How we build features
 

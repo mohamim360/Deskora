@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"select"> & { label: string; options: string[]; value?: string; state?: "is-hover" | "is-pressed" | "is-focus" };
+const { label, options, value, state, class: className, ...rest } = Astro.props;
+---
+
+<select class:list={["select", state, className]} aria-label={label} {...rest}>
+  {options.map((option) => <option selected={option === value}>{option}</option>)}
+</select>

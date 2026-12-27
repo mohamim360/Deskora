@@ -1,0 +1,21 @@
+---
+/** Single choice shown as pills: desktop width ("soft") or part and filter ("ink"). */
+interface Props {
+  name: string;
+  label: string;
+  options: { value: string; label: string; disabled?: boolean; state?: "is-hover" | "is-pressed" | "is-focus" }[];
+  value: string;
+  tone?: "soft" | "ink";
+  class?: string;
+}
+const { name, label, options, value, tone = "soft", class: className } = Astro.props;
+---
+
+<div class:list={["flex flex-wrap gap-2", className]} role="radiogroup" aria-label={label}>
+  {options.map((option) => (
+    <label class={`choice choice-${tone}`}>
+      <input type="radio" name={name} value={option.value} checked={option.value === value} disabled={option.disabled} />
+      <span class:list={["chip choice-face", option.state]}>{option.label}</span>
+    </label>
+  ))}
+</div>

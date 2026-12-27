@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import Badge from "./Badge.astro";
+import Button from "./Button.astro";
+import DimensionLine from "./DimensionLine.astro";
+import Price from "./Price.astro";
+
+interface Props {
+  name: string;
+  image: ImageMetadata;
+  alt: string;
+  tile: "study" | "gaming" | "office" | "kids";
+  price: string;
+  was?: string;
+  width: string;
+  badge?: { tone: "new" | "sale" | "bestseller"; label: string };
+  soldOut?: boolean;
+}
+const { name, image, alt, tile, price, was, width, badge, soldOut = false } = Astro.props;
+---
+
+<article class="flex flex-col">
+  <div class={`tile tile-${tile}`}>
+    <Image src={image} alt={alt} width={640} />
+    {badge && <Badge tone={badge.tone} class="absolute top-4 left-4">{badge.label}</Badge>}
+  </div>
+  <DimensionLine class="mt-2">{width}</DimensionLine>
+  <h3 class="mt-2 font-sans text-body font-bold">{name}</h3>
+  <div class="mt-3 flex items-center justify-between gap-2">
+    <Price price={price} was={was} />
+    <Button disabled={soldOut}>{soldOut ? "Sold out" : "Add to cart"}</Button>
+  </div>
+</article>
