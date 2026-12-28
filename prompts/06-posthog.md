@@ -1,6 +1,6 @@
 # 06 · PostHog analytics and error tracking
 
-Status: approved
+Status: done
 
 **Request:** Add PostHog to the site using the PostHog instrument product analytics and
 instrument error tracking skills. Turn on page analytics, heatmaps, session
@@ -43,7 +43,7 @@ The dashboard and funnel (answer: wait for the store pages; no product page, car
 ## Steps
 
 - [x] 1. Options, masking, clean-up and `track()` (check: `npm run check`; a pageview request leaves the browser).
-- [ ] 2. Member identify and reset (check: the attribute on signed-out pages; you check signed-in).
+- [x] 2. Member identify and reset (check: the attribute on signed-out pages; you check signed-in).
 - [x] 3. The five events (check: a safe one, password reset for a made-up address, is sent).
 - [x] 4. Server error capture (check: build; a forced browser error is sent).
 - [x] 5. Build and confirm no page changed visually (check: `npm run build`).
@@ -71,3 +71,16 @@ The dashboard and funnel (answer: wait for the store pages; no product page, car
 - PostHog billing applies beyond its free tier; the replay scanners set up by the wizard spend credits once recordings exist.
 
 ## Result
+
+Built and tested on localhost; not released. Checked in PostHog on 2026-12-29 (last 7 days): pageviews, 5 replays, 37 heatmap points, exceptions, a `signed_in` event and visits identified by member ID (GUID shaped). No page address held a query string and no person had an email.
+
+Differences from the plan:
+
+- Added `enable_recording_console_log: false`: replay copied console errors, email included, past the scrubbing.
+- Not seen in PostHog: the reset to anonymous after sign out, and `profile_saved`.
+- The dashboard and funnel wait for the store pages. It will be called "Deskora".
+
+Lessons:
+
+- Check captured payloads, not only that requests leave: replay is a second path for the same text.
+- The PostHog wizard changes the repo and the PostHog project (scouts, scanners, Support). Read its diff before building on it.
