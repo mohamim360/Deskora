@@ -11,7 +11,7 @@ const { name, class: className } = Astro.props;
 <details class:list={["account-menu", className]}>
   <summary class="icon-btn" aria-label="Account menu"><User stroke-width={1.75} aria-hidden="true" /></summary>
   <div class="account-menu-panel">
-    <p class="account-menu-name">{name}</p>
+    <p class="account-menu-name ph-no-capture">{name}</p>
     <a class="site-menu-link" href="/account">My account</a>
     <form method="post" action="/api/auth/logout?returnToUrl=/">
       <button type="submit" class="site-menu-link account-menu-action">Sign out</button>

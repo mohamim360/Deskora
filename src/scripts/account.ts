@@ -1,5 +1,6 @@
 /* Saves the member's name, as the member, from the browser. */
 import { members } from "@wix/members";
+import { track } from "./analytics";
 
 const NEW_MEMBER = "deskora:new-member";
 
@@ -29,6 +30,7 @@ if (form) {
       notice.textContent = saved;
       notice.dataset.tone = "info";
       sessionStorage.removeItem(NEW_MEMBER);
+      track("profile_saved");
     } catch {
       notice.textContent = "We couldn't save your name. Try again.";
       delete notice.dataset.tone;

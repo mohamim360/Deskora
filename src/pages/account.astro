@@ -19,7 +19,7 @@ const since = member?.memberSince
 const home = "/";
 ---
 
-<Base title="Your account · Deskora" noindex>
+<Base title="Your account · Deskora" noindex memberId={member?.id}>
   <div class="account">
     <SiteHeader href={home} links={headerLinks} session={session} />
     <main class="account-main">

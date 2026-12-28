@@ -9,3 +9,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 03 | [Home page](03-home-page.md) | done |
 | 04 | [Sign in and create account](04-auth-pages.md) | done |
 | 05 | [Member accounts](05-member-accounts.md) | done |
+| 06 | [PostHog analytics and error tracking](06-posthog.md) | approved |

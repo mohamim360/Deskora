@@ -7,12 +7,14 @@ interface Props {
   title: string;
   noindex?: boolean;
   description?: string;
+  /** For analytics: the member's ID, "" when signed out, undefined when unknown. */
+  memberId?: string;
 }
-const { title, noindex = false, description } = Astro.props;
+const { title, noindex = false, description, memberId } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-member={memberId}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,6 +24,9 @@ const { title, noindex = false, description } = Astro.props;
     {description && <meta name="description" content={description} />}
     <Font cssVariable="--font-bricolage" preload />
     <Font cssVariable="--font-instrument" preload />
+    <script>
+      import "../scripts/analytics";
+    </script>
   </head>
   <body>
     <slot />

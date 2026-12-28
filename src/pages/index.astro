@@ -26,7 +26,7 @@ const columns = [
 ---
 
 {/* noindex while the products and prices are placeholders. */}
-<Base title="Deskora: desks to make room to focus" description="Study, gaming, office and kids desks. Pick a width and color each part." noindex>
+<Base memberId={session.loggedIn ? session.member?.id : ""} title="Deskora: desks to make room to focus" description="Study, gaming, office and kids desks. Pick a width and color each part." noindex>
   <div class="home">
     <SiteHeader href={home} links={headerLinks} session={session} />
     <main class="home-main">

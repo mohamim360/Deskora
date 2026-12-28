@@ -1,0 +1,82 @@
+/* PostHog in the browser: initialized once, here. Nothing else imports posthog-js; use track(). */
+import posthog from "posthog-js";
+
+/** Every event of our own. No property may carry personal data or text the shopper typed. */
+type Events = {
+  signed_up: { method: "email" };
+  signed_in: { method: "email" };
+  google_sign_in_started: Record<never, never>;
+  password_reset_requested: Record<never, never>;
+  profile_saved: Record<never, never>;
+};
+
+const token = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN;
+const host = import.meta.env.PUBLIC_POSTHOG_HOST;
+
+const withoutQuery = (url: string) => url.split(/[?#]/)[0];
+const withoutEmails = (text: string) => text.replace(/[^\s@"'<>]+@[^\s@"'<>]+\.[^\s@"'<>]+/g, "[email]");
+
+/** Drop query strings from captured addresses and email addresses from error messages. */
+function scrub(properties: Record<string, any> | undefined) {
+  if (!properties) return;
+  for (const [key, value] of Object.entries(properties)) {
+    if (/(url|referrer)$/.test(key) && typeof value === "string") properties[key] = withoutQuery(value);
+  }
+  if (properties.$heatmap_data) {
+    const merged: Record<string, unknown[]> = {};
+    for (const [url, points] of Object.entries(properties.$heatmap_data as Record<string, unknown[]>)) {
+      (merged[withoutQuery(url)] ??= []).push(...points);
+    }
+    properties.$heatmap_data = merged;
+  }
+  for (const exception of properties.$exception_list ?? []) {
+    if (typeof exception.value === "string") exception.value = withoutEmails(exception.value);
+  }
+}
+
+/** The server writes the member ID on <html>: empty when signed out, absent when the page doesn't know. */
+function linkMember() {
+  const member = document.documentElement.dataset.member;
+  if (member === undefined) return;
+  const identified = posthog.get_distinct_id() !== posthog.get_property("$device_id");
+  if (identified && posthog.get_distinct_id() !== member) posthog.reset();
+  if (member) posthog.identify(member);
+}
+
+let ready = false;
+if (token && host) {
+  try {
+    posthog.init(token, {
+      api_host: host,
+      defaults: "2026-08-30",
+      capture_heatmaps: true,
+      capture_exceptions: true,
+      // Elements with the ph-no-capture class are left out of replays and autocapture.
+      session_recording: { maskAllInputs: true },
+      // Replay would copy console errors unscrubbed; errors are reported as exceptions instead.
+      enable_recording_console_log: false,
+      mask_personal_data_properties: true,
+      before_send: (event) => {
+        scrub(event?.properties);
+        scrub(event?.$set);
+        scrub(event?.$set_once);
+        return event;
+      },
+    });
+    ready = true;
+    linkMember();
+  } catch {
+    // Analytics must never break the page.
+  }
+} else if (import.meta.env.DEV) {
+  console.warn("PostHog is not configured: set PUBLIC_POSTHOG_PROJECT_TOKEN and PUBLIC_POSTHOG_HOST in .env.");
+}
+
+export function track<E extends keyof Events>(event: E, ...[properties]: keyof Events[E] extends never ? [] : [Events[E]]) {
+  if (!ready) return;
+  try {
+    posthog.capture(event, properties);
+  } catch {
+    // Analytics must never break the page.
+  }
+}

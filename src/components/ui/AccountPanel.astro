@@ -19,10 +19,10 @@ const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => wor
 
 <div class="account-panel">
   <section class="account-card account-profile">
-    <span class="account-avatar" data-initials aria-hidden="true">{initials}</span>
-    <p class="account-name" data-name>{name}</p>
+    <span class="account-avatar ph-no-capture" data-initials aria-hidden="true">{initials}</span>
+    <p class="account-name ph-no-capture" data-name>{name}</p>
     <ul class="account-facts">
-      <li><Mail size={20} stroke-width={1.75} aria-hidden="true" /><span class="sr-only">Email</span><span>{email}</span></li>
+      <li><Mail size={20} stroke-width={1.75} aria-hidden="true" /><span class="sr-only">Email</span><span class="ph-no-capture">{email}</span></li>
       {since && <li><CalendarDays size={20} stroke-width={1.75} aria-hidden="true" /><span>Member since {since}</span></li>}
     </ul>
     <form method="post" action="/api/auth/logout?returnToUrl=/">
