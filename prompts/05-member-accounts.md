@@ -1,6 +1,6 @@
 # 05 · Member accounts
 
-Status: review
+Status: approved
 
 **Request:** Connect my project from this folder to wix business solutions using
 wix.com/headless/skill.md. Start with member accounts for the sign in and create account pages we built, including Google sign in, email verification and
@@ -48,8 +48,8 @@ Stores, cart, orders, saved designs, Facebook, changing email or password on `/a
 
 ## Steps
 
-- [ ] 1. Install the Members Area app and add the redirect URIs (check: read both back by API).
-- [ ] 2. Add `@wix/members` and the kit data layer (check: `npm run check`).
+- [x] 1. Install the Members Area app and add the redirect URIs (check: read both back by API).
+- [x] 2. Add `@wix/members` and the kit data layer (check: `npm run check`).
 - [ ] 3. Sign in, verification step and Google (check: wrong password shows the error; Google reaches Google).
 - [ ] 4. Create account with reCAPTCHA (check: widget loads, request carries a token).
 - [ ] 5. Forgot password page and route (check: same message for any email).
