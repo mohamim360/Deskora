@@ -36,11 +36,25 @@
 
 /* Account page */
 .account { max-width: 90rem; margin-inline: auto; padding: 0 1rem 2rem; }
-.account-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 34rem; margin-inline: auto; }
+.account-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 60rem; margin-inline: auto; }
+.account-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .account-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; }
-.account-facts { display: grid; gap: 1rem; }
-.account-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
-.account-main > form { justify-self: start; }
+.account-profile { justify-items: center; gap: 1rem; }
+.account-profile > form { width: 100%; margin-top: 0.5rem; }
+.account-avatar { width: 6rem; height: 6rem; }
+.account-badge { width: 2.5rem; height: 2.5rem; flex: none; }
+.account-facts { display: grid; gap: 0.5rem; justify-items: center; max-width: 100%; }
+.account-facts li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.account-facts svg { flex: none; }
+.account-fields, .account-names { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.account-save { justify-self: start; }
+@media (min-width: 40rem) {
+  .account-card { padding: 2rem; }
+  .account-names { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 64rem) {
+  .account-panel { grid-template-columns: 20rem minmax(0, 1fr); }
+}
 [data-captcha]:empty { display: none; }
 
 /* Home page */

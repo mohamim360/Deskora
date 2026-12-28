@@ -443,10 +443,14 @@
   .account-menu-name { padding: 0.75rem 1rem; color: var(--color-muted); font-size: var(--text-small); overflow-wrap: anywhere; }
   .account-menu-action { width: 100%; text-align: left; cursor: pointer; }
   .auth-note { margin-top: 0.5rem; color: var(--color-muted); }
-  body:has(.account) { background: var(--color-surface); }
-  .account-card { border: 1px solid var(--color-border); border-radius: var(--radius-2xl); }
-  .account-facts dt { color: var(--color-muted); font-size: var(--text-small); }
-  .account-facts dd { font-weight: 700; overflow-wrap: anywhere; }
+  .account-card { border: 1px solid var(--color-border); border-radius: var(--radius-2xl); background: var(--color-surface); }
+  .account-profile { background: var(--color-cream); border-color: transparent; text-align: center; }
+  .account-avatar, .account-badge { display: grid; place-items: center; border-radius: var(--radius-pill); }
+  .account-avatar { background: var(--color-primary); color: var(--color-on-ink); font-size: var(--text-h2); font-weight: 700; }
+  .account-badge { background: var(--color-primary-soft); color: var(--color-primary); }
+  .account-name { font-size: var(--text-h3); line-height: var(--text-h3--line-height); font-weight: 700; overflow-wrap: anywhere; }
+  .account-facts { color: var(--color-muted); font-size: var(--text-small); overflow-wrap: anywhere; }
+  .account-heading { display: flex; align-items: center; gap: 0.75rem; font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
 
   /* Sign in and create account */
   body:has(.auth) { background: var(--color-surface); }

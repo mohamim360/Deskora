@@ -1,6 +1,6 @@
 # 05 · Member accounts
 
-Status: approved
+Status: done
 
 **Request:** Connect my project from this folder to wix business solutions using
 wix.com/headless/skill.md. Start with member accounts for the sign in and create account pages we built, including Google sign in, email verification and
@@ -54,7 +54,7 @@ Stores, cart, orders, saved designs, Facebook, changing email or password on `/a
 - [x] 4. Create account with reCAPTCHA (check: widget loads, request carries a token).
 - [x] 5. Forgot password page and route (check: same message for any email).
 - [x] 6. Header account menu and `/account`, added to `/design-system` (check: signed-out redirect; signed-in view after you sign in).
-- [ ] 7. Build, compare at 1440, 1024 and 390 (check: `npm run build`, screenshots; auth pages still fit a 1536x736 window).
+- [x] 7. Build, compare at 1440, 1024 and 390 (check: `npm run build`, screenshots; auth pages still fit a 1536x736 window).
 
 ## Files
 
@@ -82,3 +82,20 @@ Stores, cart, orders, saved designs, Facebook, changing email or password on `/a
 - No Wix AI credits or money.
 
 ## Result
+
+Built and tested locally; not released. The owner reported that signup, sign in and the rest work.
+
+Differences from the plan:
+
+- reCAPTCHA is the checkbox from the start. The invisible attempt was rejected on this site, so the shopper had to verify twice. The checkbox made create account the tallest form; short desktop windows got tighter spacing.
+- Added after the first build, on request: a redesigned `/account` with icons, as `AccountPanel.astro` (also on `/design-system`).
+- Added `src/wix/members/session.ts`, `src/scripts/{account,recaptcha}.ts` and `VerifyStep.astro`.
+- The new account panel was compared on `/design-system` with sample data, because a signed-in view needs a real account.
+
+Lessons:
+
+- Probe signup early: the site required reCAPTCHA, which the kit does not send.
+- `@wix/astro` 3.2.1 has no password reset route, whatever the kit playbook says.
+- A signed-in layout needs a component that takes plain props, or it can only be checked by signing in.
+
+Before release: Terms and Privacy pages.

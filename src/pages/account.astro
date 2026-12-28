@@ -1,8 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import Alert from "../components/ui/Alert.astro";
+import AccountPanel from "../components/ui/AccountPanel.astro";
 import Button from "../components/ui/Button.astro";
-import Field from "../components/ui/Field.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 import { headerLinks } from "../data/nav";
 import { getSession, memberName } from "../wix/members/session";
@@ -26,27 +25,22 @@ const home = "/";
     <main class="account-main">
       <h1 class="auth-title">Your account</h1>
       {member ? (
-        <section class="account-card">
-          <dl class="account-facts">
-            <div><dt>Name</dt><dd data-name>{memberName(member)}</dd></div>
-            <div><dt>Email</dt><dd>{member.loginEmail}</dd></div>
-            {since && <div><dt>Member since</dt><dd>{since}</dd></div>}
-          </dl>
-          <form method="post" data-profile data-id={member.id} data-email={member.loginEmail}>
-            <fieldset class="account-fields">
-              <Field id="first-name" label="First name" autocomplete="given-name" value={member.firstName} showLabel size="lg" required />
-              <Field id="last-name" label="Last name" autocomplete="family-name" value={member.lastName} showLabel size="lg" required />
-              <Alert data-notice hidden />
-              <Button type="submit" size="lg" data-busy-label="Saving…"><span data-label>Save name</span></Button>
-            </fieldset>
-          </form>
-        </section>
+        <AccountPanel
+          id={member.id}
+          name={memberName(member)}
+          email={member.loginEmail}
+          firstName={member.firstName}
+          lastName={member.lastName}
+          since={since}
+        />
       ) : (
+        <div>
         <p>Your profile details are unavailable right now. Try again in a moment.</p>
+        <form method="post" action="/api/auth/logout?returnToUrl=/">
+          <Button type="submit" variant="ink-outline" size="lg">Sign out</Button>
+        </form>
+        </div>
       )}
-      <form method="post" action="/api/auth/logout?returnToUrl=/">
-        <Button type="submit" variant="ink-outline" size="lg">Sign out</Button>
-      </form>
     </main>
   </div>
 </Base>

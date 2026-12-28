@@ -24,6 +24,7 @@ if (form) {
     try {
       await members.updateMember(form.dataset.id!, { contact: { firstName, lastName } });
       document.querySelector("[data-name]")!.textContent = `${firstName} ${lastName}`;
+      document.querySelector("[data-initials]")!.textContent = (firstName[0] + lastName[0]).toUpperCase();
       document.querySelectorAll(".account-menu-name").forEach((name) => (name.textContent = `${firstName} ${lastName}`));
       notice.textContent = saved;
       notice.dataset.tone = "info";

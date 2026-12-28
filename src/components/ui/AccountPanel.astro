@@ -1,0 +1,46 @@
+---
+import { CalendarDays, LogOut, Mail, Pencil, Save } from "@lucide/astro";
+import Alert from "./Alert.astro";
+import Button from "./Button.astro";
+import Field from "./Field.astro";
+
+interface Props {
+  id: string;
+  name: string;
+  email: string;
+  firstName?: string;
+  lastName?: string;
+  /** Already formatted; left out when unknown. */
+  since?: string;
+}
+const { id, name, email, firstName = "", lastName = "", since } = Astro.props;
+const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+---
+
+<div class="account-panel">
+  <section class="account-card account-profile">
+    <span class="account-avatar" data-initials aria-hidden="true">{initials}</span>
+    <p class="account-name" data-name>{name}</p>
+    <ul class="account-facts">
+      <li><Mail size={20} stroke-width={1.75} aria-hidden="true" /><span class="sr-only">Email</span><span>{email}</span></li>
+      {since && <li><CalendarDays size={20} stroke-width={1.75} aria-hidden="true" /><span>Member since {since}</span></li>}
+    </ul>
+    <form method="post" action="/api/auth/logout?returnToUrl=/">
+      <Button type="submit" variant="ink-outline" size="lg" class="w-full"><LogOut size={20} stroke-width={1.75} aria-hidden="true" />Sign out</Button>
+    </form>
+  </section>
+
+  <section class="account-card">
+    <h2 class="account-heading"><span class="account-badge"><Pencil size={20} stroke-width={1.75} aria-hidden="true" /></span>Edit your name</h2>
+    <form method="post" data-profile data-id={id} data-email={email}>
+      <fieldset class="account-fields">
+        <div class="account-names">
+          <Field id="first-name" label="First name" autocomplete="given-name" value={firstName} showLabel size="lg" required />
+          <Field id="last-name" label="Last name" autocomplete="family-name" value={lastName} showLabel size="lg" required />
+        </div>
+        <Alert data-notice hidden />
+        <Button type="submit" size="lg" class="account-save" data-busy-label="Saving…"><Save size={20} stroke-width={1.75} aria-hidden="true" /><span data-label>Save name</span></Button>
+      </fieldset>
+    </form>
+  </section>
+</div>
