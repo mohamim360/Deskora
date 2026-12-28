@@ -10,7 +10,11 @@ import SectionHeader from "../components/ui/SectionHeader.astro";
 import SiteFooter from "../components/ui/SiteFooter.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 import { headerLinks } from "../data/nav";
+import { getSession } from "../wix/members/session";
 import { categories, heroSlides, newArrivals, popular, promoImage } from "../data/mock";
+
+const session = await getSession();
+Astro.response.headers.set("Cache-Control", "private, no-store");
 
 // Pages that don't exist yet point here.
 const home = "/";
@@ -24,7 +28,7 @@ const columns = [
 {/* noindex while the products and prices are placeholders. */}
 <Base title="Deskora: desks to make room to focus" description="Study, gaming, office and kids desks. Pick a width and color each part." noindex>
   <div class="home">
-    <SiteHeader href={home} links={headerLinks} />
+    <SiteHeader href={home} links={headerLinks} session={session} />
     <main class="home-main">
       <HeroCarousel href={home} slides={heroSlides} />
 

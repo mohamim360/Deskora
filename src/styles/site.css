@@ -31,6 +31,18 @@
 .site-header-actions { display: flex; align-items: center; gap: 0.25rem; }
 .site-menu { inset: 4.5rem 1rem auto; width: auto; margin: 0; padding: 0.5rem; }
 
+.account-menu { position: relative; }
+.account-menu-panel { position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 10; width: 14rem; padding: 0.5rem; }
+
+/* Account page */
+.account { max-width: 90rem; margin-inline: auto; padding: 0 1rem 2rem; }
+.account-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 34rem; margin-inline: auto; }
+.account-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; }
+.account-facts { display: grid; gap: 1rem; }
+.account-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.account-main > form { justify-self: start; }
+[data-captcha]:empty { display: none; }
+
 /* Home page */
 .home { max-width: 90rem; margin-inline: auto; padding-inline: 1rem; padding-bottom: 1rem; }
 .home-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.75rem; margin-bottom: 3.75rem; }

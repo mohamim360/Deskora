@@ -1,0 +1,33 @@
+---
+import { User } from "@lucide/astro";
+
+interface Props {
+  name: string;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+---
+
+<details class:list={["account-menu", className]}>
+  <summary class="icon-btn" aria-label="Account menu"><User stroke-width={1.75} aria-hidden="true" /></summary>
+  <div class="account-menu-panel">
+    <p class="account-menu-name">{name}</p>
+    <a class="site-menu-link" href="/account">My account</a>
+    <form method="post" action="/api/auth/logout?returnToUrl=/">
+      <button type="submit" class="site-menu-link account-menu-action">Sign out</button>
+    </form>
+  </div>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>(".account-menu").forEach((menu) => {
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !menu.open) return;
+      menu.open = false;
+      menu.querySelector("summary")!.focus();
+    });
+  });
+</script>

@@ -50,9 +50,9 @@ Stores, cart, orders, saved designs, Facebook, changing email or password on `/a
 
 - [x] 1. Install the Members Area app and add the redirect URIs (check: read both back by API).
 - [x] 2. Add `@wix/members` and the kit data layer (check: `npm run check`).
-- [ ] 3. Sign in, verification step and Google (check: wrong password shows the error; Google reaches Google).
+- [x] 3. Sign in, verification step and Google (check: wrong password shows the error; Google reaches Google).
 - [ ] 4. Create account with reCAPTCHA (check: widget loads, request carries a token).
-- [ ] 5. Forgot password page and route (check: same message for any email).
+- [x] 5. Forgot password page and route (check: same message for any email).
 - [ ] 6. Header account menu and `/account`, added to `/design-system` (check: signed-out redirect; signed-in view after you sign in).
 - [ ] 7. Build, compare at 1440, 1024 and 390 (check: `npm run build`, screenshots; auth pages still fit a 1536x736 window).
 

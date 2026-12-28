@@ -29,7 +29,14 @@ import {
 
 export type { LoginResult, LoginState };
 
+/** reCAPTCHA Enterprise tokens, for a site that requires one. */
+export interface CaptchaTokens {
+  recaptchaToken?: string;
+  invisibleRecaptchaToken?: string;
+}
+
 export interface LoginOptions {
+  captcha?: CaptchaTokens;
   /** Same-site path to land on after a SUCCESS (ambient: the callback's destination). Default "/". */
   returnTo?: string;
 }
@@ -90,7 +97,7 @@ export async function registerMember(
   profile?: { firstName?: string; lastName?: string },
   options: LoginOptions = {},
 ): Promise<LoginResult> {
-  if (!membersAuth) return postAuthRoute("/api/auth/signup", { email, password, returnToUrl: safeReturnTo(options.returnTo) });
+  if (!membersAuth) return postAuthRoute("/api/auth/signup", { email, password, returnToUrl: safeReturnTo(options.returnTo), ...options.captcha });
   return finish((await membersAuth.register({ email, password, ...(profile ? { profile } : {}) })) as RawAuth);
 }
 

@@ -9,7 +9,15 @@ import Field from "../components/ui/Field.astro";
 import GoogleButton from "../components/ui/GoogleButton.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 import desks from "../assets/auth/desks-create.webp";
+import VerifyStep from "../components/ui/VerifyStep.astro";
 import { headerLinks } from "../data/nav";
+import { getSession, requestAuth, safePath } from "../wix/members/session";
+
+const returnTo = safePath(Astro.url.searchParams.get("returnTo"));
+const session = await getSession();
+if (session.loggedIn) return Astro.redirect(returnTo);
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const { captchaInvisibleSiteKey, captchaVisibleSiteKey } = requestAuth();
 
 // Pages that don't exist yet point here.
 const home = "/";
@@ -22,9 +30,10 @@ const home = "/";
       <AuthShell headline={["Save the desk", "you design"]} text="Create an account to keep your designs and follow your orders.">
         <img slot="art" class="auth-desk" src={desks.src} width={desks.width} height={desks.height} alt="A walnut desk and a graphite desk with blue legs" />
 
+        <div data-entry>
         <h1 class="auth-title">Create account</h1>
-        {/* No input has a name, so nothing typed here can be sent, even without the script. */}
-        <form method="post" data-auth="Accounts aren't open yet. Nothing was sent.">
+        {/* No input has a name: only the script sends what is typed, never a plain form post. */}
+        <form method="post" data-auth="create-account" data-return-to={returnTo}>
           <fieldset class="auth-fields">
             <div class="grid grid-cols-2 items-start gap-4">
               <Field id="first-name" label="First name" placeholder="First name" autocomplete="given-name" showLabel size="lg" data-rule="first-name" />
@@ -36,6 +45,7 @@ const home = "/";
             <Checkbox id="terms" data-rule="terms">
               I agree to the <a href={home}>Terms of Service</a> and <a href={home}>Privacy Policy</a>.
             </Checkbox>
+            <div data-captcha data-invisible-key={captchaInvisibleSiteKey} data-visible-key={captchaVisibleSiteKey}></div>
             <Alert data-notice hidden />
             <Button type="submit" size="lg" data-busy-label="Creating account…"><span data-label>Create account</span></Button>
             <Divider>or</Divider>
@@ -43,6 +53,8 @@ const home = "/";
           </fieldset>
         </form>
         <p class="auth-switch">Already have an account? <a class="link" href="/sign-in">Sign in</a></p>
+        </div>
+        <VerifyStep />
       </AuthShell>
     </main>
   </div>

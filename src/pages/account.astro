@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import Alert from "../components/ui/Alert.astro";
+import Button from "../components/ui/Button.astro";
+import Field from "../components/ui/Field.astro";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import { headerLinks } from "../data/nav";
+import { getSession, memberName } from "../wix/members/session";
+
+const session = await getSession();
+if (!session.loggedIn) return Astro.redirect("/sign-in?returnTo=/account");
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const { member } = session;
+const since = member?.memberSince
+  ? new Date(member.memberSince).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+  : "";
+
+// Pages that don't exist yet point here.
+const home = "/";
+---
+
+<Base title="Your account · Deskora" noindex>
+  <div class="account">
+    <SiteHeader href={home} links={headerLinks} session={session} />
+    <main class="account-main">
+      <h1 class="auth-title">Your account</h1>
+      {member ? (
+        <section class="account-card">
+          <dl class="account-facts">
+            <div><dt>Name</dt><dd data-name>{memberName(member)}</dd></div>
+            <div><dt>Email</dt><dd>{member.loginEmail}</dd></div>
+            {since && <div><dt>Member since</dt><dd>{since}</dd></div>}
+          </dl>
+          <form method="post" data-profile data-id={member.id} data-email={member.loginEmail}>
+            <fieldset class="account-fields">
+              <Field id="first-name" label="First name" autocomplete="given-name" value={member.firstName} showLabel size="lg" required />
+              <Field id="last-name" label="Last name" autocomplete="family-name" value={member.lastName} showLabel size="lg" required />
+              <Alert data-notice hidden />
+              <Button type="submit" size="lg" data-busy-label="Saving…"><span data-label>Save name</span></Button>
+            </fieldset>
+          </form>
+        </section>
+      ) : (
+        <p>Your profile details are unavailable right now. Try again in a moment.</p>
+      )}
+      <form method="post" action="/api/auth/logout?returnToUrl=/">
+        <Button type="submit" variant="ink-outline" size="lg">Sign out</Button>
+      </form>
+    </main>
+  </div>
+</Base>
+
+<script>
+  import "../scripts/account";
+</script>

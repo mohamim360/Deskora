@@ -26,6 +26,7 @@ import PromoPanel from "../components/ui/PromoPanel.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import SiteFooter from "../components/ui/SiteFooter.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
+import AccountMenu from "../components/ui/AccountMenu.astro";
 import Alert from "../components/ui/Alert.astro";
 import AuthShell from "../components/ui/AuthShell.astro";
 import Checkbox from "../components/ui/Checkbox.astro";
@@ -295,6 +296,7 @@ const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], [
 
     <section class="panel home-section">
       <h2 class="panel-title mb-0!">Account components</h2>
+      <div class="flex min-h-48 items-start justify-end"><AccountMenu name="Sample Shopper" /></div>
       <Field id="ds-labelled" label="Email" type="email" placeholder="Enter your email" showLabel size="lg" />
       <Field id="ds-eye" label="Password" type="password" placeholder="8 characters or more" showLabel size="lg" reveal="icon" />
       <Field id="ds-eye-bad" label="Confirm password" type="password" showLabel size="lg" reveal="icon" error="The passwords don't match." />
