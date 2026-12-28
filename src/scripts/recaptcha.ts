@@ -1,10 +1,9 @@
-/* Google reCAPTCHA Enterprise with Wix's site keys. Invisible first; a checkbox once Wix asks for one. */
-import type { CaptchaTokens } from "../wix/members/auth";
+/* The Google reCAPTCHA Enterprise checkbox, with Wix's site key. Wix rejects signup without its token,
+   and rejected the invisible kind on this site, so the box shows from the start. */
 
 interface Enterprise {
   ready(callback: () => void): void;
   render(container: HTMLElement, options: Record<string, unknown>): number;
-  execute(id: number): void;
   reset(id: number): void;
   getResponse(id: number): string;
 }
@@ -31,45 +30,31 @@ function load(): Promise<Enterprise> {
 }
 
 export function createCaptcha(host: HTMLElement) {
-  const loading = load();
-  loading.catch(() => {});
-  let invisible: number | undefined;
-  let visible: number | undefined;
-  let settle: (token: string) => void = () => {};
+  let id: number | undefined;
+  let pending: Promise<Enterprise> | undefined;
 
-  const slot = () => host.appendChild(document.createElement("div"));
+  /** Loads and draws the box once; a failed load can be tried again. */
+  const box = () =>
+    (pending ??= load().then(
+      (enterprise) => {
+        id = enterprise.render(host.appendChild(document.createElement("div")), { sitekey: host.dataset.siteKey });
+        return enterprise;
+      },
+      (error) => {
+        pending = undefined;
+        throw error;
+      },
+    ));
+  box().catch(() => {});
 
   return {
-    /** Tokens for one submit; null when the visitor still has to tick the box. */
-    async tokens(): Promise<CaptchaTokens | null> {
-      const enterprise = await loading.catch(load);
-      if (visible !== undefined) {
-        const token = enterprise.getResponse(visible);
-        return token ? { recaptchaToken: token } : null;
-      }
-      invisible ??= enterprise.render(slot(), {
-        sitekey: host.dataset.invisibleKey,
-        size: "invisible",
-        callback: (token: string) => settle(token),
-        "error-callback": () => settle(""),
-      });
-      enterprise.reset(invisible);
-      const token = await new Promise<string>((resolve) => {
-        const timer = window.setTimeout(() => resolve(""), 60_000);
-        settle = (value) => {
-          window.clearTimeout(timer);
-          resolve(value);
-        };
-        enterprise.execute(invisible!);
-      });
-      if (!token) throw new Error("reCAPTCHA gave no token");
-      return { invisibleRecaptchaToken: token };
+    /** The ticked box's token; empty when it isn't ticked or has expired. */
+    async token() {
+      return (await box()).getResponse(id!);
     },
-    /** Show the checkbox, or clear it for another try: a token works once. */
-    async challenge() {
-      const enterprise = await loading;
-      if (visible === undefined) visible = enterprise.render(slot(), { sitekey: host.dataset.visibleKey });
-      else enterprise.reset(visible);
+    /** A token works once: clear the box after each attempt. */
+    async reset() {
+      (await box()).reset(id!);
     },
   };
 }

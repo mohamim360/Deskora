@@ -17,7 +17,7 @@ const returnTo = safePath(Astro.url.searchParams.get("returnTo"));
 const session = await getSession();
 if (session.loggedIn) return Astro.redirect(returnTo);
 Astro.response.headers.set("Cache-Control", "private, no-store");
-const { captchaInvisibleSiteKey, captchaVisibleSiteKey } = requestAuth();
+const { captchaVisibleSiteKey } = requestAuth();
 
 // Pages that don't exist yet point here.
 const home = "/";
@@ -45,7 +45,7 @@ const home = "/";
             <Checkbox id="terms" data-rule="terms">
               I agree to the <a href={home}>Terms of Service</a> and <a href={home}>Privacy Policy</a>.
             </Checkbox>
-            <div data-captcha data-invisible-key={captchaInvisibleSiteKey} data-visible-key={captchaVisibleSiteKey}></div>
+            <div data-captcha data-site-key={captchaVisibleSiteKey}></div>
             <Alert data-notice hidden />
             <Button type="submit" size="lg" data-busy-label="Creating account…"><span data-label>Create account</span></Button>
             <Divider>or</Divider>

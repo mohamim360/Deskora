@@ -154,6 +154,9 @@
   .auth-card { padding: 1.5rem 2rem; }
   .auth-fields { gap: 0.75rem; margin-top: 0.75rem; }
   .auth-switch { margin-top: 0.75rem; }
+  /* The robot check makes this the tallest form. */
+  .auth-create .auth-card { padding-block: 1rem; }
+  .auth-create .auth-fields { gap: 0.5rem; }
 }
 
 @media (min-width: 64rem) and (max-height: 44rem) {

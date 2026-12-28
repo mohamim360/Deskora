@@ -157,19 +157,18 @@ if (main) {
   wire(main, async (done) => {
     const email = value(main, "email").trim();
     const password = value(main, "password");
-    let tokens = {};
+    let recaptchaToken = "";
     if (captcha) {
       try {
-        const solved = await captcha.tokens();
-        if (!solved) {
-          done();
-          notify(main, "Tick the box above, then try again.");
-          return;
-        }
-        tokens = solved;
+        recaptchaToken = await captcha.token();
       } catch {
         done();
-        notify(main, "The robot check didn't finish. Try again.");
+        notify(main, "The robot check didn't load. Check your connection and try again.");
+        return;
+      }
+      if (!recaptchaToken) {
+        done();
+        notify(main, "Tick “I'm not a robot”, then try again.");
         return;
       }
     }
@@ -178,8 +177,10 @@ if (main) {
       sessionStorage.setItem(NEW_MEMBER, JSON.stringify(names));
     }
     const result = signingUp
-      ? await registerMember(email, password, undefined, { returnTo, captcha: tokens })
+      ? await registerMember(email, password, undefined, { returnTo, captcha: { recaptchaToken } })
       : await loginMember(email, password, { returnTo });
+    // The token is spent, whatever the answer.
+    captcha?.reset().catch(() => {});
     if (result.state === "EMAIL_VERIFICATION_REQUIRED") {
       done();
       toStep(true);
@@ -188,13 +189,7 @@ if (main) {
     }
     if (settle(main, result)) return;
     done();
-    if (captcha && needsCaptcha(result.errorCode)) {
-      await captcha.challenge();
-      notify(main, "Tick the box above, then press Create account again.");
-    } else if (captcha) {
-      // The token is spent; a shown checkbox needs a new tick.
-      if (host!.childElementCount > 1) await captcha.challenge();
-    }
+    if (needsCaptcha(result.errorCode)) notify(main, "We couldn't confirm you're not a robot. Tick the box again.");
   });
 
   wire(verify, async (done) => {
