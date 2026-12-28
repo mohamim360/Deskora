@@ -1,6 +1,7 @@
 /* Validation, loading and outcomes for the sign in, create account and forgot password forms. */
 import { loginMember, registerMember, verifyMemberEmail } from "../wix/members/auth";
 import type { LoginResult } from "../wix/members/auth-core";
+import { track } from "./analytics";
 import { createCaptcha } from "./recaptcha";
 
 type Input = HTMLInputElement;
@@ -138,6 +139,7 @@ if (main) {
   /** True once the browser is on its way. */
   const settle = (form: HTMLFormElement, result: LoginResult) => {
     if (result.state === "SUCCESS" && result.redirectUrl) {
+      track(signingUp ? "signed_up" : "signed_in", { method: "email" });
       window.location.assign(result.redirectUrl);
       return true;
     }
@@ -210,6 +212,7 @@ if (main) {
   const google = main.querySelector<HTMLButtonElement>("[data-google]")!;
   google.addEventListener("click", () => {
     const done = busy(main, google);
+    track("google_sign_in_started");
     // Coming back with the Back button restores the page as it was left.
     window.addEventListener("pageshow", done, { once: true });
     window.location.assign(`/api/auth/login?idp=google&returnToUrl=${encodeURIComponent(returnTo)}`);
@@ -225,6 +228,7 @@ if (forgot) {
       body: JSON.stringify({ email: value(forgot, "email").trim() }),
     });
     done();
+    if (response.ok) track("password_reset_requested");
     notify(
       forgot,
       response.ok ? "If there's an account for that email, we've sent a link to reset the password." : "We couldn't send that. Try again.",
