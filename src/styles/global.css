@@ -457,6 +457,18 @@
     .auth-headline { font-size: var(--text-hero); line-height: var(--text-hero--line-height); }
   }
 
+  /* Short windows: smaller controls and headings, so the whole form fits. */
+  @media (min-width: 64rem) and (max-height: 56rem) {
+    .auth { --size-control-lg: var(--size-control); }
+    .auth-headline { font-size: var(--text-h1); line-height: var(--text-h1--line-height); }
+    .auth-lead { font-size: var(--text-body); line-height: var(--text-body--line-height); }
+    .auth-title { font-size: var(--text-h2); line-height: var(--text-h2--line-height); }
+  }
+  @media (min-width: 64rem) and (max-height: 44rem) {
+    .auth { --size-control-lg: var(--size-icon-button); }
+    .auth-title { font-size: var(--text-h3); line-height: var(--text-h3--line-height); }
+  }
+
   /* Thumbnail */
   .thumb-item { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; font-size: var(--text-caption); }
   .thumb {
