@@ -31,6 +31,32 @@
 .site-header-actions { display: flex; align-items: center; gap: 0.25rem; }
 .site-menu { inset: 4.5rem 1rem auto; width: auto; margin: 0; padding: 0.5rem; }
 
+.account-menu { position: relative; }
+.account-menu-panel { position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 10; width: 14rem; padding: 0.5rem; }
+
+/* Account page */
+.account { max-width: 90rem; margin-inline: auto; padding: 0 1rem 2rem; }
+.account-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 60rem; margin-inline: auto; }
+.account-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.account-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem; }
+.account-profile { justify-items: center; gap: 1rem; }
+.account-profile > form { width: 100%; margin-top: 0.5rem; }
+.account-avatar { width: 6rem; height: 6rem; }
+.account-badge { width: 2.5rem; height: 2.5rem; flex: none; }
+.account-facts { display: grid; gap: 0.5rem; justify-items: center; max-width: 100%; }
+.account-facts li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.account-facts svg { flex: none; }
+.account-fields, .account-names { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; min-width: 0; }
+.account-save { justify-self: start; }
+@media (min-width: 40rem) {
+  .account-card { padding: 2rem; }
+  .account-names { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 64rem) {
+  .account-panel { grid-template-columns: 20rem minmax(0, 1fr); }
+}
+[data-captcha]:empty { display: none; }
+
 /* Home page */
 .home { max-width: 90rem; margin-inline: auto; padding-inline: 1rem; padding-bottom: 1rem; }
 .home-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.75rem; margin-bottom: 3.75rem; }
@@ -142,6 +168,9 @@
   .auth-card { padding: 1.5rem 2rem; }
   .auth-fields { gap: 0.75rem; margin-top: 0.75rem; }
   .auth-switch { margin-top: 0.75rem; }
+  /* The robot check makes this the tallest form. */
+  .auth-create .auth-card { padding-block: 1rem; }
+  .auth-create .auth-fields { gap: 0.5rem; }
 }
 
 @media (min-width: 64rem) and (max-height: 44rem) {

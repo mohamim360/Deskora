@@ -10,7 +10,14 @@ import Field from "../components/ui/Field.astro";
 import GoogleButton from "../components/ui/GoogleButton.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 import desk from "../assets/auth/desk-sign-in.webp";
+import VerifyStep from "../components/ui/VerifyStep.astro";
 import { headerLinks } from "../data/nav";
+import { getSession, safePath } from "../wix/members/session";
+
+const returnTo = safePath(Astro.url.searchParams.get("returnTo"));
+const session = await getSession();
+if (session.loggedIn) return Astro.redirect(returnTo);
+Astro.response.headers.set("Cache-Control", "private, no-store");
 
 // Pages that don't exist yet point here.
 const home = "/";
@@ -27,14 +34,15 @@ const home = "/";
           <DesignCode class="auth-code" code="DK-120-OAK-INK-COB" />
         </Fragment>
 
+        <div data-entry>
         <h1 class="auth-title">Sign in</h1>
-        {/* No input has a name, so nothing typed here can be sent, even without the script. */}
-        <form method="post" data-auth="Sign in isn't open yet. Nothing was sent.">
+        {/* No input has a name: only the script sends what is typed, never a plain form post. */}
+        <form method="post" data-auth="sign-in" data-return-to={returnTo}>
           <fieldset class="auth-fields">
             <Field id="email" label="Email" type="email" placeholder="Enter your email" autocomplete="email" showLabel size="lg" data-rule="email" />
             <div>
               <Field id="password" label="Password" type="password" placeholder="Enter your password" autocomplete="current-password" showLabel size="lg" reveal="icon" data-rule="password" />
-              <p class="mt-2 text-right"><a class="link" href={home}>Forgot password?</a></p>
+              <p class="mt-2 text-right"><a class="link" href="/forgot-password">Forgot password?</a></p>
             </div>
             <Alert data-notice hidden />
             <Button type="submit" size="lg" data-busy-label="Signing in…"><span data-label>Sign in</span></Button>
@@ -43,6 +51,8 @@ const home = "/";
           </fieldset>
         </form>
         <p class="auth-switch">New to Deskora? <a class="link" href="/create-account">Create an account</a></p>
+        </div>
+        <VerifyStep />
       </AuthShell>
     </main>
   </div>
