@@ -1,0 +1,30 @@
+---
+import { House, RotateCw } from "@lucide/astro";
+import Base from "../layouts/Base.astro";
+import Button from "../components/ui/Button.astro";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import { headerLinks } from "../data/nav";
+
+// Asks Wix for nothing, not even who is signed in: that may be what failed.
+Astro.response.headers.set("Cache-Control", "private, no-store");
+// A failed sign-in lands on an API address, where trying again can't work.
+const retry = !Astro.url.pathname.startsWith("/api/");
+---
+
+<Base title="Something went wrong · Deskora" noindex>
+  <div class="account">
+    <SiteHeader href="/" links={headerLinks} accountHref="/account" />
+    <main class="message">
+      <h1 class="auth-title">Something went wrong</h1>
+      <p class="text-muted">{retry ? "This page didn't load. Try again in a moment." : "We couldn't finish that. Sign in and try again."}</p>
+      <div class="message-actions">
+        {retry ? (
+          <Button href={Astro.url.pathname + Astro.url.search} size="lg"><RotateCw size={20} stroke-width={1.75} aria-hidden="true" />Try again</Button>
+        ) : (
+          <Button href="/sign-in" size="lg">Sign in</Button>
+        )}
+        <Button href="/" size="lg" variant="ink-outline"><House size={20} stroke-width={1.75} aria-hidden="true" />Home page</Button>
+      </div>
+    </main>
+  </div>
+</Base>

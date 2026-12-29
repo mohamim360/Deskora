@@ -6,13 +6,13 @@ import Field from "./Field.astro";
 
 <div data-step hidden>
   <h1 class="auth-title">Check your email</h1>
-  <p class="auth-note">We sent you a code. Enter it to verify your email.</p>
+  <p class="auth-note">We sent a code to <strong class="ph-no-capture" data-email>your email</strong>. Can't find it? Check your spam folder.</p>
   <form method="post" data-verify>
     <fieldset class="auth-fields">
-      <Field id="code" label="Verification code" autocomplete="one-time-code" showLabel size="lg" data-rule="code" />
+      <Field id="code" label="Verification code" autocomplete="one-time-code" placeholder="Enter the code" showLabel size="lg" data-rule="code" />
       <Alert data-notice hidden />
       <Button type="submit" size="lg" data-busy-label="Verifying…"><span data-label>Verify email</span></Button>
     </fieldset>
   </form>
-  <p class="auth-switch"><button type="button" class="link" data-restart>Start again</button></p>
+  <p class="auth-switch"><button type="button" class="link" data-restart>Use a different email</button></p>
 </div>

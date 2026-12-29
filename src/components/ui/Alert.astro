@@ -1,6 +1,15 @@
 ---
+import { CircleAlert, CircleCheck, Info } from "@lucide/astro";
 import type { HTMLAttributes } from "astro/types";
-const { class: className, ...rest } = Astro.props as HTMLAttributes<"div">;
+
+type Props = HTMLAttributes<"div"> & { tone?: "error" | "success" | "info" };
+const { tone = "error", class: className, ...rest } = Astro.props;
 ---
 
-<div class:list={["alert", className]} role="alert" {...rest}><slot /></div>
+{/* All three icons are here so a script can change the tone; the styles show one. */}
+<div class:list={["alert", className]} role="alert" data-tone={tone} {...rest}>
+  <CircleAlert size={20} stroke-width={1.75} class="alert-error" aria-hidden="true" />
+  <CircleCheck size={20} stroke-width={1.75} class="alert-success" aria-hidden="true" />
+  <Info size={20} stroke-width={1.75} class="alert-info" aria-hidden="true" />
+  <p data-alert-text><slot /></p>
+</div>

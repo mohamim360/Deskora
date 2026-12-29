@@ -304,7 +304,9 @@ const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], [
       <Field id="ds-eye-bad" label="Confirm password" type="password" showLabel size="lg" reveal="icon" error="The passwords don't match." />
       <Checkbox id="ds-check">I agree to the <a href="#">Terms of Service</a>.</Checkbox>
       <Checkbox id="ds-check-bad" error="Accept the terms to continue.">I agree to the terms.</Checkbox>
-      <Alert>Sign in isn't open yet. Nothing was sent.</Alert>
+      <Alert>An account with this email already exists. <a href="#">Sign in instead</a></Alert>
+      <Alert tone="success">Name saved.</Alert>
+      <Alert tone="info">Your account is waiting for approval. Sign in once it's approved.</Alert>
       <Button size="lg" aria-busy="true" disabled>Signing in…</Button>
       <Divider>or</Divider>
       <GoogleButton />

@@ -1,62 +1,40 @@
 /* Saves the member's name, as the member, from the browser. */
 import { members } from "@wix/members";
 import { track } from "./analytics";
-
-const NEW_MEMBER = "deskora:new-member";
+import { busy, note, notify, wire } from "./form";
 
 const form = document.querySelector<HTMLFormElement>("form[data-profile]");
 if (form) {
-  const input = (id: string) => form.querySelector<HTMLInputElement>(`#${id}`)!;
-  const first = input("first-name");
-  const last = input("last-name");
-  const notice = form.querySelector<HTMLElement>("[data-notice]")!;
-  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const label = button.querySelector<HTMLElement>("[data-label]")!;
-  const controls = form.querySelector("fieldset")!;
+  const first = form.querySelector<HTMLInputElement>("#first-name")!;
+  const last = form.querySelector<HTMLInputElement>("#last-name")!;
 
-  const save = async (saved: string) => {
-    const idle = label.textContent;
-    controls.disabled = true;
-    button.setAttribute("aria-busy", "true");
-    label.textContent = button.dataset.busyLabel!;
-    notice.hidden = true;
+  const save = async (done: () => void, saved: string) => {
     const firstName = first.value.trim();
     const lastName = last.value.trim();
+    const name = `${firstName} ${lastName}`;
     try {
       await members.updateMember(form.dataset.id!, { contact: { firstName, lastName } });
-      document.querySelector("[data-name]")!.textContent = `${firstName} ${lastName}`;
-      document.querySelector("[data-initials]")!.textContent = (firstName[0] + lastName[0]).toUpperCase();
-      document.querySelectorAll(".account-menu-name").forEach((name) => (name.textContent = `${firstName} ${lastName}`));
-      notice.textContent = saved;
-      notice.dataset.tone = "info";
-      sessionStorage.removeItem(NEW_MEMBER);
-      track("profile_saved");
     } catch {
-      notice.textContent = "We couldn't save your name. Try again.";
-      delete notice.dataset.tone;
-    }
-    notice.hidden = false;
-    controls.disabled = false;
-    button.removeAttribute("aria-busy");
-    label.textContent = idle;
-  };
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!first.value.trim() || !last.value.trim()) {
-      notice.textContent = "Enter your first and last name.";
-      delete notice.dataset.tone;
-      notice.hidden = false;
+      done();
+      notify(form, { text: "We couldn't save your name. Try again." });
       return;
     }
-    void save("Name saved.");
-  });
+    done();
+    document.querySelector("[data-name]")!.textContent = name;
+    document.querySelector("[data-initials]")!.textContent = ([...firstName][0] + [...lastName][0]).toUpperCase();
+    document.querySelectorAll(".account-menu-name").forEach((element) => (element.textContent = name));
+    notify(form, { text: saved, tone: "success" });
+    note.clear();
+    track("profile_saved");
+  };
+
+  wire(form, (done) => save(done, "Name saved."));
 
   // Names typed on create account, for the same person, on a profile that has none yet.
-  const pending = JSON.parse(sessionStorage.getItem(NEW_MEMBER) ?? "null") as { email: string; firstName: string; lastName: string } | null;
+  const pending = note.read<{ email: string; firstName: string; lastName: string }>();
   if (pending && !first.value && !last.value && pending.email.toLowerCase() === form.dataset.email!.toLowerCase()) {
     first.value = pending.firstName;
     last.value = pending.lastName;
-    void save("Your account is ready.");
+    void save(busy(form, form.querySelector<HTMLButtonElement>('button[type="submit"]')!), "Your account is ready.");
   }
 }

@@ -35,8 +35,8 @@ const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((word) => wor
     <form method="post" data-profile data-id={id} data-email={email}>
       <fieldset class="account-fields">
         <div class="account-names">
-          <Field id="first-name" label="First name" autocomplete="given-name" value={firstName} showLabel size="lg" required />
-          <Field id="last-name" label="Last name" autocomplete="family-name" value={lastName} showLabel size="lg" required />
+          <Field id="first-name" label="First name" autocomplete="given-name" value={firstName} placeholder="First name" showLabel size="lg" data-rule="first-name" />
+          <Field id="last-name" label="Last name" autocomplete="family-name" value={lastName} placeholder="Last name" showLabel size="lg" data-rule="last-name" />
         </div>
         <Alert data-notice hidden />
         <Button type="submit" size="lg" class="account-save" data-busy-label="Saving…"><Save size={20} stroke-width={1.75} aria-hidden="true" /><span data-label>Save name</span></Button>

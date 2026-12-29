@@ -52,7 +52,7 @@ const home = "/";
             <GoogleButton data-google data-busy-label="Opening Google…" />
           </fieldset>
         </form>
-        <p class="auth-switch">Already have an account? <a class="link" href="/sign-in">Sign in</a></p>
+        <p class="auth-switch">Already have an account? <a class="link" href={`/sign-in?returnTo=${encodeURIComponent(returnTo)}`}>Sign in</a></p>
         </div>
         <VerifyStep />
       </AuthShell>

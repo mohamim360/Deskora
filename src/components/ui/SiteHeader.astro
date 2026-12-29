@@ -1,5 +1,5 @@
 ---
-import { Menu, Search, ShoppingBag, User } from "@lucide/astro";
+import { LogIn, LogOut, Menu, Search, ShoppingBag, User } from "@lucide/astro";
 import AccountMenu from "./AccountMenu.astro";
 import IconButton from "./IconButton.astro";
 import Tabs from "./Tabs.astro";
@@ -18,7 +18,6 @@ interface Props {
 }
 const { links, href, accountHref = "/sign-in", menuId = "site-menu", session } = Astro.props;
 const signedIn = session?.loggedIn ?? false;
-const menuLinks = [...links, signedIn ? { label: "My account", href: "/account" } : { label: "Account", href: accountHref }];
 ---
 
 <header class="site-header">
@@ -37,11 +36,18 @@ const menuLinks = [...links, signedIn ? { label: "My account", href: "/account" 
   </div>
   <nav id={menuId} class="site-menu" popover aria-label="Menu">
     <ul>
-      {menuLinks.map((link) => <li><a class="site-menu-link" href={link.href}>{link.label}</a></li>)}
+      {links.map((link) => <li><a class="site-menu-link" href={link.href}>{link.label}</a></li>)}
+      <li class="site-menu-account">
+        {signedIn ? (
+          <a class="site-menu-link" href="/account"><User size={20} stroke-width={1.75} aria-hidden="true" />My account</a>
+        ) : (
+          <a class="site-menu-link" href={accountHref}><LogIn size={20} stroke-width={1.75} aria-hidden="true" />Sign in</a>
+        )}
+      </li>
       {signedIn && (
         <li>
           <form method="post" action="/api/auth/logout?returnToUrl=/">
-            <button type="submit" class="site-menu-link account-menu-action">Sign out</button>
+            <button type="submit" class="site-menu-link account-menu-action"><LogOut size={20} stroke-width={1.75} aria-hidden="true" />Sign out</button>
           </form>
         </li>
       )}

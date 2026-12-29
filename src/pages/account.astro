@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
+import { LogOut, RotateCw } from "@lucide/astro";
 import AccountPanel from "../components/ui/AccountPanel.astro";
+import Alert from "../components/ui/Alert.astro";
 import Button from "../components/ui/Button.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 import { headerLinks } from "../data/nav";
@@ -34,12 +36,15 @@ const home = "/";
           since={since}
         />
       ) : (
-        <div>
-        <p>Your profile details are unavailable right now. Try again in a moment.</p>
-        <form method="post" action="/api/auth/logout?returnToUrl=/">
-          <Button type="submit" variant="ink-outline" size="lg">Sign out</Button>
-        </form>
-        </div>
+        <section class="account-card">
+          <Alert>We couldn't load your details. You're still signed in.</Alert>
+          <div class="flex flex-wrap gap-3">
+            <Button href="/account" size="lg"><RotateCw size={20} stroke-width={1.75} aria-hidden="true" />Try again</Button>
+            <form method="post" action="/api/auth/logout?returnToUrl=/">
+              <Button type="submit" variant="ink-outline" size="lg"><LogOut size={20} stroke-width={1.75} aria-hidden="true" />Sign out</Button>
+            </form>
+          </div>
+        </section>
       )}
     </main>
   </div>

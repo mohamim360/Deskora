@@ -1,5 +1,5 @@
 ---
-import { User } from "@lucide/astro";
+import { LogOut, User } from "@lucide/astro";
 
 interface Props {
   name: string;
@@ -12,9 +12,9 @@ const { name, class: className } = Astro.props;
   <summary class="icon-btn" aria-label="Account menu"><User stroke-width={1.75} aria-hidden="true" /></summary>
   <div class="account-menu-panel">
     <p class="account-menu-name ph-no-capture">{name}</p>
-    <a class="site-menu-link" href="/account">My account</a>
+    <a class="site-menu-link" href="/account"><User size={20} stroke-width={1.75} aria-hidden="true" />My account</a>
     <form method="post" action="/api/auth/logout?returnToUrl=/">
-      <button type="submit" class="site-menu-link account-menu-action">Sign out</button>
+      <button type="submit" class="site-menu-link account-menu-action"><LogOut size={20} stroke-width={1.75} aria-hidden="true" />Sign out</button>
     </form>
   </div>
 </details>

@@ -1,0 +1,24 @@
+---
+import { House } from "@lucide/astro";
+import Base from "../layouts/Base.astro";
+import Button from "../components/ui/Button.astro";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import { headerLinks } from "../data/nav";
+import { getSession } from "../wix/members/session";
+
+const session = await getSession();
+Astro.response.headers.set("Cache-Control", "private, no-store");
+---
+
+<Base memberId={session.loggedIn ? session.member?.id : ""} title="Page not found · Deskora" noindex>
+  <div class="account">
+    <SiteHeader href="/" links={headerLinks} session={session} />
+    <main class="message">
+      <h1 class="auth-title">We can't find that page</h1>
+      <p class="text-muted">The link may be old, or the address may have a typo.</p>
+      <div class="message-actions">
+        <Button href="/" size="lg"><House size={20} stroke-width={1.75} aria-hidden="true" />Go to the home page</Button>
+      </div>
+    </main>
+  </div>
+</Base>

@@ -22,6 +22,14 @@ export async function getSession(): Promise<Session> {
 export const memberName = (member: CurrentMember | null) =>
   member ? [member.firstName, member.lastName].filter(Boolean).join(" ") || member.displayName : "Member";
 
-/** A same-site path, or the fallback. */
-export const safePath = (value: string | null, fallback = "/account") =>
-  value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\") ? value : fallback;
+// Going back to a sign-in page would redirect a signed-in member forever.
+const NOT_A_DESTINATION = /^\/(sign-in|create-account|forgot-password|api)(\/|$)/;
+
+/** A same-site path to return to, or the fallback. Parsed the way a browser would, so tabs and dots can't hide another site. */
+export function safePath(value: string | null, fallback = "/account") {
+  const origin = "http://localhost";
+  if (!value?.startsWith("/") || !URL.canParse(value, origin)) return fallback;
+  const url = new URL(value, origin);
+  if (url.origin !== origin || url.pathname.startsWith("//") || NOT_A_DESTINATION.test(url.pathname)) return fallback;
+  return url.pathname + url.search + url.hash;
+}

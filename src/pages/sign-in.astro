@@ -15,6 +15,7 @@ import { headerLinks } from "../data/nav";
 import { getSession, safePath } from "../wix/members/session";
 
 const returnTo = safePath(Astro.url.searchParams.get("returnTo"));
+const query = `?returnTo=${encodeURIComponent(returnTo)}`;
 const session = await getSession();
 if (session.loggedIn) return Astro.redirect(returnTo);
 Astro.response.headers.set("Cache-Control", "private, no-store");
@@ -42,7 +43,7 @@ const home = "/";
             <Field id="email" label="Email" type="email" placeholder="Enter your email" autocomplete="email" showLabel size="lg" data-rule="email" />
             <div>
               <Field id="password" label="Password" type="password" placeholder="Enter your password" autocomplete="current-password" showLabel size="lg" reveal="icon" data-rule="password" />
-              <p class="mt-2 text-right"><a class="link" href="/forgot-password">Forgot password?</a></p>
+              <p class="mt-2 text-right"><a class="link" href={`/forgot-password${query}`}>Forgot password?</a></p>
             </div>
             <Alert data-notice hidden />
             <Button type="submit" size="lg" data-busy-label="Signing in…"><span data-label>Sign in</span></Button>
@@ -50,7 +51,7 @@ const home = "/";
             <GoogleButton data-google data-busy-label="Opening Google…" />
           </fieldset>
         </form>
-        <p class="auth-switch">New to Deskora? <a class="link" href="/create-account">Create an account</a></p>
+        <p class="auth-switch">New to Deskora? <a class="link" href={`/create-account${query}`}>Create an account</a></p>
         </div>
         <VerifyStep />
       </AuthShell>
