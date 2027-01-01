@@ -1,0 +1,561 @@
+{
+  "arcade-gaming-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer",
+      "handles"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "drawer"
+      },
+      {
+        "node": "desk_part_4",
+        "zone": "handles"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Graphite / Cobalt",
+        "zones": {
+          "drawer": "#34393B",
+          "handles": "#E9E4DA",
+          "legs": "#3552F2",
+          "tabletop": "#34393B"
+        }
+      },
+      {
+        "color": "Chalk / Graphite",
+        "zones": {
+          "drawer": "#3552F2",
+          "handles": "#E9E4DA",
+          "legs": "#34393B",
+          "tabletop": "#E9E4DA"
+        }
+      }
+    ]
+  },
+  "atlas-study-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer",
+      "handles"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "drawer"
+      },
+      {
+        "node": "desk_part_4",
+        "zone": "handles"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Oak / Ink",
+        "zones": {
+          "drawer": "#6B4530",
+          "handles": "#E9E4DA",
+          "legs": "#202A26",
+          "tabletop": "#C7955A"
+        }
+      },
+      {
+        "color": "Chalk / Pine",
+        "zones": {
+          "drawer": "#2F5D4A",
+          "handles": "#E9E4DA",
+          "legs": "#2F5D4A",
+          "tabletop": "#E9E4DA"
+        }
+      }
+    ]
+  },
+  "cove-writing-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer",
+      "handles"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "drawer"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "handles"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Walnut / Ink",
+        "zones": {
+          "drawer": "#E9E4DA",
+          "handles": "#202A26",
+          "legs": "#202A26",
+          "tabletop": "#6B4530"
+        }
+      },
+      {
+        "color": "Oak / Cobalt",
+        "zones": {
+          "drawer": "#E9E4DA",
+          "handles": "#3552F2",
+          "legs": "#3552F2",
+          "tabletop": "#C7955A"
+        }
+      }
+    ]
+  },
+  "harbor-corner-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer",
+      "handles"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_4",
+        "zone": "drawer"
+      },
+      {
+        "node": "desk_part_5",
+        "zone": "drawer"
+      },
+      {
+        "node": "desk_part_6",
+        "zone": "handles"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Oak / Ink",
+        "zones": {
+          "drawer": "#E9E4DA",
+          "handles": "#202A26",
+          "legs": "#202A26",
+          "tabletop": "#C7955A"
+        }
+      },
+      {
+        "color": "Chalk / Graphite",
+        "zones": {
+          "drawer": "#34393B",
+          "handles": "#E9E4DA",
+          "legs": "#34393B",
+          "tabletop": "#E9E4DA"
+        }
+      }
+    ]
+  },
+  "ledger-office-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer",
+      "handles"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "drawer"
+      },
+      {
+        "node": "desk_part_4",
+        "zone": "handles"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Walnut / Chalk",
+        "zones": {
+          "drawer": "#E9E4DA",
+          "handles": "#202A26",
+          "legs": "#6B4530",
+          "tabletop": "#6B4530"
+        }
+      },
+      {
+        "color": "Oak / Ink",
+        "zones": {
+          "drawer": "#C7955A",
+          "handles": "#202A26",
+          "legs": "#202A26",
+          "tabletop": "#C7955A"
+        }
+      }
+    ]
+  },
+  "meadow-kids-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "drawer"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Oak / Marker",
+        "zones": {
+          "drawer": "#E9E4DA",
+          "legs": "#F2C94C",
+          "tabletop": "#C7955A"
+        }
+      },
+      {
+        "color": "Chalk / Cobalt",
+        "zones": {
+          "drawer": "#F2C94C",
+          "legs": "#3552F2",
+          "tabletop": "#E9E4DA"
+        }
+      }
+    ]
+  },
+  "nook-compact-desk": {
+    "zones": [
+      "tabletop",
+      "legs"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "legs"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Oak / Ink",
+        "zones": {
+          "legs": "#202A26",
+          "tabletop": "#C7955A"
+        }
+      },
+      {
+        "color": "Chalk / Cobalt",
+        "zones": {
+          "legs": "#3552F2",
+          "tabletop": "#E9E4DA"
+        }
+      }
+    ]
+  },
+  "pilot-gaming-desk": {
+    "zones": [
+      "tabletop",
+      "legs"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "legs"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Graphite / Cobalt",
+        "zones": {
+          "legs": "#3552F2",
+          "tabletop": "#34393B"
+        }
+      },
+      {
+        "color": "Chalk / Ink",
+        "zones": {
+          "legs": "#202A26",
+          "tabletop": "#E9E4DA"
+        }
+      }
+    ]
+  },
+  "relay-office-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_4",
+        "zone": "drawer"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Oak / Graphite",
+        "zones": {
+          "drawer": "#E9E4DA",
+          "legs": "#34393B",
+          "tabletop": "#C7955A"
+        }
+      },
+      {
+        "color": "Walnut / Ink",
+        "zones": {
+          "drawer": "#202A26",
+          "legs": "#202A26",
+          "tabletop": "#6B4530"
+        }
+      }
+    ]
+  },
+  "scholar-study-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "drawer"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Oak / Chalk",
+        "zones": {
+          "drawer": "#C7955A",
+          "legs": "#E9E4DA",
+          "tabletop": "#C7955A"
+        }
+      },
+      {
+        "color": "Walnut / Pine",
+        "zones": {
+          "drawer": "#6B4530",
+          "legs": "#2F5D4A",
+          "tabletop": "#6B4530"
+        }
+      }
+    ]
+  },
+  "sprout-kids-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer",
+      "handles"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "drawer"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "drawer"
+      },
+      {
+        "node": "desk_part_4",
+        "zone": "handles"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Chalk / Pine",
+        "zones": {
+          "drawer": "#C7955A",
+          "handles": "#2F5D4A",
+          "legs": "#2F5D4A",
+          "tabletop": "#E9E4DA"
+        }
+      },
+      {
+        "color": "Oak / Marker",
+        "zones": {
+          "drawer": "#F2C94C",
+          "handles": "#E9E4DA",
+          "legs": "#E9E4DA",
+          "tabletop": "#C7955A"
+        }
+      }
+    ]
+  },
+  "trestle-study-desk": {
+    "zones": [
+      "tabletop",
+      "legs",
+      "drawer",
+      "handles"
+    ],
+    "parts": [
+      {
+        "node": "desk_part_0",
+        "zone": "tabletop"
+      },
+      {
+        "node": "desk_part_1",
+        "zone": "legs"
+      },
+      {
+        "node": "desk_part_2",
+        "zone": "drawer"
+      },
+      {
+        "node": "desk_part_3",
+        "zone": "handles"
+      }
+    ],
+    "presets": [
+      {
+        "color": "Oak / Ink",
+        "zones": {
+          "drawer": "#3552F2",
+          "handles": "#E9E4DA",
+          "legs": "#202A26",
+          "tabletop": "#C7955A"
+        }
+      },
+      {
+        "color": "Walnut / Chalk",
+        "zones": {
+          "drawer": "#202A26",
+          "handles": "#E9E4DA",
+          "legs": "#E9E4DA",
+          "tabletop": "#6B4530"
+        }
+      }
+    ]
+  }
+}

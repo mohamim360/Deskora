@@ -1,6 +1,6 @@
 # 11 · 3D models and color data in Wix
 
-Status: approved
+Status: done
 
 **Request:** "The Kix catalog in the .seed folder has an optimized 3D model and color
 data for every product. Upload each model to Wix Media and save it in a
@@ -38,11 +38,11 @@ The script and the record of media IDs live in git-ignored `.seed/`, so a re-run
 
 ## Steps
 
-- [ ] 1. Upload the Arcade gaming desk model. (check: file READY, byte size matches)
-- [ ] 2. Load it from its Wix URL in a browser, apply both presets. (check: screenshots, no console or CORS errors, 5 named meshes). Stop if this fails.
-- [ ] 3. Upload the other 11. (check: 12 READY, sizes match)
-- [ ] 4. Create the collection. (check: schema read back)
-- [ ] 5. Save 12 rows and `models/specs.json`. (check: read every row back and compare with product.json and Stores)
+- [x] 1. Upload the Arcade gaming desk model. (check: file READY, byte size matches)
+- [x] 2. Load it from its Wix URL in a browser, apply both presets. (check: screenshots, no console or CORS errors, 5 named meshes). Stop if this fails.
+- [x] 3. Upload the other 11. (check: 12 READY, sizes match)
+- [x] 4. Create the collection. (check: schema read back)
+- [x] 5. Save 12 rows and `models/specs.json`. (check: read every row back and compare with product.json and Stores)
 
 ## Files
 
@@ -63,3 +63,12 @@ Byte sizes of the 12 uploaded files, browser screenshots of the first model, a r
 - No AI credits or money. Uses a little media storage.
 
 ## Result
+
+Shipped 12 models in Wix Media (`MODEL3D`, READY, byte sizes equal to the local files) and 12 rows in `ProductModels`, all matching on read-back. All 12 load from their Wix URLs in headless Chrome (200, `model/gltf-binary`, `allow-origin: *`, all named meshes); the only console error is the test page's missing favicon.
+
+Differences from the plan: `presets` is an array field, as planned; the upload uses a CLI token from the script, not the MCP, because the upload URL is too long to pass by hand.
+
+Lessons:
+- Seed scripts can call Wix REST with `wix token --site <siteId>`.
+- Wix stores a `.glb` uploaded as `model/gltf-binary` under `static.wixstatic.com/3d/`, readable cross-origin.
+- `models/specs.json` is the committed copy; the GLBs and upload script stay git-ignored.
