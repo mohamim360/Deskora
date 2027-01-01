@@ -1,6 +1,6 @@
 # 07 · Store data: data map, catalog seed and storefront data layer
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -108,11 +108,11 @@ CMS holds nothing after this plan. Both collections come later.
 ## Steps
 
 - [x] 1. Ignore `.seed/`, build the kit copy and `plan.json` (check: `git status` hides `.seed/`; plan has 12 products, 72 variants, 24 photos).
-- [ ] 2. Seed the store (check: result has no `failures` or image failures; 24 choice images linked).
-- [ ] 3. Delete the sample products (check: names listed, then a read shows exactly 12).
-- [ ] 4. Read back (check: `read-site.mjs` shows USD, sale prices, and counts Study 5, Gaming 3, Office 4, Kids 3, New Arrivals 3, Popular 4; each desk has its own 3 info sections).
-- [ ] 5. Add the dependencies and data layer (check: `npm run check`, `npm run build`).
-- [ ] 6. Smoke test through a temporary dev page: list, one category, one product, add to cart with a design code, remove (check: output shown; page deleted).
+- [x] 2. Seed the store (check: result has no `failures` or image failures; 24 choice images linked).
+- [x] 3. Delete the sample products (check: names listed, then a read shows exactly 12).
+- [x] 4. Read back (check: `read-site.mjs` shows USD, sale prices, and counts Study 5, Gaming 3, Office 4, Kids 3, New Arrivals 3, Popular 4; each desk has its own 3 info sections).
+- [x] 5. Add the dependencies and data layer (check: `npm run check`, `npm run build`).
+- [x] 6. Smoke test through a temporary dev page: list, one category, one product, add to cart with a design code, remove (check: output shown; page deleted).
 
 ## Files
 
@@ -138,4 +138,17 @@ Seed result JSON, `read-site.mjs` output, smoke-page output, `npm run check`, `n
 
 ## Result
 
-Filled at close-out.
+Shipped: Wix Stores installed; 12 desks (2 finishes, 3 widths, a photo per finish), 6 categories, USD; 12 Wix sample products deleted; kit data layer and hooks in `src/wix/storefront/` and `src/hooks/storefront/`; 4 Wix packages (136 lock entries added, no existing version moved).
+
+Checked: seed with no failures and 24 finish photos linked; read-back counts as planned (All Products 12 after a short lag); `npm run check` 0 errors; `npm run build` passes; smoke test listed, filtered, read all 12 desks (12 different Features sections) and kept a design code on a cart line. The temporary page is deleted.
+
+Differed from the plan:
+- The smoke test ran as a temporary API route, not a page.
+- The samples carry creation dates of January 2025, though they appeared with this install. Their data is saved in `.seed/deleted-samples.json`.
+
+Lessons:
+- The Finish facet lists all 13 finish pairs, so Explore's four tabletop swatches need grouping in the page.
+- `New Arrivals` and `Popular` have no image and come back from `fetchCategories()` beside the 4 spaces: pages must filter by slug.
+- `astro dev --background` gave up after 30s on the first start; a plain `astro dev` as a background task worked.
+
+One prompt that would have done it: "Map every design's data to Stores, CMS or Members with the gaps, then seed all 12 desks from .seed/desk-catalog (delete Wix samples, no 3D) and add the kit's storefront data layer and hooks only."
