@@ -1,6 +1,7 @@
 ---
 import { Box, Heart, Ruler } from "@lucide/astro";
 import Base from "../layouts/Base.astro";
+import CartNotice from "../components/ui/CartNotice.astro";
 import CategoryCard from "../components/ui/CategoryCard.astro";
 import FeatureCard from "../components/ui/FeatureCard.astro";
 import HeroCarousel from "../components/ui/HeroCarousel.astro";
@@ -11,9 +12,22 @@ import SiteFooter from "../components/ui/SiteFooter.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
 import { headerLinks } from "../data/nav";
 import { getSession } from "../wix/members/session";
-import { categories, heroSlides, newArrivals, popular, promoImage } from "../data/mock";
+import { heroArt } from "../data/hero";
+import cove from "../assets/home/cove.jpg";
+import { loadHome } from "../wix/storefront/home";
 
-const session = await getSession();
+const [session, { categories, newArrivals, popular }] = await Promise.all([getSession(), loadHome()]);
+const desks = [...(newArrivals ?? []), ...(popular ?? [])];
+const heroSlides = heroArt.map((art) => {
+  const desk = desks.find((product) => product.slug === art.slug);
+  const from = desk?.price ? `, from ${desk.price}` : "";
+  return { ...art, text: `Meet the ${desk?.name ?? art.name}${from}.` };
+});
+const promoImage = { url: cove.src, alt: "Black writing desk under framed prints" };
+const lists = [
+  { id: "new_arrivals", title: "New arrivals", products: newArrivals, class: "home-arrivals" },
+  { id: "popular", title: "Popular right now", products: popular, class: "home-popular" },
+] as const;
 Astro.response.headers.set("Cache-Control", "private, no-store");
 
 // Pages that don't exist yet point here.
@@ -25,34 +39,49 @@ const columns = [
 ];
 ---
 
-{/* noindex while the products and prices are placeholders. */}
-<Base memberId={session.loggedIn ? session.member?.id : ""} title="Deskora: desks to make room to focus" description="Study, gaming, office and kids desks. Pick a width and color each part." noindex>
+<Base memberId={session.loggedIn ? session.member?.id : ""} title="Deskora: desks to make room to focus" description="Study, gaming, office and kids desks. Pick a width and color each part.">
   <div class="home">
-    <SiteHeader href={home} links={headerLinks} session={session} />
+    <SiteHeader href={home} links={headerLinks} session={session} cart />
     <main class="home-main">
       <HeroCarousel href={home} slides={heroSlides} />
 
       <section class="home-section">
         <SectionHeader title="Shop by category" href={home} />
-        <div class="home-categories">
-          {categories.map((category) => <CategoryCard category={category} href={home} />)}
-        </div>
+        {categories?.length ? (
+          <div class="home-categories">
+            {categories.map((category) => <CategoryCard category={category} href={home} />)}
+          </div>
+        ) : (
+          <p class="home-state">{categories ? "No categories here yet." : "Categories aren't loading. Try again in a moment."}</p>
+        )}
       </section>
 
       <section class="home-section">
-        <SectionHeader title="New arrivals" href={home} />
-        <div class="home-arrivals">
-          {newArrivals.map((product) => <ProductTile product={product} width="120 cm" href={home} />)}
-        </div>
+        <SectionHeader title={lists[0].title} href={home} />
+        {lists[0].products?.length ? (
+          <div class={lists[0].class}>
+            {lists[0].products.map((product, position) => (
+              <ProductTile product={product} width="120 cm" href={home} quickAdd track={{ list: lists[0].id, position: position + 1 }} />
+            ))}
+          </div>
+        ) : (
+          <p class="home-state">{lists[0].products ? "No desks here yet." : "Desks aren't loading. Try again in a moment."}</p>
+        )}
       </section>
 
-      <PromoPanel title="Color every part" image={promoImage} href={home} />
+      <PromoPanel title="Color every part" image={promoImage} href={home} promotionId="color_every_part" />
 
       <section class="home-section">
-        <SectionHeader title="Popular right now" href={home} />
-        <div class="home-popular">
-          {popular.map((product) => <ProductTile product={product} width="120 cm" href={home} />)}
-        </div>
+        <SectionHeader title={lists[1].title} href={home} />
+        {lists[1].products?.length ? (
+          <div class={lists[1].class}>
+            {lists[1].products.map((product, position) => (
+              <ProductTile product={product} width="120 cm" href={home} quickAdd track={{ list: lists[1].id, position: position + 1 }} />
+            ))}
+          </div>
+        ) : (
+          <p class="home-state">{lists[1].products ? "No desks here yet." : "Desks aren't loading. Try again in a moment."}</p>
+        )}
       </section>
 
       <div class="home-features">
@@ -63,4 +92,9 @@ const columns = [
     </main>
     <SiteFooter href={home} columns={columns} />
   </div>
+  <CartNotice />
 </Base>
+
+<script>
+  import "../scripts/home";
+</script>

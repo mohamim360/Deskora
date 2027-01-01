@@ -11,8 +11,21 @@ interface Props {
   /** Desktop width shown on the dimension line. */
   width: string;
   href: string;
+  /** The bag button adds the desk to the cart instead of following the link. */
+  quickAdd?: boolean;
+  /** Where the card sits, for click tracking. */
+  track?: { list: string; position: number };
 }
-const { product, width, href } = Astro.props;
+const { product, width, href, quickAdd = false, track } = Astro.props;
+// Read by src/scripts/home.ts.
+const tracked = (target: "name" | "add_to_cart") =>
+  track && {
+    "data-track-product": product.id,
+    "data-slug": product.slug,
+    "data-list": track.list,
+    "data-position": track.position,
+    "data-target": target,
+  };
 // The kit falls back to "" when Wix sends no amount: show that, and don't sell it.
 const price = !product.price
   ? ""
@@ -26,7 +39,7 @@ const soldOut = product.availability === "OUT_OF_STOCK" && !product.preorder;
 
 <article>
   <div class="product-media">
-    <img src={product.imageUrl} alt={product.name} loading="lazy" />
+    {product.imageUrl && <img src={product.imageUrl} alt={product.name} loading="lazy" />}
     <div class="absolute top-3 left-3 flex gap-1">
       {product.ribbons.map((ribbon) => <Badge tone={ribbon.includes("%") ? "sale" : "new"}>{ribbon}</Badge>)}
       {soldOut && <Badge tone="soldout">Sold out</Badge>}
@@ -35,15 +48,17 @@ const soldOut = product.availability === "OUT_OF_STOCK" && !product.preorder;
       label={`Add ${product.name} to cart`}
       variant="primary"
       class="absolute! right-3 bottom-3"
-      href={soldOut || !price ? undefined : href}
+      href={quickAdd || soldOut || !price ? undefined : href}
       disabled={soldOut || !price}
+      data-quick-add={quickAdd ? product.name : undefined}
+      {...tracked("add_to_cart")}
     >
       <ShoppingBag size={18} stroke-width={1.75} />
     </IconButton>
   </div>
   <DimensionLine class="mt-2">{width}</DimensionLine>
   <div class="mt-1 flex items-baseline justify-between gap-2">
-    <h3 class="product-name"><a href={href}>{product.name}</a></h3>
+    <h3 class="product-name"><a href={href} {...tracked("name")}>{product.name}</a></h3>
     <Price price={price} was={product.compareAtPrice ?? undefined} wasFirst />
   </div>
 </article>

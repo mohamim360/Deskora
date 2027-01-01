@@ -1,6 +1,9 @@
 /* PostHog in the browser: initialized once, here. Nothing else imports posthog-js; use track(). */
 import posthog from "posthog-js";
 
+/** Catalog data only: which desk, in which list, at which place. */
+export type ProductPlace = { product_id: string; product_slug: string; list: string; position: number };
+
 /** Every event of our own. No property may carry personal data or text the shopper typed. */
 type Events = {
   signed_up: { method: "email" };
@@ -8,6 +11,9 @@ type Events = {
   google_sign_in_started: Record<never, never>;
   password_reset_requested: Record<never, never>;
   profile_saved: Record<never, never>;
+  product_clicked: ProductPlace & { target: "name" | "add_to_cart" };
+  promotion_clicked: { promotion_id: string; slot: string; position: number; cta: string };
+  product_added_to_cart: ProductPlace & { quantity: number };
 };
 
 const token = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN;

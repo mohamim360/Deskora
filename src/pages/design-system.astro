@@ -18,6 +18,7 @@ import SwatchPicker from "../components/ui/SwatchPicker.astro";
 import Tabs from "../components/ui/Tabs.astro";
 import Thumbnail from "../components/ui/Thumbnail.astro";
 import Wordmark from "../components/ui/Wordmark.astro";
+import CartNotice from "../components/ui/CartNotice.astro";
 import CategoryCard from "../components/ui/CategoryCard.astro";
 import FeatureCard from "../components/ui/FeatureCard.astro";
 import HeroCarousel from "../components/ui/HeroCarousel.astro";
@@ -270,7 +271,7 @@ const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], [
 
     <section class="panel home-section">
       <h2 class="panel-title mb-0!">Home page components</h2>
-      <SiteHeader href="#" accountHref="#" menuId="ds-menu" links={categories.map((label) => ({ label, href: "#" }))} />
+      <SiteHeader href="#" accountHref="#" menuId="ds-menu" cartCount={2} links={categories.map((label) => ({ label, href: "#" }))} />
       <HeroCarousel heading="h2" href="#" slides={heroSlides} />
       <SectionHeader title="Shop by category" href="#" />
       <div class="home-categories">
@@ -289,6 +290,8 @@ const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], [
         <IconButton label="Primary pressed" variant="primary" class="is-pressed"><ShoppingBag stroke-width={1.75} /></IconButton>
       </div>
       <PromoPanel title="Color every part" image={promoImage} href="#" />
+      <CartNotice preview={{ message: "Added: Atlas study desk, Oak / Ink, 120 cm", count: "1 item in your cart" }} />
+      <p class="home-state">Desks aren't loading. Try again in a moment.</p>
       <div class="home-features">
         <FeatureCard title="Choose your width" text="Desktops of 100, 120 or 140 cm."><Ruler stroke-width={1.75} aria-hidden="true" /></FeatureCard>
       </div>

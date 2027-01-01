@@ -5,7 +5,7 @@ import Button from "./Button.astro";
 import IconButton from "./IconButton.astro";
 
 interface Props {
-  slides: { badge: string; title: string[]; text: string; imageUrl: string; alt: string }[];
+  slides: { /** Promotion id for click tracking. */ id?: string; badge: string; title: string[]; text: string; imageUrl: string; alt: string }[];
   href: string;
   /** Heading level of the first slide: one h1 per page. */
   heading?: "h1" | "h2";
@@ -24,8 +24,8 @@ const { slides, href, heading = "h1" } = Astro.props;
             <Title class="hero-title">{slide.title[0]}{" "}<br />{slide.title[1]}</Title>
             <p class="hero-text">{slide.text}</p>
             <div class="mt-4 flex flex-wrap gap-2">
-              <Button href={href}>Shop now</Button>
-              <Button variant="on-ink" href={href}>Customize yours</Button>
+              <Button href={href} data-track-promo={slide.id} data-slot="hero" data-position={i + 1} data-cta="shop_now">Shop now</Button>
+              <Button variant="on-ink" href={href} data-track-promo={slide.id} data-slot="hero" data-position={i + 1} data-cta="customize_yours">Customize yours</Button>
             </div>
           </div>
         );

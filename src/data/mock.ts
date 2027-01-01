@@ -1,4 +1,4 @@
-/* Placeholder store data in the kit's DTO shapes, until the home page is wired to Wix. */
+/* Placeholder store data in the kit's DTO shapes, for /design-system. */
 import type { Category, ProductSummary } from "../wix/storefront/types";
 import study from "../assets/home/study.jpg";
 import gaming from "../assets/home/gaming.jpg";

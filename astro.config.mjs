@@ -12,7 +12,11 @@ export default defineConfig({
   integrations: [wix(), wixPages(), react()],
   security: { checkOrigin: false },
   adapter: wixHostingAdapter(),
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Loaded on the first cart action: pre-bundled so the dev server doesn't reload the page then.
+    optimizeDeps: { include: ["@wix/categories", "@wix/ecom", "@wix/redirects", "@wix/stores"] },
+  },
 
   fonts: [
     {
