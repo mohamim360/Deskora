@@ -10,3 +10,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 04 | [Sign in and create account](04-auth-pages.md) | done |
 | 05 | [Member accounts](05-member-accounts.md) | done |
 | 06 | [PostHog analytics and error tracking](06-posthog.md) | done |
+| 07 | [Store data: data map, catalog seed, storefront data layer](07-store-data.md) | approved |
