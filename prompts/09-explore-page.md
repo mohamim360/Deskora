@@ -1,6 +1,6 @@
 # 09 · Explore page on Wix data, with browsing and filter tracking
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -101,12 +101,12 @@ No server-side events: this page adds no server action. No new dependency or sec
 
 ## Steps
 
-- [ ] 1. Branch `plan-09-explore`; `explore.ts` address parsing and finish grouping (check: a throwaway script round-trips the example address and drops broken values).
-- [ ] 2. Kit changes (check: `npm run check`; a temporary route shows each desk's 2 finish photos, and a search count that matches its list).
-- [ ] 3. `/explore` with sidebar, search, grid, states, phone layout and sheet (check: counts 12/5/3/4/3 with no filters; each filter and a shared address show the right desks).
-- [ ] 4. Bag button with width and finish; links point to `/explore`; dark footer (check: a cart line read back with the chosen finish and width; `/` still works).
-- [ ] 5. Events and replay masking (check: each event seen in PostHog; searched text appears in no event or replay).
-- [ ] 6. Compare with the design at 1440 and 390, check crops at 1024, force empty and error states (check: screenshots; `npm run check`, `npm run build`).
+- [x] 1. Branch `plan-09-explore`; `explore.ts` address parsing and finish grouping (check: a throwaway script round-trips the example address and drops broken values).
+- [x] 2. Kit changes (check: `npm run check`; a temporary route shows each desk's 2 finish photos, and a search count that matches its list).
+- [x] 3. `/explore` with sidebar, search, grid, states, phone layout and sheet (check: counts 12/5/3/4/3 with no filters; each filter and a shared address show the right desks).
+- [x] 4. Bag button with width and finish; links point to `/explore`; dark footer (check: a cart line read back with the chosen finish and width; `/` still works).
+- [x] 5. Events and replay masking (check: each event seen in PostHog; searched text appears in no event or replay).
+- [x] 6. Compare with the design at 1440 and 390, check crops at 1024, force empty and error states (check: screenshots; `npm run check`, `npm run build`).
 
 ## Files
 
@@ -135,3 +135,24 @@ No server-side events: this page adds no server action. No new dependency or sec
 - Testing sends a few real events to PostHog project 851837 and uses a test cart. No credits spent, no store content changed.
 
 ## Result
+
+Shipped on branch `plan-09-explore`, not released: `/explore` reads desks, prices, photos, spaces and counts from Wix; space, price, tabletop color, search and width filters live in the address; the phone has a filter sheet; the dark footer is on `/` and `/explore`; header and home links point to `/explore`.
+
+Checked: build with 0 errors; 1440, 1024, 700 and 390 with no sideways scroll; counts 12/5/3/4/3; each filter, a shared address, empty and error states and Retry; a cart line read back (Walnut / Ink, 100 cm), then removed; all new events decoded from what the browser sent to PostHog; the searched words in no event or replay payload.
+
+Differed from the plan:
+- The kit's shop store reported `loading: false` while a changed query ran, so filter events, dimming and the heading broke. Fixed with a `busy` flag in `shop-store.ts`.
+- Desks are listed A to Z, as the design does (`initialSort` added to the store).
+- Search text could also leave through the island's `props` attribute (autocapture and replay) and through links: both are masked in `analytics.ts`.
+- Extra files: `explore-url.ts`, `price.ts` (shared with home), `ui/react/shop.tsx`.
+- A wedged `npm run dev` from earlier the same day held port 4321 and was stopped.
+
+Estimated from the images: sidebar and card spacing, type sizes, the footer wordmark size.
+Left different: no ratings; the header is the existing one; the © year is 2027.
+Not tested: "Load more" (12 desks fit one page), Firefox and Safari range sliders, a released build, the PostHog dashboard itself.
+
+Lessons:
+- `mask_personal_data_properties` and URL scrubbing don't cover replay addresses or element attributes: decode the sent payloads (replay compresses twice) to prove privacy.
+- An Astro island's props are readable in the page and captured by analytics.
+
+One prompt that would have done it: "Build /explore from these designs on the kit's shop store, no ratings, dark footer everywhere, width picker sets add-to-cart, counts follow filters, readable shareable address, and prove search text never reaches PostHog."

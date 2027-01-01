@@ -12,4 +12,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 06 | [PostHog analytics and error tracking](06-posthog.md) | done |
 | 07 | [Store data: data map, catalog seed, storefront data layer](07-store-data.md) | done |
 | 08 | [Home page on Wix data, with click tracking](08-home-store-data.md) | done |
-| 09 | [Explore page on Wix data, with browsing and filter tracking](09-explore-page.md) | approved |
+| 09 | [Explore page on Wix data, with browsing and filter tracking](09-explore-page.md) | done |

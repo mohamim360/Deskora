@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import CartNotice from "../components/ui/CartNotice.astro";
+import SiteFooter from "../components/ui/SiteFooter.astro";
+import SiteHeader from "../components/ui/SiteHeader.astro";
+import ExploreShop from "../components/shop/ExploreShop";
+import { footerColumns, headerLinks } from "../data/nav";
+import { getSession } from "../wix/members/session";
+import { loadExplore, PAGE_SIZE, SORT } from "../wix/storefront/explore";
+
+const [session, data] = await Promise.all([getSession(), loadExplore(Astro.url.searchParams)]);
+Astro.response.headers.set("Cache-Control", "private, no-store");
+---
+
+<Base memberId={session.loggedIn ? session.member?.id : ""} title="Desks | Deskora" description="Study, gaming, office and kids desks. Filter by price and tabletop color.">
+  <div class="explore">
+    <SiteHeader href="/" links={headerLinks} session={session} cart />
+    <ExploreShop data={data} pageSize={PAGE_SIZE} sort={SORT} client:load />
+  </div>
+  <SiteFooter href="/" columns={footerColumns} />
+  <CartNotice />
+</Base>
+
+<script>
+  import "../scripts/shop";
+</script>

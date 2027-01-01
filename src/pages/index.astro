@@ -10,7 +10,7 @@ import PromoPanel from "../components/ui/PromoPanel.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import SiteFooter from "../components/ui/SiteFooter.astro";
 import SiteHeader from "../components/ui/SiteHeader.astro";
-import { headerLinks } from "../data/nav";
+import { footerColumns, headerLinks } from "../data/nav";
 import { getSession } from "../wix/members/session";
 import { heroArt } from "../data/hero";
 import cove from "../assets/home/cove.jpg";
@@ -32,11 +32,6 @@ Astro.response.headers.set("Cache-Control", "private, no-store");
 
 // Pages that don't exist yet point here.
 const home = "/";
-const columns = [
-  { title: "Shop", links: headerLinks.map((link) => link.label) },
-  { title: "Support", links: ["Help center", "Shipping", "Returns", "Order status", "Size guide"] },
-  { title: "Company", links: ["About", "Careers", "News"] },
-];
 ---
 
 <Base memberId={session.loggedIn ? session.member?.id : ""} title="Deskora: desks to make room to focus" description="Study, gaming, office and kids desks. Pick a width and color each part.">
@@ -46,10 +41,10 @@ const columns = [
       <HeroCarousel href={home} slides={heroSlides} />
 
       <section class="home-section">
-        <SectionHeader title="Shop by category" href={home} />
+        <SectionHeader title="Shop by category" href="/explore" />
         {categories?.length ? (
           <div class="home-categories">
-            {categories.map((category) => <CategoryCard category={category} href={home} />)}
+            {categories.map((category) => <CategoryCard category={category} href={`/explore?space=${category.slug}`} />)}
           </div>
         ) : (
           <p class="home-state">{categories ? "No categories here yet." : "Categories aren't loading. Try again in a moment."}</p>
@@ -57,7 +52,7 @@ const columns = [
       </section>
 
       <section class="home-section">
-        <SectionHeader title={lists[0].title} href={home} />
+        <SectionHeader title={lists[0].title} href="/explore" />
         {lists[0].products?.length ? (
           <div class={lists[0].class}>
             {lists[0].products.map((product, position) => (
@@ -72,7 +67,7 @@ const columns = [
       <PromoPanel title="Color every part" image={promoImage} href={home} promotionId="color_every_part" />
 
       <section class="home-section">
-        <SectionHeader title={lists[1].title} href={home} />
+        <SectionHeader title={lists[1].title} href="/explore" />
         {lists[1].products?.length ? (
           <div class={lists[1].class}>
             {lists[1].products.map((product, position) => (
@@ -90,11 +85,11 @@ const columns = [
         <FeatureCard title="Choose your width" text="Desktops of 100, 120 or 140 cm."><Ruler stroke-width={1.75} aria-hidden="true" /></FeatureCard>
       </div>
     </main>
-    <SiteFooter href={home} columns={columns} />
   </div>
+  <SiteFooter href={home} columns={footerColumns} />
   <CartNotice />
 </Base>
 
 <script>
-  import "../scripts/home";
+  import "../scripts/shop";
 </script>

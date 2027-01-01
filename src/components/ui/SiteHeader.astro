@@ -11,6 +11,8 @@ interface Props {
   /** Where the wordmark, search and cart go. */
   href: string;
   accountHref?: string;
+  /** Where both search controls go. */
+  searchHref?: string;
   /** Id of the phone menu; change it when a page shows two headers. */
   menuId?: string;
   /** Who is signed in; without it the account icon links to sign in. */
@@ -20,7 +22,7 @@ interface Props {
   /** A fixed count, for the design system sheet. */
   cartCount?: number;
 }
-const { links, href, accountHref = "/sign-in", menuId = "site-menu", session, cart = false, cartCount = 0 } = Astro.props;
+const { links, href, accountHref = "/sign-in", searchHref = "/explore", menuId = "site-menu", session, cart = false, cartCount = 0 } = Astro.props;
 const signedIn = session?.loggedIn ?? false;
 ---
 
@@ -28,8 +30,8 @@ const signedIn = session?.loggedIn ?? false;
   <a class="site-header-brand" href={href}><Wordmark /></a>
   <Tabs class="site-header-nav" label="Categories" items={links} />
   <div class="site-header-actions">
-    <a class="search-pill" href={href}><Search size={18} stroke-width={1.75} aria-hidden="true" />Search desks</a>
-    <IconButton label="Search" class="header-phone" href={href}><Search stroke-width={1.75} /></IconButton>
+    <a class="search-pill" href={searchHref}><Search size={18} stroke-width={1.75} aria-hidden="true" />Search desks</a>
+    <IconButton label="Search" class="header-phone" href={searchHref}><Search stroke-width={1.75} /></IconButton>
     {signedIn ? (
       <AccountMenu class="header-wide" name={memberName(session!.member)} />
     ) : (
