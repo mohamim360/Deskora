@@ -32,3 +32,6 @@ pnpm-debug.log*
 
 # PostHog wizard working files
 .posthog/
+
+# seed inputs and scripts
+.seed/
