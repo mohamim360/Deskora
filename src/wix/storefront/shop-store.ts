@@ -43,6 +43,11 @@ export interface ShopStoreOptions {
   /** Scope the listing to one category from the first render (a /category/[slug] page). */
   initialCategoryId?: string | null;
   pageSize?: number;
+  /** Deskora: a selection the page already read from its own address, and the count the server got for it. */
+  initialFilters?: ShopFilters;
+  initialSelected?: SelectedChoice[];
+  initialTotal?: number | null;
+  initialSort?: CatalogSort;
   /** Mirror the selection into the query string (default true; off for a rail that isn't the page's subject). */
   syncUrl?: boolean;
 }
@@ -88,6 +93,8 @@ export interface ShopStore {
   setFilters(filters: ShopFilters): void;
   /** Select / deselect a facet choice (the facet is found from the loaded facets). */
   toggleChoice(choiceId: string): void;
+  /** Deskora: replaces every facet pick in one query (one color is several choice ids). */
+  setSelected(selected: SelectedChoice[]): void;
   /** Clears price/stock/search filters and facet selections (keeps category and sort). */
   clearFilters(): void;
   retry(): void;
@@ -95,7 +102,7 @@ export interface ShopStore {
 }
 
 /** A pick remembers its facet so the query can group it before the facets are loaded (a shared link). */
-interface SelectedChoice {
+export interface SelectedChoice {
   kind: Facet["kind"];
   facetId: string;
   choiceId: string;
@@ -145,12 +152,12 @@ function writeUrlState(s: { sort: CatalogSort; filters: ShopFilters; selected: S
   if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(window.history.state, "", next);
 }
 
-export function createShopStore({ initialProducts, initialCategories, initialCategoryId = null, pageSize = 24, syncUrl = true }: ShopStoreOptions = {}): ShopStore {
+export function createShopStore({ initialProducts, initialCategories, initialCategoryId = null, pageSize = 24, syncUrl = true, initialFilters, initialSelected, initialTotal = null, initialSort = "featured" }: ShopStoreOptions = {}): ShopStore {
   // selection
   let activeCategoryId: string | null = initialCategoryId;
-  let sort: CatalogSort = "featured";
-  let filters: ShopFilters = {};
-  let selected: SelectedChoice[] = [];
+  let sort: CatalogSort = initialSort;
+  let filters: ShopFilters = initialFilters ?? {};
+  let selected: SelectedChoice[] = initialSelected ?? [];
   let attempt = 0;
   // data
   let categories: Category[] = initialCategories ?? [];
@@ -164,6 +171,8 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
   let hasMore = false;
   let error: string | null = null;
   let loadingMore = false;
+  // Deskora: query() adopts the new key at once, so the key alone can't say a query is still running.
+  let busy = false;
   // control
   let started = false;
   let generation = 0;
@@ -207,7 +216,7 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
     snapshot = {
       // the seed or the previous page stays visible while a query runs; null only before anything loaded
       products,
-      total: current ? total : null,
+      total: current ? total : pageKey === null ? initialTotal : null,
       categories,
       activeCategoryId,
       sort,
@@ -217,7 +226,7 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
       selectedChoiceIds: selected.map((s) => s.choiceId),
       hasActiveFilters,
       // Content on screen is not "loading" in the skeleton sense — the flag says a query is in flight.
-      loading: !current || products === null,
+      loading: !current || busy || products === null,
       error: current ? error : null,
       hasMore: current && hasMore && !!cursor,
       loadingMore: current && loadingMore,
@@ -248,17 +257,19 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
     const key = selectionKey();
     const id = ++generation;
     pendingMore = null;
-    pageKey = key; total = null; cursor = null; hasMore = false; error = null; loadingMore = false;
+    pageKey = key; total = null; cursor = null; hasMore = false; error = null; loadingMore = false; busy = true;
     emit();
     const [limit, categoryId, selectedSort, minPrice, maxPrice, inStockOnly, search, selections] = JSON.parse(key);
     searchCatalog({ limit, categoryId, sort: selectedSort, minPrice, maxPrice, inStockOnly, search, facetSelections: selections })
       .then((res) => {
         if (generation !== id || selectionKey() !== key) return; // superseded — drop it
+        busy = false;
         products = res.products; total = res.total; cursor = res.nextCursor; hasMore = res.hasMore; error = null;
         emit();
       })
       .catch((e) => {
         if (generation !== id || selectionKey() !== key) return;
+        busy = false;
         products = []; total = null; cursor = null; hasMore = false;
         error = e instanceof Error ? e.message : "Couldn't load products.";
         emit();
@@ -314,6 +325,7 @@ export function createShopStore({ initialProducts, initialCategories, initialCat
       }
       changed();
     },
+    setSelected(next) { selected = next; changed(); },
     clearFilters() { filters = {}; selected = []; changed(); },
     retry() { attempt++; changed(); },
     async loadMore() {

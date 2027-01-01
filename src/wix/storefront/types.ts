@@ -45,6 +45,8 @@ export interface ProductSummary {
   hasSubscriptions: boolean;
   /** Resolved https URL of the main image ("" when the product has none). */
   imageUrl: string;
+  /** Deskora: the photo of each color choice that has one. */
+  finishPhotos: { name: string; imageUrl: string }[];
   /** Resolved https URL of the second gallery image ("" when there is only one). */
   hoverImageUrl: string;
   /** e.g. "2 colors · 3 sizes"; "" for a single-variant product. */

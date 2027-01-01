@@ -29,6 +29,7 @@ function product({ slug, name, price, imageUrl, ...extra }: MockProduct): Produc
     preorder: false,
     hasSubscriptions: false,
     imageUrl,
+    finishPhotos: [],
     hoverImageUrl: "",
     optionsSummary: "",
     swatches: [],

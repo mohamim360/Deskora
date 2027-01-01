@@ -14,12 +14,26 @@ type Events = {
   product_clicked: ProductPlace & { target: "name" | "add_to_cart" };
   promotion_clicked: { promotion_id: string; slot: string; position: number; cta: string };
   product_added_to_cart: ProductPlace & { quantity: number };
+  product_list_viewed: { list: string; results: number; space: string; filtered: boolean };
+  products_filtered: {
+    filter: "space" | "price" | "finish" | "width" | "clear";
+    space: string;
+    finishes: string[];
+    min_price: number | null;
+    max_price: number | null;
+    width: string;
+    results: number | null;
+  };
+  /** Never the words, nor their length. */
+  products_searched: { results: number };
 };
 
 const token = import.meta.env.PUBLIC_POSTHOG_PROJECT_TOKEN;
 const host = import.meta.env.PUBLIC_POSTHOG_HOST;
 
 const withoutQuery = (url: string) => url.split(/[?#]/)[0];
+/** For values that hold a link: keep the filters, drop the words the shopper searched for. */
+const withoutSearchText = (text: string) => text.replace(/([?&;]q=)[^&"'\s]*/g, "$1");
 const withoutEmails = (text: string) => text.replace(/[^\s@"'<>]+@[^\s@"'<>]+\.[^\s@"'<>]+/g, "[email]");
 
 /** Drop query strings from captured addresses and email addresses from error messages. */
@@ -34,6 +48,10 @@ function scrub(properties: Record<string, any> | undefined) {
       (merged[withoutQuery(url)] ??= []).push(...points);
     }
     properties.$heatmap_data = merged;
+  }
+  if (typeof properties.$elements_chain === "string") properties.$elements_chain = withoutSearchText(properties.$elements_chain);
+  for (const element of properties.$elements ?? []) {
+    if (typeof element.attr__href === "string") element.attr__href = withoutSearchText(element.attr__href);
   }
   for (const exception of properties.$exception_list ?? []) {
     if (typeof exception.value === "string") exception.value = withoutEmails(exception.value);
@@ -58,7 +76,14 @@ if (token && host) {
       capture_heatmaps: true,
       capture_exceptions: true,
       // Elements with the ph-no-capture class are left out of replays and autocapture.
-      session_recording: { maskAllInputs: true },
+      // An Astro island's "props" attribute holds what the server gave it, search text included.
+      autocapture: { element_attribute_ignorelist: ["props"] },
+      session_recording: {
+        maskAllInputs: true,
+        maskAttributeFn: (name, value) => (name === "props" ? "" : withoutSearchText(value)),
+        // Replay records the address apart from events: no query strings, headers or bodies.
+        maskCapturedNetworkRequestFn: (request) => ({ ...request, name: withoutQuery(request.name), requestHeaders: undefined, requestBody: undefined, responseHeaders: undefined, responseBody: undefined }),
+      },
       // Replay would copy console errors unscrubbed; errors are reported as exceptions instead.
       enable_recording_console_log: false,
       mask_personal_data_properties: true,

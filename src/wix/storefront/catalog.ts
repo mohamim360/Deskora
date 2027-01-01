@@ -59,13 +59,25 @@ export async function searchCatalog(o: CatalogSearchOptions = {}): Promise<{ pro
   const [res, count] = await Promise.all([
     products.searchProducts(query as any, { fields: LIST_FIELDS as any }) as Promise<Raw>,
     // the count is a nicety — the page is still valid without it
-    !o.cursor && query.filter ? (products.countProducts({ filter: query.filter }) as Promise<Raw>).catch(() => null) : Promise.resolve(null),
+    // Deskora: the search text goes with the filter, or the count ignores it
+    !o.cursor && query.filter ? (products.countProducts({ filter: query.filter, search: query.search }) as Promise<Raw>).catch(() => null) : Promise.resolve(null),
   ]);
   return {
     products: ((res.products ?? []) as Raw[]).map((p) => toSummary(p, imgSrc, mediaKey)),
     ...pageInfo(res),
     total: typeof count?.count === "number" ? count.count : null,
   };
+}
+
+/** Deskora: how many products a selection matches, counted as searchCatalog counts. null when the read fails. */
+export async function countCatalog(o: CatalogSearchOptions = {}): Promise<number | null> {
+  try {
+    const { filter, search } = searchQuery({ ...o, cursor: null });
+    const res = (await products.countProducts({ filter, search })) as Raw;
+    return typeof res?.count === "number" ? res.count : null;
+  } catch {
+    return null;
+  }
 }
 
 /** The filterable options of the catalog (or one category). Non-fatal: [] when the read fails. */

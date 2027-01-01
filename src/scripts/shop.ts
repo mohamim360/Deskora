@@ -1,4 +1,4 @@
-/* Home page behavior: click tracking, quick add to the Wix cart and the cart notice. */
+/* Shop pages (home, explore): click tracking, quick add to the Wix cart and the cart notice. */
 import { track, type ProductPlace } from "./analytics";
 
 const DEFAULT_WIDTH = "120 cm";
@@ -50,10 +50,12 @@ async function quickAdd(button: HTMLButtonElement) {
     const store = await ready;
     const { fetchProductBySlug, resolveVariant } = await import("../wix/storefront/catalog");
     const product = await fetchProductBySlug(place.product_slug);
-    // The card shows the first finish at 120 cm: add exactly that.
+    // Add what the card shows: its finish (the first unless a color filter picked one) at the chosen width.
+    const width = button.dataset.width ?? DEFAULT_WIDTH;
+    const finish = button.dataset.finish;
     const selected: Record<string, string> = {};
     for (const option of product.options) {
-      const choice = option.choices.find((c) => c.name === DEFAULT_WIDTH) ?? option.choices[0];
+      const choice = option.choices.find((c) => c.name === width || c.name === finish) ?? option.choices[0];
       if (choice) selected[option.id] = choice.choiceId;
     }
     const variant = resolveVariant(product, selected);

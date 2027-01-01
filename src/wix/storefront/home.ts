@@ -1,19 +1,10 @@
 // Everything the home page reads from the store. Server only.
 import { imgSrc } from "../media";
 import { fetchCategories, fetchProductsByCategory } from "./catalog";
+import { displayPrice } from "./price";
 import type { Category, ProductSummary } from "./types";
 
 const SPACES = ["study", "gaming", "office", "kids"];
-
-/**
- * Wix sends "$199.00" to the site and "199.00$" to admin reads: show "$199". A range or anything
- * unexpected stays as Wix sent it.
- */
-export function displayPrice(price: string): string {
-  const match = price.match(/^([$€£¥₪]?)\s*(\d[\d,]*(?:\.\d+)?)\s*([$€£¥₪]?)$/);
-  const symbol = match?.[1] || match?.[3];
-  return match && symbol ? `${symbol}${match[2].replace(/\.00$/, "")}` : price;
-}
 
 const forDisplay = (product: ProductSummary): ProductSummary => ({
   ...product,

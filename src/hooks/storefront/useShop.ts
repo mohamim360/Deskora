@@ -10,7 +10,7 @@ export { SORTS, type ShopFilters } from "../../wix/storefront/shop-store";
 export type UseShopOptions = ShopStoreOptions;
 
 export type UseShop = ShopState &
-  Pick<ShopStore, "setActiveCategoryId" | "setSort" | "setFilters" | "toggleChoice" | "clearFilters" | "retry" | "loadMore">;
+  Pick<ShopStore, "setActiveCategoryId" | "setSort" | "setFilters" | "toggleChoice" | "setSelected" | "clearFilters" | "retry" | "loadMore">;
 
 export function useShop(options: UseShopOptions = {}): UseShop {
   const ref = useRef<ShopStore | null>(null);
@@ -27,6 +27,7 @@ export function useShop(options: UseShopOptions = {}): UseShop {
     setSort: store.setSort,
     setFilters: store.setFilters,
     toggleChoice: store.toggleChoice,
+    setSelected: store.setSelected,
     clearFilters: store.clearFilters,
     retry: store.retry,
     loadMore: store.loadMore,
