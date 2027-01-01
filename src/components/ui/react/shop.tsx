@@ -1,15 +1,20 @@
 /* Store listing parts: the desk card and the filter controls. */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ShoppingBag } from "lucide-react";
+import { Box, ShoppingBag } from "lucide-react";
 import { IconButton, Price } from "./primitives";
 import { priceLabel, displayPrice } from "../../../wix/storefront/price";
-import { WIDTHS, type Tabletop } from "../../../wix/storefront/explore-url";
+import { DEFAULT_WIDTH, tabletopSlug, WIDTHS, type Tabletop } from "../../../wix/storefront/explore-url";
 import type { PriceRange, ProductSummary } from "../../../wix/storefront/types";
 
-// Product pages aren't built yet.
-const PRODUCT_HREF = "/";
+/** A desk's page, opened on the finish and width the card shows. */
+export function productHref(slug: string, finish?: string, width = DEFAULT_WIDTH) {
+  const params = new URLSearchParams();
+  if (finish) params.set("finish", tabletopSlug(finish));
+  if (width !== DEFAULT_WIDTH) params.set("width", width);
+  return `/products/${slug}${params.size ? `?${params}` : ""}`;
+}
 
-export function DeskCard({ product, imageUrl, finish, width, list, position }: { product: ProductSummary; imageUrl: string; finish?: string; width: string; list: string; position: number }) {
+export function DeskCard({ product, imageUrl, finish, width, list, position, heading: Heading = "h2" }: { product: ProductSummary; imageUrl: string; finish?: string; width: string; list: string; position: number; heading?: "h2" | "h3" }) {
   const price = priceLabel(product);
   const soldOut = product.availability === "OUT_OF_STOCK" && !product.preorder;
   // Read by src/scripts/shop.ts.
@@ -21,7 +26,7 @@ export function DeskCard({ product, imageUrl, finish, width, list, position }: {
     "data-target": target,
   });
   return (
-    <article>
+    <article className="card-link">
       <div className="desk-media">
         {imageUrl && <img src={imageUrl} alt={product.name} loading={position > 3 ? "lazy" : undefined} />}
         <IconButton
@@ -37,9 +42,9 @@ export function DeskCard({ product, imageUrl, finish, width, list, position }: {
           <ShoppingBag size={20} strokeWidth={1.75} />
         </IconButton>
       </div>
-      <h2 className="product-name desk-name">
-        <a href={PRODUCT_HREF} {...tracked("name")}>{product.name}</a>
-      </h2>
+      <Heading className="product-name desk-name">
+        <a href={productHref(product.slug, finish, width)} {...tracked("name")}>{product.name}</a>
+      </Heading>
       {soldOut && <p className="price-missing">Sold out</p>}
       <div className="desk-price">
         <Price price={price} was={product.compareAtPrice ? displayPrice(product.compareAtPrice) : undefined} wasFirst />
@@ -90,9 +95,9 @@ export function PriceSlider({ bounds, min, max, onCommit }: { bounds: PriceRange
   );
 }
 
-export function FinishDots({ tabletops, value, onToggle }: { tabletops: Tabletop[]; value: string[]; onToggle: (slug: string) => void }) {
+export function FinishDots({ tabletops, value, onToggle, label = "Tabletop finish" }: { tabletops: Pick<Tabletop, "slug" | "name" | "color">[]; value: string[]; onToggle: (slug: string) => void; label?: string }) {
   return (
-    <div className="flex flex-wrap gap-3" role="group" aria-label="Tabletop finish">
+    <div className="flex flex-wrap gap-3" role="group" aria-label={label}>
       {tabletops.map((tabletop) => (
         <button
           key={tabletop.slug}
@@ -116,6 +121,36 @@ export function WidthPicker({ name, value, onChange }: { name: string; value: st
         <label key={width} className="choice segment">
           <input type="radio" name={name} value={width} checked={width === value} onChange={() => onChange(width)} />
           <span className="choice-face segment-face">{width === value ? `${width} cm` : width}</span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+/** The product gallery's photo picker. The 3D tile waits for the 3D view. */
+export function GalleryThumbs({ photos, value, onSelect }: { photos: { src: string; label: string }[]; value: number; onSelect: (index: number) => void }) {
+  return (
+    <div className="gallery-thumbs" role="group" aria-label="Photos">
+      {photos.map((photo, index) => (
+        <button key={photo.src} type="button" className="gallery-thumb" aria-label={photo.label} aria-pressed={index === value} onClick={() => onSelect(index)}>
+          <img src={photo.src} alt="" />
+        </button>
+      ))}
+      <button type="button" className="gallery-thumb" disabled aria-label="3D view, not available yet">
+        <Box size={20} strokeWidth={1.75} aria-hidden="true" />
+        <span>3D view</span>
+      </button>
+    </div>
+  );
+}
+
+export function WidthButtons({ name, options, value, onChange }: { name: string; options: { value: string; label: string; disabled?: boolean }[]; value: string; onChange: (value: string) => void }) {
+  return (
+    <div className="width-options" role="radiogroup" aria-label="Width">
+      {options.map((option) => (
+        <label key={option.value} className="choice width-option">
+          <input type="radio" name={name} value={option.value} checked={option.value === value} disabled={option.disabled} onChange={() => onChange(option.value)} />
+          <span className="choice-face width-face">{option.label}</span>
         </label>
       ))}
     </div>

@@ -13,7 +13,9 @@ type Events = {
   profile_saved: Record<never, never>;
   product_clicked: ProductPlace & { target: "name" | "add_to_cart" };
   promotion_clicked: { promotion_id: string; slot: string; position: number; cta: string };
-  product_added_to_cart: ProductPlace & { quantity: number };
+  /** Finish and width are the catalog's own values. */
+  product_added_to_cart: ProductPlace & { quantity: number; finish: string; width: string };
+  product_viewed: { product_id: string; product_slug: string; price: number; currency: "USD"; on_sale: boolean };
   product_list_viewed: { list: string; results: number; space: string; filtered: boolean };
   products_filtered: {
     filter: "space" | "price" | "finish" | "width" | "clear";

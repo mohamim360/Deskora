@@ -1,4 +1,4 @@
-/* Shop pages (home, explore): click tracking, quick add to the Wix cart and the cart notice. */
+/* Shop pages (home, explore, product): click tracking, quick add to the Wix cart and the cart notice. */
 import { track, type ProductPlace } from "./analytics";
 
 const DEFAULT_WIDTH = "120 cm";
@@ -63,8 +63,10 @@ async function quickAdd(button: HTMLButtonElement) {
     await store.addLine(product.id, variant.variantId, 1);
     // The kit's drawer flag: nothing here renders a drawer.
     store.setCartOpen(false);
-    track("product_added_to_cart", { ...place, quantity: 1 });
     const chosen = product.options.map((option) => option.choices.find((c) => c.choiceId === selected[option.id])?.name);
+    const colored = product.options.findIndex((option) => option.isColor);
+    const sized = product.options.findIndex((option) => !option.isColor);
+    track("product_added_to_cart", { ...place, quantity: 1, finish: chosen[colored] ?? "", width: chosen[sized] ?? "" });
     showNotice(`Added: ${name}, ${chosen.filter(Boolean).join(", ")}`);
   } catch (error) {
     console.error("add to cart failed", error);
@@ -74,6 +76,9 @@ async function quickAdd(button: HTMLButtonElement) {
     button.removeAttribute("aria-busy");
   }
 }
+
+// The product page adds through the kit's own store and reports here.
+document.addEventListener("deskora:cart-notice", (event) => showNotice((event as CustomEvent<string>).detail));
 
 document.addEventListener("click", (event) => {
   const target = event.target as Element;

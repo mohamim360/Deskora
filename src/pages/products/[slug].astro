@@ -1,0 +1,127 @@
+---
+import { Palette, Ruler, ShoppingBag } from "@lucide/astro";
+import Base from "../../layouts/Base.astro";
+import CartNotice from "../../components/ui/CartNotice.astro";
+import DimensionLine from "../../components/ui/DimensionLine.astro";
+import FeatureCard from "../../components/ui/FeatureCard.astro";
+import SiteFooter from "../../components/ui/SiteFooter.astro";
+import SiteHeader from "../../components/ui/SiteHeader.astro";
+import ProductView from "../../components/shop/ProductView";
+import { DeskCard } from "../../components/ui/react/shop";
+import { footerColumns, headerLinks } from "../../data/nav";
+import { getSession } from "../../wix/members/session";
+import { imgSrc } from "../../wix/media";
+import { readFailureResponse } from "../../wix/storefront/errors";
+import { DEFAULT_WIDTH, tabletopSlug } from "../../wix/storefront/explore-url";
+import { loadProduct } from "../../wix/storefront/product";
+
+const loaded = await loadProduct(Astro.params.slug!).catch((error) => readFailureResponse(error, "product page"));
+if (loaded instanceof Response) return loaded;
+const session = await getSession();
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const { product, space, paragraphs, features, materials, care, related } = loaded;
+const [lead = "", ...about] = paragraphs;
+
+// A card's link says which finish and width it showed; else the first finish at 120 cm.
+const wantedFinish = Astro.url.searchParams.get("finish");
+const wantedWidth = `${Astro.url.searchParams.get("width")} cm`;
+const initial: Record<string, string> = {};
+for (const option of product.options) {
+  const choice =
+    option.choices.find((c) => (option.isColor ? tabletopSlug(c.name) === wantedFinish : c.name === wantedWidth)) ??
+    option.choices.find((c) => c.name === `${DEFAULT_WIDTH} cm`) ??
+    option.choices[0];
+  if (choice) initial[option.id] = choice.choiceId;
+}
+
+const finishes = product.options.find((o) => o.isColor)?.choices.map((c) => c.name) ?? [];
+const widths = product.options.find((o) => !o.isColor)?.choices.map((c) => c.name.replace(" cm", "")) ?? [];
+const widthList = widths.length > 1 ? `${widths.slice(0, -1).join(", ")} or ${widths.at(-1)} cm` : widths.length ? `${widths[0]} cm` : "";
+const count = ["One", "Two", "Three", "Four"][finishes.length - 1] ?? String(finishes.length);
+const specs = [
+  { label: "Finishes", value: finishes.join(" or ") },
+  { label: "Widths", value: widthList },
+  { label: "Materials", value: materials },
+  { label: "Care", value: care },
+].filter((spec) => spec.value);
+
+const title = `${product.name} | Deskora`;
+const description = lead.replace(/<[^>]*>/g, "") || `${product.name} from Deskora.`;
+const url = new URL(`/products/${product.slug}`, Astro.url).href;
+---
+
+<Base memberId={session.loggedIn ? session.member?.id : ""} title={title} description={description}>
+  <link slot="head" rel="canonical" href={url} />
+  <meta slot="head" property="og:type" content="product" />
+  <meta slot="head" property="og:title" content={title} />
+  <meta slot="head" property="og:description" content={description} />
+  <meta slot="head" property="og:url" content={url} />
+  {product.gallery[0] && <meta slot="head" property="og:image" content={imgSrc(product.gallery[0], 1200, 1200)} />}
+
+  <div class="pdp">
+    <SiteHeader href="/" links={headerLinks} session={session} cart />
+    <main>
+      <ProductView product={product} eyebrow={space ? `${space.name} desk` : ""} lead={lead} initial={initial} client:load />
+
+      <div class="pdp-sections">
+        <div class="pdp-info">
+          {widthList && <FeatureCard title="Choose your width" text={`Desktops of ${widthList}.`}><Ruler stroke-width={1.75} aria-hidden="true" /></FeatureCard>}
+          {finishes.length > 1 && <FeatureCard title={`${count} finishes`} text="Pick the one that suits your room."><Palette stroke-width={1.75} aria-hidden="true" /></FeatureCard>}
+          <FeatureCard title="Secure checkout" text="Payment is handled by Wix."><ShoppingBag stroke-width={1.75} aria-hidden="true" /></FeatureCard>
+        </div>
+
+        {(about.length > 0 || features.length > 0) && (
+          <section class="pdp-half" aria-labelledby="about-title">
+            <div>
+              <h2 id="about-title" class="pdp-heading">About this desk</h2>
+              {about.map((text) => <p class="pdp-lead mt-4 max-w-md" set:html={text} />)}
+            </div>
+            <ul class="pdp-features grid gap-3">
+              {features.map((text) => <li><Ruler size={20} stroke-width={1.75} aria-hidden="true" /><span set:html={text} /></li>)}
+            </ul>
+          </section>
+        )}
+
+        <section class="pdp-half" aria-labelledby="details-title">
+          <div>
+            <h2 id="details-title" class="pdp-heading">Product details</h2>
+            <dl class="pdp-specs mt-4">
+              {specs.map((spec) => <div><dt>{spec.label}</dt><dd set:html={spec.value} /></div>)}
+            </dl>
+          </div>
+          {widthList && (
+            <div class="pdp-fit">
+              <h3 class="text-h3">Which width fits?</h3>
+              <p class="mt-3">Measure your wall, then leave room to pull the chair out. Choose {widthList}.</p>
+              <DimensionLine class="mt-3">3D view at 120 cm</DimensionLine>
+            </div>
+          )}
+        </section>
+
+        {related.length > 0 && (
+          <section aria-labelledby="related-title">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <h2 id="related-title" class="pdp-heading">You might also like</h2>
+                <p class="pdp-note">More desks in the range.</p>
+              </div>
+              <a class="link whitespace-nowrap" href={space ? `/explore?space=${space.slug}` : "/explore"}>View all<span class="sr-only"> desks</span></a>
+            </div>
+            <div class="pdp-related mt-6">
+              {related.map((desk, index) => (
+                <DeskCard product={desk} imageUrl={desk.imageUrl} width={DEFAULT_WIDTH} list="related" position={index + 1} heading="h3" />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </main>
+  </div>
+  <SiteFooter href="/" columns={footerColumns} />
+  <CartNotice />
+</Base>
+
+<script>
+  import "../../scripts/shop";
+</script>

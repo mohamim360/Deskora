@@ -24,6 +24,7 @@ const { title, noindex = false, description, memberId } = Astro.props;
     {description && <meta name="description" content={description} />}
     <Font cssVariable="--font-bricolage" preload />
     <Font cssVariable="--font-instrument" preload />
+    <slot name="head" />
     <script>
       import "../scripts/analytics";
     </script>

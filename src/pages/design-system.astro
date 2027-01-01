@@ -37,7 +37,7 @@ import Divider from "../components/ui/Divider.astro";
 import GoogleButton from "../components/ui/GoogleButton.astro";
 import { categories as mockCategories, heroSlides, newArrivals, promoImage } from "../data/mock";
 import Customizer from "../components/Customizer";
-import { DeskCard, FinishDots, PriceSlider, WidthPicker } from "../components/ui/react/shop";
+import { DeskCard, FinishDots, GalleryThumbs, PriceSlider, WidthButtons, WidthPicker } from "../components/ui/react/shop";
 import { finishes } from "../data/finishes";
 import hero from "../assets/design-system/hero.jpg";
 import study from "../assets/design-system/study.jpg";
@@ -311,6 +311,15 @@ const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], [
         <PriceSlider bounds={{ min: 99, max: 289 }} min={null} max={229} onCommit={() => {}} />
         <FinishDots tabletops={finishes.map((f) => ({ slug: f.id, name: f.name, color: f.color, facetId: "sample", choiceIds: [] }))} value={["oak"]} onToggle={() => {}} />
         <WidthPicker name="ds-width" value="120" onChange={() => {}} />
+      </div>
+    </section>
+
+    <section class="panel home-section">
+      <h2 class="panel-title mb-0!">Product page components</h2>
+      {/* Rendered without their island: looks only. */}
+      <GalleryThumbs photos={[{ src: front.src, label: "Front" }, { src: side.src, label: "Side" }]} value={0} onSelect={() => {}} />
+      <div class="max-w-md">
+        <WidthButtons name="ds-widths" value="120" options={[{ value: "100", label: "100 cm" }, { value: "120", label: "120 cm" }, { value: "140", label: "140 cm", disabled: true }]} onChange={() => {}} />
       </div>
     </section>
 
