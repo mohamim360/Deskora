@@ -21,7 +21,7 @@ const desks = [...(newArrivals ?? []), ...(popular ?? [])];
 const heroSlides = heroArt.map((art) => {
   const desk = desks.find((product) => product.slug === art.slug);
   const from = desk?.price ? `, from ${desk.price}` : "";
-  return { ...art, text: `Meet the ${desk?.name ?? art.name}${from}.` };
+  return { ...art, shopHref: `/products/${art.slug}`, text: `Meet the ${desk?.name ?? art.name}${from}.` };
 });
 const promoImage = { url: cove.src, alt: "Black writing desk under framed prints" };
 const lists = [
@@ -56,7 +56,7 @@ const home = "/";
         {lists[0].products?.length ? (
           <div class={lists[0].class}>
             {lists[0].products.map((product, position) => (
-              <ProductTile product={product} width="120 cm" href={home} quickAdd track={{ list: lists[0].id, position: position + 1 }} />
+              <ProductTile product={product} width="120 cm" href={`/products/${product.slug}`} quickAdd track={{ list: lists[0].id, position: position + 1 }} />
             ))}
           </div>
         ) : (
@@ -71,7 +71,7 @@ const home = "/";
         {lists[1].products?.length ? (
           <div class={lists[1].class}>
             {lists[1].products.map((product, position) => (
-              <ProductTile product={product} width="120 cm" href={home} quickAdd track={{ list: lists[1].id, position: position + 1 }} />
+              <ProductTile product={product} width="120 cm" href={`/products/${product.slug}`} quickAdd track={{ list: lists[1].id, position: position + 1 }} />
             ))}
           </div>
         ) : (

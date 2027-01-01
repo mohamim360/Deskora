@@ -17,7 +17,7 @@ interface Props {
   track?: { list: string; position: number };
 }
 const { product, width, href, quickAdd = false, track } = Astro.props;
-// Read by src/scripts/home.ts.
+// Read by src/scripts/shop.ts.
 const tracked = (target: "name" | "add_to_cart") =>
   track && {
     "data-track-product": product.id,
@@ -37,7 +37,7 @@ const price = !product.price
 const soldOut = product.availability === "OUT_OF_STOCK" && !product.preorder;
 ---
 
-<article>
+<article class="card-link">
   <div class="product-media">
     {product.imageUrl && <img src={product.imageUrl} alt={product.name} loading="lazy" />}
     <div class="absolute top-3 left-3 flex gap-1">

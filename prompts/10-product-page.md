@@ -1,6 +1,6 @@
 # 10 · Product page on Wix data, with view and add-to-cart tracking
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -91,12 +91,12 @@ Existing quick-add events also gain `finish` and `width`, so every add reads the
 
 ## Steps
 
-- [ ] 1. Branch `plan-10-product-page`; `product.ts` (load, text split, related, discount) (check: a temporary route prints Ledger's data; related returns 4 without Ledger; route deleted).
-- [ ] 2. Page with buy column and gallery (check: `npm run check`; each finish and width changes photo, label and selection; bad slug is a 404).
-- [ ] 3. Detail sections, info cards, related, footer (check: Ledger and a desk with no sale both read right).
-- [ ] 4. Add to cart and notice; links from home and explore (check: cart line read back with the chosen finish and width, then removed).
-- [ ] 5. Events (check: `product_viewed` once and `product_added_to_cart` seen in what the browser sends).
-- [ ] 6. Compare at 1440 and 390, check 1024, force error and empty states (check: screenshots; `npm run check`, `npm run build`).
+- [x] 1. Branch `plan-10-product-page`; `product.ts` (load, text split, related, discount) (check: a temporary route prints Ledger's data; related returns 4 without Ledger; route deleted).
+- [x] 2. Page with buy column and gallery (check: `npm run check`; each finish and width changes photo, label and selection; bad slug is a 404).
+- [x] 3. Detail sections, info cards, related, footer (check: Ledger and a desk with no sale both read right).
+- [x] 4. Add to cart and notice; links from home and explore (check: cart line read back with the chosen finish and width, then removed).
+- [x] 5. Events (check: `product_viewed` once and `product_added_to_cart` seen in what the browser sends).
+- [x] 6. Compare at 1440 and 390, check 1024, force error and empty states (check: screenshots; `npm run check`, `npm run build`).
 
 ## Files
 
@@ -123,4 +123,23 @@ Existing quick-add events also gain `finish` and `width`, so every add reads the
 
 ## Result
 
-Filled at close-out.
+Shipped on branch `plan-10-product-page`, not released: `/products/<slug>` with the finish photo gallery, finish and width pickers, add to cart, detail sections and 4 related desks; 3D controls shown disabled; home and explore cards link to it.
+
+Checked: `npm run build` with 0 errors; 1440, 1024 and 390 with no sideways scroll; finish, photo and width selection; `?finish=&width=`; cart lines read back (Ledger, Oak / Ink, 140 cm) and from a related card, then removed; unknown slug 404; forced read failure (500 page) and empty related list; `product_viewed`, `product_added_to_cart` and `product_clicked` found in PostHog.
+
+Differed from the plan:
+- No temporary route was left for step 1; steps 2 to 4 were built together and committed once.
+- Cards open from their photo too (stretched name link), on home, explore and related.
+- Extra files: `HeroCarousel.astro` ("Shop now" goes to the desk), `Base.astro` (head slot for the share tags).
+- The browser event to the cart notice is `deskora:cart-notice` and carries the message, for success and failure.
+
+Estimated from the images: column widths, gaps, thumbnail and button sizes.
+Left different: the disabled 3D buttons are grey (the design draws them enabled); 2 photos; no ratings, reviews or heart; the info cards' copy; the existing header.
+Not tested: out of stock, Firefox and Safari, a released build.
+
+Lessons:
+- `astro check` takes several minutes on this machine: run it and the build in the background.
+- Python isn't installed; script edits with Node.
+- React 18 types reject `fetchpriority`; spread it.
+
+One prompt that would have done it: "Build /products/[slug] from these designs on the kit's product store: the 2 finish photos plus a disabled 3D tile, no reviews or wishlist, only true claims, related from the same space, own SEO tags, and track product_viewed and adds."
