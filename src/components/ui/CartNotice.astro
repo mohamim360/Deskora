@@ -1,0 +1,21 @@
+---
+import { X } from "@lucide/astro";
+import Button from "./Button.astro";
+import IconButton from "./IconButton.astro";
+
+interface Props {
+  /** Render open and in the page flow, for the design system sheet. */
+  preview?: { message: string; count: string };
+}
+const { preview } = Astro.props;
+---
+
+{/* Filled and opened by src/scripts/home.ts. */}
+<div class:list={["cart-notice", preview && "cart-notice-preview"]} popover={preview ? undefined : "manual"} data-cart-notice={preview ? undefined : ""}>
+  <div class="flex items-start justify-between gap-2">
+    <p class="font-bold" role="status" data-cart-message>{preview?.message}</p>
+    <IconButton label="Close" data-cart-close><X size={18} stroke-width={1.75} /></IconButton>
+  </div>
+  <p class="cart-notice-count" data-cart-total>{preview?.count}</p>
+  <Button class="w-full" data-cart-checkout>Checkout</Button>
+</div>

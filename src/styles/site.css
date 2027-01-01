@@ -186,3 +186,11 @@
   .auth-fields { gap: 0.5rem; margin-top: 0.5rem; }
   .auth-switch { margin-top: 0.5rem; }
 }
+
+/* Home: a section with nothing to show, and the cart notice. */
+.home-state { padding-block: 2rem; text-align: center; }
+.cart-button { position: relative; }
+.cart-count { position: absolute; top: 0; right: 0; min-width: 1.25rem; height: 1.25rem; padding-inline: 0.25rem; }
+.cart-notice { position: fixed; inset: auto 1rem 1rem auto; width: min(22rem, calc(100% - 2rem)); margin: 0; padding: 1rem; }
+.cart-notice:popover-open, .cart-notice-preview { display: grid; gap: 0.75rem; }
+.cart-notice-preview { position: static; }

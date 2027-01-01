@@ -15,8 +15,12 @@ interface Props {
   menuId?: string;
   /** Who is signed in; without it the account icon links to sign in. */
   session?: Session;
+  /** Show the live cart count and open the cart notice from the bag (needs CartNotice). */
+  cart?: boolean;
+  /** A fixed count, for the design system sheet. */
+  cartCount?: number;
 }
-const { links, href, accountHref = "/sign-in", menuId = "site-menu", session } = Astro.props;
+const { links, href, accountHref = "/sign-in", menuId = "site-menu", session, cart = false, cartCount = 0 } = Astro.props;
 const signedIn = session?.loggedIn ?? false;
 ---
 
@@ -31,7 +35,10 @@ const signedIn = session?.loggedIn ?? false;
     ) : (
       <IconButton label="Account" class="header-wide" href={accountHref}><User stroke-width={1.75} /></IconButton>
     )}
-    <IconButton label="Cart" href={href}><ShoppingBag stroke-width={1.75} /></IconButton>
+    <IconButton label="Cart" href={href} class="cart-button" data-cart-button={cart ? "" : undefined}>
+      <ShoppingBag stroke-width={1.75} />
+      <span class="cart-count" data-cart-count hidden={!cartCount}>{cartCount || ""}</span>
+    </IconButton>
     <IconButton label="Menu" class="header-phone" popovertarget={menuId}><Menu stroke-width={1.75} /></IconButton>
   </div>
   <nav id={menuId} class="site-menu" popover aria-label="Menu">

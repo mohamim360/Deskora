@@ -8,8 +8,10 @@ interface Props {
   title: string;
   image: { url: string; alt: string };
   href: string;
+  /** Promotion id for click tracking. */
+  promotionId?: string;
 }
-const { title, image, href } = Astro.props;
+const { title, image, href, promotionId } = Astro.props;
 const parts = ["Tabletop", "Legs", "Drawer", "Handles"].map((label) => ({ value: label, label }));
 ---
 
@@ -18,7 +20,7 @@ const parts = ["Tabletop", "Legs", "Drawer", "Handles"].map((label) => ({ value:
     <h2 class="promo-title">{title}</h2>
     <ChoiceChips name="promo-part" label="Part" tone="ink" value="Tabletop" options={parts} />
     <SwatchPicker name="promo-finish" finishes={finishes} value="oak" hideNames />
-    <Button href={href} class="self-start">Open customizer</Button>
+    <Button href={href} class="self-start" data-track-promo={promotionId} data-slot="promo_panel" data-position={1} data-cta="open_customizer">Open customizer</Button>
   </div>
   <img src={image.url} alt={image.alt} loading="lazy" />
 </section>
