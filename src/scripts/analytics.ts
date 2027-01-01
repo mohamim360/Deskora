@@ -4,6 +4,9 @@ import posthog from "posthog-js";
 /** Catalog data only: which desk, in which list, at which place. */
 export type ProductPlace = { product_id: string; product_slug: string; list: string; position: number };
 
+/** The desk in the 3D view, and the finish it wears. */
+type Viewed3d = { product_id: string; product_slug: string; finish: string };
+
 /** Every event of our own. No property may carry personal data or text the shopper typed. */
 type Events = {
   signed_up: { method: "email" };
@@ -26,6 +29,11 @@ type Events = {
     width: string;
     results: number | null;
   };
+  product_3d_opened: Viewed3d & { source: "button" | "thumbnail" };
+  product_3d_loaded: Viewed3d & { load_ms: number };
+  /** The first turn of each opening. */
+  product_3d_rotated: Viewed3d & { method: "drag" | "arrows" };
+  product_3d_failed: Viewed3d & { reason: "no_webgl" | "load" | "render" | "context_lost" | "timeout" };
   /** Never the words, nor their length. */
   products_searched: { results: number };
 };
@@ -103,6 +111,16 @@ if (token && host) {
   }
 } else if (import.meta.env.DEV) {
   console.warn("PostHog is not configured: set PUBLIC_POSTHOG_PROJECT_TOKEN and PUBLIC_POSTHOG_HOST in .env.");
+}
+
+/** A failure the page handled itself. before_send scrubs email addresses from its message. */
+export function reportError(error: unknown, properties: { area: "3d"; reason: string; product_slug: string }) {
+  if (!ready) return;
+  try {
+    posthog.captureException(error, properties);
+  } catch {
+    // Analytics must never break the page.
+  }
 }
 
 export function track<E extends keyof Events>(event: E, ...[properties]: keyof Events[E] extends never ? [] : [Events[E]]) {

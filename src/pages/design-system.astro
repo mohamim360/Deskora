@@ -317,7 +317,9 @@ const radii = [["4", "rounded-xs"], ["8", "rounded-sm"], ["16", "rounded-lg"], [
     <section class="panel home-section">
       <h2 class="panel-title mb-0!">Product page components</h2>
       {/* Rendered without their island: looks only. */}
-      <GalleryThumbs photos={[{ src: front.src, label: "Front" }, { src: side.src, label: "Side" }]} value={0} onSelect={() => {}} />
+      <GalleryThumbs photos={[{ src: front.src, label: "Front" }, { src: side.src, label: "Side" }]} value={0} onSelect={() => {}} viewer={{ selected: false, disabled: false, onOpen: () => {} }} />
+      <GalleryThumbs photos={[{ src: front.src, label: "Front" }]} value={-1} onSelect={() => {}} viewer={{ selected: true, disabled: false, onOpen: () => {} }} />
+      <GalleryThumbs photos={[{ src: front.src, label: "Front" }]} value={0} onSelect={() => {}} viewer={{ selected: false, disabled: true, onOpen: () => {} }} />
       <div class="max-w-md">
         <WidthButtons name="ds-widths" value="120" options={[{ value: "100", label: "100 cm" }, { value: "120", label: "120 cm" }, { value: "140", label: "140 cm", disabled: true }]} onChange={() => {}} />
       </div>

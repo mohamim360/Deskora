@@ -1,5 +1,5 @@
 ---
-import { Palette, Ruler, ShoppingBag } from "@lucide/astro";
+import { Box, Palette, Ruler, ShoppingBag } from "@lucide/astro";
 import Base from "../../layouts/Base.astro";
 import CartNotice from "../../components/ui/CartNotice.astro";
 import DimensionLine from "../../components/ui/DimensionLine.astro";
@@ -20,7 +20,7 @@ if (loaded instanceof Response) return loaded;
 const session = await getSession();
 Astro.response.headers.set("Cache-Control", "private, no-store");
 
-const { product, space, paragraphs, features, materials, care, related } = loaded;
+const { product, model, space, paragraphs, features, materials, care, related } = loaded;
 const [lead = "", ...about] = paragraphs;
 
 // A card's link says which finish and width it showed; else the first finish at 120 cm.
@@ -62,11 +62,12 @@ const url = new URL(`/products/${product.slug}`, Astro.url).href;
   <div class="pdp">
     <SiteHeader href="/" links={headerLinks} session={session} cart />
     <main>
-      <ProductView product={product} eyebrow={space ? `${space.name} desk` : ""} lead={lead} initial={initial} client:load />
+      <ProductView product={product} eyebrow={space ? `${space.name} desk` : ""} lead={lead} initial={initial} model={model} client:load />
 
       <div class="pdp-sections">
         <div class="pdp-info">
-          {widthList && <FeatureCard title="Choose your width" text={`Desktops of ${widthList}.`}><Ruler stroke-width={1.75} aria-hidden="true" /></FeatureCard>}
+          {model ? <FeatureCard title="See it in 3D" text="Spin the desk from every side."><Box stroke-width={1.75} aria-hidden="true" /></FeatureCard>
+          : widthList && <FeatureCard title="Choose your width" text={`Desktops of ${widthList}.`}><Ruler stroke-width={1.75} aria-hidden="true" /></FeatureCard>}
           {finishes.length > 1 && <FeatureCard title={`${count} finishes`} text="Pick the one that suits your room."><Palette stroke-width={1.75} aria-hidden="true" /></FeatureCard>}
           <FeatureCard title="Secure checkout" text="Payment is handled by Wix."><ShoppingBag stroke-width={1.75} aria-hidden="true" /></FeatureCard>
         </div>
@@ -94,7 +95,7 @@ const url = new URL(`/products/${product.slug}`, Astro.url).href;
             <div class="pdp-fit">
               <h3 class="text-h3">Which width fits?</h3>
               <p class="mt-3">Measure your wall, then leave room to pull the chair out. Choose {widthList}.</p>
-              <DimensionLine class="mt-3">3D view at 120 cm</DimensionLine>
+              <DimensionLine class="mt-3">{model ? "120 cm shown in 3D" : "Widths in cm"}</DimensionLine>
             </div>
           )}
         </section>

@@ -127,8 +127,8 @@ export function WidthPicker({ name, value, onChange }: { name: string; value: st
   );
 }
 
-/** The product gallery's photo picker. The 3D tile waits for the 3D view. */
-export function GalleryThumbs({ photos, value, onSelect }: { photos: { src: string; label: string }[]; value: number; onSelect: (index: number) => void }) {
+/** The product gallery's photo picker, with the tile that opens the 3D view. */
+export function GalleryThumbs({ photos, value, onSelect, viewer }: { photos: { src: string; label: string }[]; value: number; onSelect: (index: number) => void; viewer: { selected: boolean; disabled: boolean; onOpen: () => void } }) {
   return (
     <div className="gallery-thumbs" role="group" aria-label="Photos">
       {photos.map((photo, index) => (
@@ -136,7 +136,7 @@ export function GalleryThumbs({ photos, value, onSelect }: { photos: { src: stri
           <img src={photo.src} alt="" />
         </button>
       ))}
-      <button type="button" className="gallery-thumb" disabled aria-label="3D view, not available yet">
+      <button type="button" className="gallery-thumb" disabled={viewer.disabled} aria-pressed={viewer.selected} aria-label={viewer.disabled ? "3D view, not available" : "3D view"} onClick={viewer.onOpen}>
         <Box size={20} strokeWidth={1.75} aria-hidden="true" />
         <span>3D view</span>
       </button>
