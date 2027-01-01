@@ -14,3 +14,4 @@ One line per plan. The agent adds a line when it writes a plan and updates the s
 | 08 | [Home page on Wix data, with click tracking](08-home-store-data.md) | done |
 | 09 | [Explore page on Wix data, with browsing and filter tracking](09-explore-page.md) | done |
 | 10 | [Product page on Wix data, with view and add-to-cart tracking](10-product-page.md) | done |
+| 11 | [3D models and color data in Wix](11-product-models.md) | done |
