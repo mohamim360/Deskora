@@ -16,6 +16,8 @@
   },
   "dependencies": {
     "@lucide/astro": "^1.96.0",
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.18.0",
     "@tailwindcss/vite": "^4.3.5",
     "@wix/astro": "^3.0.1",
     "@wix/astro-pages": "^3.0.1",
@@ -32,6 +34,7 @@
     "posthog-js": "^1.467.13",
     "posthog-node": "^6.13.5",
     "tailwindcss": "^4.3.5",
+    "three": "^0.188.0",
     "typescript": "^5.8.3"
   },
   "devDependencies": {
@@ -39,6 +42,7 @@
     "@astrojs/react": "^6.0.6",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.188.0",
     "@wix/astro-wix-hosting-adapter": "^3.0.2",
     "@wix/cli": "^1.1.92",
     "react": "18.3.1",

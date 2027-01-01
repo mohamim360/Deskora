@@ -15,7 +15,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
     // Loaded on the first cart action: pre-bundled so the dev server doesn't reload the page then.
-    optimizeDeps: { include: ["@wix/categories", "@wix/ecom", "@wix/redirects", "@wix/stores"] },
+    optimizeDeps: { include: ["@wix/categories", "@wix/ecom", "@wix/redirects", "@wix/stores", "three", "@react-three/fiber", "@react-three/drei"] },
   },
 
   fonts: [

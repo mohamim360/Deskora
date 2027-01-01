@@ -1,6 +1,6 @@
 # 12 · 3D view on the product page
 
-Status: approved
+Status: done
 
 <!-- review → approved → done, or dropped. Only the user approves. -->
 
@@ -58,12 +58,12 @@ Per-part recoloring and the customizer ("Customize colors in 3D" stays disabled)
 
 ## Steps
 
-- [ ] 1. Branch `plan-12-3d-view`; install packages; read docs; load the model data in `product.ts` (check: `npm ls` shows R3F 8 and drei 9; the page's island gets Ledger's URL, 5 parts, 2 presets).
-- [ ] 2. `DeskViewer` and the open/close states in `ProductView` and `GalleryThumbs` (check: all 12 desks open in every finish, no console errors; screenshots).
-- [ ] 3. Tune lighting and framing (check: viewer beside finish photo for Ledger, Arcade, Meadow).
-- [ ] 4. Loading and fallbacks; viewer states on `/design-system` where they need no WebGL (check: forced no WebGL, blocked model, bad file, lost context and timeout each end on photos with the message; retry works).
-- [ ] 5. Events and error reports (check: captured payloads for all 4 events and `$exception`).
-- [ ] 6. Copy changes; compare at 1440 and 390, check 1024; `npm run check`, `npm run build` (check: no three.js in the server output; the page loads no 3D chunk before a click).
+- [x] 1. Branch `plan-12-3d-view`; install packages; read docs; load the model data in `product.ts` (check: `npm ls` shows R3F 8 and drei 9; the page's island gets Ledger's URL, 5 parts, 2 presets).
+- [x] 2. `DeskViewer` and the open/close states in `ProductView` and `GalleryThumbs` (check: all 12 desks open in every finish, no console errors; screenshots).
+- [x] 3. Tune lighting and framing (check: viewer beside finish photo for Ledger, Arcade, Meadow).
+- [x] 4. Loading and fallbacks; viewer states on `/design-system` where they need no WebGL (check: forced no WebGL, blocked model, bad file, lost context and timeout each end on photos with the message; retry works).
+- [x] 5. Events and error reports (check: captured payloads for all 4 events and `$exception`).
+- [x] 6. Copy changes; compare at 1440 and 390, check 1024; `npm run check`, `npm run build` (check: no three.js in the server output; the page loads no 3D chunk before a click).
 
 ## Files
 
@@ -91,4 +91,22 @@ Per-part recoloring and the customizer ("Customize colors in 3D" stays disabled)
 
 ## Result
 
-Filled at close-out.
+Shipped on branch `plan-12-3d-view`, not released: the "3D view" pill and thumbnail open the desk's Wix model in the picked finish, with photos as the fallback, four events and 3D error reports.
+
+Checked: `npm run build` with 0 errors; no 3D code in the server bundle; 12 desks in both finishes with one model download each and no console errors; no 3D request before a click; blocked, bad and wrong-part files, missing chunk, timeout, lost context and no WebGL each end on photos with the message, with add to cart enabled; 1440, 1024 and 390; touch turns sideways and scrolls vertically; events found in PostHog project 851837.
+
+Differed from the plan:
+- Steps 1 to 6 were built together and committed once.
+- The viewer module is loaded by hand, not with `React.lazy`, which would keep a failed import for good.
+- A Wix preview was made to test error reports on built code: the dev server sends each caught error several times, a build sends it once.
+
+Not tested: a desk with no model or a failed CMS read (all 12 have models), a real phone, Firefox and Safari. A failed chunk download may need a page reload to retry, because browsers can cache a failed import.
+Left as is: at some widths the floor shadow of the Harbor corner desk reaches the edge of the square.
+The 3D chunk is 977 KB, 256 KB gzipped.
+
+Lessons:
+- The first 3D load on a dev server compiles three.js and can pass the 20 s limit; load it once before testing.
+- CDP's synthetic scroll gesture doesn't scroll over a canvas; test touch with `Input.dispatchTouchEvent`.
+- React 18 types make `useRef<T>(null)` read-only.
+
+One prompt that would have done it: "Turn on 3D on the product page: the pill and thumbnail open the ProductModels desk in the picked finish inside the photo square, lazy-loaded, photos on any failure, events for opened, loaded, rotated and failed, no customizer and no source maps."
